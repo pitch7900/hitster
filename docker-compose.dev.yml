@@ -1,6 +1,6 @@
-# Configuration DEV / locale : autonome, sans Traefik, ni auth, ni TLS, avec rechargement automatique.
+# Configuration DEV / locale : derrière le Traefik local (TLS + SSO global-auth), avec rechargement automatique.
 #   docker compose -f docker-compose.dev.yml up -d --build
-# Accès : http://localhost:3000 (ou http://<ip-de-la-machine>:3000 depuis un téléphone)
+# Accès : https://${HITSTER_HOST:-hitster.dev.homeip.fr} (DNS -> 127.0.0.1) ou http://localhost:3000 en direct
 # Projet distinct de la prod : sans cela, lancer le dev remplacerait le conteneur prod (même service).
 name: hitster-dev
 services:
@@ -13,6 +13,17 @@ services:
       - "${PORT:-3000}:3000"
     environment:
       NODE_ENV: development
+    networks:
+      - traefik-proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: traefik-proxy
+      traefik.http.routers.hitster-dev.rule: Host(`${HITSTER_HOST:-hitster.dev.homeip.fr}`)
+      traefik.http.routers.hitster-dev.entrypoints: websecure
+      traefik.http.routers.hitster-dev.tls.certresolver: ${TRAEFIK_CERT_RESOLVER:-le}
+      traefik.http.routers.hitster-dev.middlewares: ${AUTH_MIDDLEWARE:-global-auth@docker}
+      traefik.http.services.hitster-dev.loadbalancer.server.port: "3000"
+      custom.project: hitster
     volumes:
       - ./server.js:/app/server.js
       - ./lib:/app/lib
@@ -24,3 +35,7 @@ services:
         target: /cache
         bind:
           create_host_path: true
+
+networks:
+  traefik-proxy:
+    external: true

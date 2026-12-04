@@ -20,10 +20,10 @@ Variables (fichier `.env`, modèle dans `.env.sample`) : `HITSTER_HOST`, `TRAEFI
 
 ### Dev / local
 
-`docker-compose.dev.yml` est **autonome** (projet `hitster-dev`, conteneur `hitster-dev`) : pas de Traefik, port `${PORT:-3000}` publié, sources montées en volume. Ne jamais le combiner avec `docker-compose.yml`, et le faire `down` avant de relancer la prod (même nom de service : sinon il écrase la prod, d'où des 404 sur Traefik).
+`docker-compose.dev.yml` tourne derrière le **Traefik local** (projet `hitster-dev`, conteneur `hitster-dev`, même `HITSTER_HOST` que la prod, TLS + SSO), avec le port `${PORT:-3000}` aussi publié et les sources montées en volume. Ne jamais le combiner avec `docker-compose.yml`, et le faire `down` avant de relancer la prod (même nom de service : sinon il écrase la prod, d'où des 404 sur Traefik).
 
 ```bash
-docker compose -f docker-compose.dev.yml up -d --build   # http://localhost:3000
+docker compose -f docker-compose.dev.yml up -d --build   # https://hitster.dev.homeip.fr (ou http://localhost:3000)
 docker compose -f docker-compose.dev.yml down
 ```
 

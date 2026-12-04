@@ -125,6 +125,8 @@ button.small { padding: 6px 10px; font-size: .85rem; }
 .players.wrap { flex-wrap: wrap; overflow: visible; }
 /* Accueil */
 .home { max-width: 420px; margin: 0 auto; padding-top: 4vh; }
+.home .logo { display: block; margin: 0 auto 8px; width: min(240px, 60vw); height: auto; border-radius: 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .home h1 { font-size: 2rem; margin: 0 0 4px; }
 .home p { margin: 0 0 16px; font-size: .95rem; }
 .home-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
@@ -140,6 +142,7 @@ button.small { padding: 6px 10px; font-size: .85rem; }
 .lobby { max-width: 480px; margin: 0 auto; }
 .lobby .panel { margin-bottom: 10px; }
 .lobby-head { padding: 12px; }
+.lobby-head .logo { display: block; margin: 0 auto 6px; width: 120px; height: 120px; border-radius: 16px; }
 .lobby-head h1 { font-size: 1.6rem; margin: 0 0 4px; }
 .lobby-head .code { font-size: 2.6rem; line-height: 1.1; margin-bottom: 8px; }
 .lobby .players { gap: 6px; }

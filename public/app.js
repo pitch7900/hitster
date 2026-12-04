@@ -121,8 +121,8 @@ function render() {
 function renderHome() {
   $app.innerHTML = `
     <div class="home">
-      <div class="center"><h1>HIT<span>STER</span> web</h1>
-      <p class="muted">Placez les chansons dans l’ordre chronologique.<br>Extraits de 30 s via Deezer.</p></div>
+      <div class="center"><img class="logo" src="img/logo.svg" alt="Hitster" width="240" height="240"><h1 class="sr-only">Hitster web</h1>
+      <p class="muted">Placez les chansons dans l’ordre chronologique.</p></div>
       <div class="panel home-card">
         <label for="name" class="muted">Votre pseudo</label>
         <input id="name" maxlength="20" placeholder="Pseudo" value="${esc(form.name)}" autocomplete="nickname">
@@ -153,7 +153,7 @@ function renderLobby() {
   const link = `${location.origin}/?room=${S.code}`;
   $app.innerHTML = `
     <div class="lobby">
-    <div class="panel center lobby-head"><h1>HIT<span>STER</span></h1>
+    <div class="panel center lobby-head"><img class="logo" src="img/logo.svg" alt="Hitster" width="120" height="120"><h1 class="sr-only">Hitster</h1>
       <div class="muted">Code de la partie</div><div class="code">${S.code}</div>
       <button class="ghost small" data-act="copyLink" data-link="${esc(link)}">🔗 Copier le lien d’invitation</button></div>
     <div class="panel"><h2>Joueurs (${S.players.length})</h2>
