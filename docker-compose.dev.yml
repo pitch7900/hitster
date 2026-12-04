@@ -1,0 +1,26 @@
+# Configuration DEV / locale : autonome, sans Traefik, ni auth, ni TLS, avec rechargement automatique.
+#   docker compose -f docker-compose.dev.yml up -d --build
+# Accès : http://localhost:3000 (ou http://<ip-de-la-machine>:3000 depuis un téléphone)
+# Projet distinct de la prod : sans cela, lancer le dev remplacerait le conteneur prod (même service).
+name: hitster-dev
+services:
+  hitster:
+    build: .
+    container_name: hitster-dev
+    restart: "no"
+    command: ["node", "--watch", "server.js"]
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./server.js:/app/server.js
+      - ./lib:/app/lib
+      - ./public:/app/public
+      - ./playlists:/app/playlists
+      # Cache des titres, extraits audio et pochettes (dossier de l'hôte : HITSTER_CACHE dans .env)
+      - type: bind
+        source: ${HITSTER_CACHE:-./cache}
+        target: /cache
+        bind:
+          create_host_path: true

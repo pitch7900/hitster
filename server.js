@@ -1,0 +1,513 @@
+'use strict';
+const express = require('express');
+const http = require('http');
+const path = require('path');
+const crypto = require('crypto');
+const { WebSocketServer } = require('ws');
+const { loadSource, resolveTrack, norm } = require('./lib/sources');
+const cache = require('./lib/cache');
+
+cache.init();
+
+const PORT = process.env.PORT || 3000;
+// Playlist par défaut, écrite en dur dans playlists/hitster_700.json
+const DEFAULT_PLAYLIST = 'file:hitster_700.json';
+const WIN_CARDS = 10, START_TOKENS = 2, MAX_TOKENS = 5, BUY_COST = 3, MAX_PLAYERS = 10;
+
+const app = express();
+app.get('/health', (_req, res) => res.send('ok'));
+
+// Extrait de la chanson en cours : URL opaque (jeton aléatoire), pour ne pas exposer l'identifiant Deezer
+const audioTokens = new Map();
+function audioToken(id) {
+  const token = crypto.randomBytes(9).toString('hex');
+  audioTokens.set(token, id);
+  if (audioTokens.size > 3000) audioTokens.delete(audioTokens.keys().next().value);
+  return token;
+}
+app.get('/audio/:token.mp3', (req, res) => {
+  const f = cache.audioFile(audioTokens.get(req.params.token));
+  if (!f) return res.sendStatus(404);
+  res.set('Cache-Control', 'private, max-age=86400');
+  res.type('audio/mpeg');
+  res.sendFile(f); // gère les requêtes Range (lecture et retour en arrière)
+});
+
+// Pochettes : n'apparaissent dans l'état du jeu qu'après la révélation
+app.get('/cover/:id.jpg', (req, res) => {
+  const f = cache.coverFile(req.params.id);
+  if (!f) return res.sendStatus(404);
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  res.type('image/jpeg');
+  res.sendFile(f);
+});
+app.use(express.static(path.join(__dirname, 'public')));
+const server = http.createServer(app);
+const wss = new WebSocketServer({ server, path: '/ws' });
+
+const rooms = new Map();
+
+// ---------- Utilitaires ----------
+const uid = () => crypto.randomBytes(8).toString('hex');
+function newCode() {
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  for (;;) {
+    let c = '';
+    for (let i = 0; i < 4; i++) c += letters[crypto.randomInt(letters.length)];
+    if (!rooms.has(c)) return c;
+  }
+}
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = crypto.randomInt(i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const send = (ws, msg) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); };
+const slotOk = (tl, slot, y) => (slot === 0 || tl[slot - 1].year <= y) && (slot === tl.length || y <= tl[slot].year);
+function insertSorted(tl, card) {
+  let i = 0;
+  while (i < tl.length && tl[i].year <= card.year) i++;
+  tl.splice(i, 0, card);
+}
+const pub = (c) => ({ id: c.id, title: c.title, artist: c.artist, year: c.year, cover: c.cover });
+const cleanName = (n) => String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
+
+// ---------- Salles ----------
+function createRoom() {
+  const room = {
+    code: newCode(), hostId: null, players: [], phase: 'lobby',
+    playlist: { status: 'none' }, tracks: [], deck: [],
+    turn: 0, cur: null, seq: 0, winnerId: null, queue: Promise.resolve(), touched: Date.now(),
+  };
+  rooms.set(room.code, room);
+  return room;
+}
+
+function viewFor(room, pid) {
+  const active = room.players[room.turn];
+  let current = null;
+  if (room.cur && room.phase !== 'lobby' && room.phase !== 'over') {
+    current = {
+      seq: room.cur.seq, preview: room.cur.card.preview, slot: room.cur.slot,
+      challenges: room.cur.challenges, artistAnswered: !!room.cur.artistGuess,
+      passes: room.cur.passes, now: Date.now(),
+    };
+    if (room.phase === 'reveal') current.nextAt = room.cur.nextAt;
+    if (room.phase === 'challenge') {
+      current.pending = undecided(room).map((p) => p.id); // peuvent miser/passer dès le placement de la carte
+      current.deadline = revealAt(room.cur); // échéance de la révélation automatique
+    }
+    // Les 8 artistes ne sont envoyés qu'au joueur dont c'est le tour, une fois sa carte placée
+    if (room.phase === 'challenge' && active && active.id === pid) {
+      current.artistOptions = room.cur.artistOptions;
+      current.myGuess = room.cur.artistGuess ? room.cur.artistGuess.choice : null;
+    }
+    if (room.phase === 'reveal') { current.card = pub(room.cur.card); current.result = room.cur.result; }
+  }
+  return {
+    code: room.code, you: pid, hostId: room.hostId, phase: room.phase, startAt: room.startAt || null, now: Date.now(),
+    turnId: active ? active.id : null, current,
+    playlist: room.playlist, deckLeft: room.deck.length, winnerId: room.winnerId,
+    rules: { win: WIN_CARDS, maxTokens: MAX_TOKENS, buyCost: BUY_COST },
+    players: room.players.map((p) => ({
+      id: p.id, name: p.name, tokens: p.tokens, connected: !!p.ws, timeline: p.timeline.map(pub),
+    })),
+  };
+}
+
+function broadcast(room) {
+  room.touched = Date.now();
+  for (const p of room.players) if (p.ws) send(p.ws, { t: 'state', s: viewFor(room, p.id) });
+}
+
+// ---------- Pioche ----------
+async function drawCard(room) {
+  for (let tries = 0; tries < 12 && room.deck.length; tries++) {
+    const t = room.deck.pop();
+    try {
+      const c = await resolveTrack(t);
+      if (c) {
+        c.preview = c.localAudio ? `/audio/${audioToken(c.id)}.mp3` : c.preview;
+        warm(room);
+        return c;
+      }
+    } catch (e) { console.warn('résolution échouée:', t.artist, t.title, e.message); }
+  }
+  return null;
+}
+
+// Prépare en arrière-plan les prochains titres de la pioche (métadonnées, extrait et pochette) pour que le tour suivant soit instantané
+function warm(room) {
+  if (room.warming || !cache.isEnabled()) return;
+  room.warming = true;
+  (async () => {
+    for (const t of room.deck.slice(-3).reverse()) {
+      try { await resolveTrack(t); } catch { /* sans importance */ }
+    }
+  })().finally(() => { room.warming = false; });
+}
+
+async function loadPlaylist(room, input) {
+  room.playlist = { status: 'loading' };
+  broadcast(room);
+  try {
+    const src = await loadSource(input);
+    room.tracks = src.tracks;
+    room.playlist = { status: 'ready', title: src.title, count: src.tracks.length, source: input.slice(0, 200) };
+  } catch (e) {
+    room.playlist = { status: 'error', error: e.message };
+  }
+  broadcast(room);
+}
+
+// ---------- Déroulement ----------
+async function startGame(room) {
+  if (room.playlist.status !== 'ready') throw new Error('Chargez une playlist d’abord.');
+  room.deck = shuffle(room.tracks.slice());
+  room.winnerId = null; room.cur = null; room.seq = 0;
+  for (const p of room.players) { p.timeline = []; p.tokens = START_TOKENS; }
+  for (const p of room.players) {
+    const c = await drawCard(room);
+    if (!c) throw new Error('Impossible de trouver assez de titres sur Deezer.');
+    p.timeline.push(c);
+  }
+  // Le joueur dont la carte est la plus ancienne commence
+  let first = 0;
+  room.players.forEach((p, i) => { if (p.timeline[0].year < room.players[first].timeline[0].year) first = i; });
+  room.turn = first;
+  await startTurn(room);
+}
+
+async function startTurn(room) {
+  const card = await drawCard(room);
+  if (!card) return endGame(room);
+  room.cur = newTurnState(card, ++room.seq);
+  room.phase = 'placing';
+}
+
+const newTurnState = (card, seq) => ({ card, seq, slot: null, challenges: [], passes: [], artistOptions: null, artistGuess: null, deadline: null, hardEnd: null, startedAt: Date.now(), timer: null, result: null });
+
+// ---------- Révélation automatique ----------
+// Dès que le joueur actif a placé la carte ET répondu sur l'artiste, les autres ont BET_WINDOW_MS pour miser ou passer.
+// La carte se retourne quand tous ont décidé (court délai) ou quand le temps est écoulé.
+const BET_WINDOW_MS = 15000, REVEAL_DELAY_MS = 1500;
+// Butoir : on n'attend jamais au-delà de la fin de l'extrait (30 s après le début du tour), avec au moins MIN_BET_MS après le placement.
+// À cette échéance la carte se retourne, même si l'artiste n'a pas été choisi (aucune récompense) ou si des joueurs n'ont ni misé ni passé.
+const CLIP_MS = 30000, MIN_BET_MS = 10000;
+const revealAt = (cur) => Math.min(cur.artistGuess ? cur.deadline : Infinity, cur.hardEnd);
+const readyEarly = (room) => !!room.cur.artistGuess && undecided(room).length === 0;
+
+function canBet(room, p) {
+  const cur = room.cur, n = room.players[room.turn].timeline.length + 1;
+  const free = Array.from({ length: n }, (_, i) => i).some((s) => s !== cur.slot && !cur.challenges.some((c) => c.slot === s));
+  return p.tokens >= 1 && free;
+}
+// Joueurs connectés qui n'ont ni misé ni passé et qui pourraient encore miser
+function undecided(room) {
+  const cur = room.cur, active = room.players[room.turn];
+  return room.players.filter((p) => p !== active && p.ws
+    && !cur.passes.includes(p.id) && !cur.challenges.some((c) => c.playerId === p.id) && canBet(room, p));
+}
+function scheduleReveal(room) {
+  const cur = room.cur;
+  if (!cur) return;
+  if (cur.timer) { clearTimeout(cur.timer); cur.timer = null; }
+  if (room.phase !== 'challenge') return;
+  const wait = readyEarly(room) ? REVEAL_DELAY_MS : Math.max(0, revealAt(cur) - Date.now());
+  cur.timer = setTimeout(() => {
+    cur.timer = null;
+    room.queue = room.queue.then(() => {
+      if (room.cur !== cur || room.phase !== 'challenge') return;
+      if (readyEarly(room) || Date.now() >= revealAt(cur) - 50) resolveReveal(room);
+      else scheduleReveal(room);
+    }).catch((e) => console.warn('révélation auto:', e.message)).then(() => broadcast(room));
+  }, wait);
+}
+
+// Question « quel est l'artiste ? » : le bon + 7 artistes au hasard de la playlist (noms distincts)
+const ARTIST_CHOICES = 8;
+function artistChoices(room, card) {
+  const right = norm(card.artist);
+  const seen = new Set([right]);
+  const pool = [];
+  for (const t of room.tracks) {
+    const n = norm(t.artist);
+    if (!n || seen.has(n) || n.includes(right) || right.includes(n)) continue; // pas de doublon ni de duo contenant le bon artiste
+    seen.add(n);
+    pool.push(t.artist);
+  }
+  return shuffle([card.artist, ...shuffle(pool).slice(0, ARTIST_CHOICES - 1)]);
+}
+
+function endGame(room) {
+  room.phase = 'over';
+  if (!room.winnerId) {
+    const best = [...room.players].sort((a, b) => b.timeline.length - a.timeline.length)[0];
+    room.winnerId = best ? best.id : null;
+  }
+}
+
+function resolveReveal(room) {
+  const cur = room.cur, active = room.players[room.turn], y = cur.card.year;
+  if (slotOk(active.timeline, cur.slot, y)) {
+    insertSorted(active.timeline, cur.card);
+    cur.result = { type: 'kept', by: active.id };
+  } else {
+    cur.result = { type: 'lost' };
+    for (const ch of cur.challenges) {
+      const thief = room.players.find((p) => p.id === ch.playerId);
+      if (thief && slotOk(active.timeline, ch.slot, y)) {
+        insertSorted(thief.timeline, cur.card);
+        cur.result = { type: 'stolen', by: thief.id };
+        break;
+      }
+    }
+  }
+  // Bonne réponse sur l'artiste : +1 jeton (plafonné), même si la carte est mal placée
+  const g = cur.artistGuess;
+  cur.result.artist = null;
+  if (g && !g.skipped) {
+    const rewarded = g.correct && active.tokens < MAX_TOKENS;
+    if (rewarded) active.tokens += 1;
+    cur.result.artist = { guess: g.choice, correct: g.correct, rewarded };
+  }
+  const winner = room.players.find((p) => p.timeline.length >= WIN_CARDS);
+  if (winner) room.winnerId = winner.id;
+  room.phase = 'reveal';
+  scheduleNext(room);
+}
+
+// Après la révélation, le tour suivant démarre tout seul au bout de NEXT_DELAY_MS (le bouton « Tour suivant » reste utilisable)
+const NEXT_DELAY_MS = 5000;
+const START_DELAY_MS = 3000; // décompte avant le début de la partie
+function scheduleNext(room) {
+  const cur = room.cur;
+  cur.nextAt = Date.now() + NEXT_DELAY_MS;
+  setTimeout(() => {
+    room.queue = room.queue.then(async () => {
+      if (room.cur === cur && room.phase === 'reveal') await nextTurn(room);
+    }).catch((e) => console.warn('tour suivant auto:', e.message)).then(() => broadcast(room));
+  }, NEXT_DELAY_MS);
+}
+
+async function nextTurn(room) {
+  if (room.winnerId) return endGame(room);
+  room.turn = (room.turn + 1) % room.players.length;
+  await startTurn(room);
+}
+
+// ---------- Messages ----------
+async function handle(room, player, m) {
+  const isHost = player.id === room.hostId;
+  const active = room.players[room.turn];
+  const isActive = active && active.id === player.id;
+  const fail = (msg) => { throw new Error(msg); };
+
+  switch (m.t) {
+    case 'setPlaylist':
+      if (!isHost || room.phase !== 'lobby' || room.startAt) fail('Réservé à l’hôte, dans le lobby.');
+      await loadPlaylist(room, String(m.input || '').slice(0, 100000));
+      return;
+
+    case 'start': // décompte de START_DELAY_MS pour que tout le monde soit prêt, puis la partie démarre
+      if (!isHost || room.phase !== 'lobby') fail('Réservé à l’hôte, dans le lobby.');
+      if (room.startAt) fail('Le démarrage est déjà en cours.');
+      if (room.playlist.status !== 'ready') fail('Chargez une playlist d’abord.');
+      room.startAt = Date.now() + START_DELAY_MS;
+      setTimeout(() => {
+        room.queue = room.queue.then(async () => {
+          try { if (room.phase === 'lobby') await startGame(room); } finally { room.startAt = null; }
+        }).catch((e) => { for (const p of room.players) send(p.ws, { t: 'error', msg: e.message }); })
+          .then(() => broadcast(room));
+      }, START_DELAY_MS);
+      return;
+
+    case 'place': {
+      if (!isActive || room.phase !== 'placing') fail('Ce n’est pas le moment.');
+      const slot = Number(m.slot);
+      if (!Number.isInteger(slot) || slot < 0 || slot > active.timeline.length) fail('Emplacement invalide.');
+      room.cur.slot = slot;
+      room.cur.hardEnd = Math.max(room.cur.startedAt + CLIP_MS, Date.now() + MIN_BET_MS);
+      room.cur.artistOptions = artistChoices(room, room.cur.card);
+      room.phase = 'challenge';
+      return;
+    }
+
+    case 'skip':
+      if (!isActive || room.phase !== 'placing') fail('Ce n’est pas le moment.');
+      if (player.tokens < 1) fail('Pas assez de jetons.');
+      player.tokens -= 1;
+      {
+        const c = await drawCard(room);
+        if (!c) return endGame(room);
+        room.cur = newTurnState(c, ++room.seq);
+      }
+      return;
+
+    case 'hitster': {
+      if (room.phase !== 'challenge' || isActive) fail('Impossible maintenant.');
+      const slot = Number(m.slot);
+      const tl = active.timeline;
+      if (!Number.isInteger(slot) || slot < 0 || slot > tl.length) fail('Emplacement invalide.');
+      if (player.tokens < 1) fail('Pas assez de jetons.');
+      if (slot === room.cur.slot) fail('Même emplacement que le joueur actif.');
+      if (room.cur.challenges.some((c) => c.slot === slot)) fail('Un jeton est déjà posé ici.');
+      if (room.cur.challenges.some((c) => c.playerId === player.id)) fail('Vous avez déjà posé un jeton.');
+      if (room.cur.passes.includes(player.id)) fail('Vous avez déjà passé.');
+      player.tokens -= 1;
+      room.cur.challenges.push({ playerId: player.id, slot });
+      return;
+    }
+
+    case 'passBet': // ne pas miser
+      if (room.phase !== 'challenge' || isActive) fail('Impossible maintenant.');
+      if (room.cur.passes.includes(player.id) || room.cur.challenges.some((c) => c.playerId === player.id)) fail('Vous avez déjà décidé.');
+      room.cur.passes.push(player.id);
+      return;
+
+    case 'passArtist': // « Je ne sais pas » : compte comme une réponse, sans récompense
+      if (!isActive || room.phase !== 'challenge' || !room.cur.artistOptions) fail('Impossible maintenant.');
+      if (room.cur.artistGuess) fail('Vous avez déjà répondu.');
+      room.cur.artistGuess = { choice: null, correct: false, skipped: true };
+      room.cur.deadline = Date.now() + BET_WINDOW_MS;
+      return;
+
+    case 'reveal': // secours : seul l'hôte peut forcer la révélation
+      if (!isHost || room.phase !== 'challenge') fail('Impossible maintenant.');
+      resolveReveal(room);
+      return;
+
+    case 'guessArtist': { // le joueur actif choisit un artiste (index dans la liste proposée)
+      if (!isActive || room.phase !== 'challenge' || !room.cur.artistOptions) fail('Impossible maintenant.');
+      if (room.cur.artistGuess) fail('Vous avez déjà répondu.');
+      const i = Number(m.index);
+      if (!Number.isInteger(i) || i < 0 || i >= room.cur.artistOptions.length) fail('Choix invalide.');
+      const choice = room.cur.artistOptions[i];
+      room.cur.artistGuess = { choice, correct: norm(choice) === norm(room.cur.card.artist) };
+      room.cur.deadline = Date.now() + BET_WINDOW_MS;
+      return;
+    }
+
+    case 'next':
+      if (!(isActive || isHost) || room.phase !== 'reveal') fail('Impossible maintenant.');
+      await nextTurn(room);
+      return;
+
+    case 'skipTurn': // l'hôte débloque un joueur absent
+      if (!isHost || !['placing', 'challenge'].includes(room.phase)) fail('Impossible maintenant.');
+      if (room.cur) room.cur.result = { type: 'lost' };
+      await nextTurn(room);
+      return;
+
+    case 'buy': {
+      if (!['placing', 'challenge', 'reveal'].includes(room.phase)) fail('Impossible maintenant.');
+      if (isActive && room.phase === 'challenge') fail('Attendez la fin du tour.');
+      if (player.tokens < BUY_COST) fail('Pas assez de jetons.');
+      const c = await drawCard(room);
+      if (!c) return endGame(room);
+      player.tokens -= BUY_COST;
+      insertSorted(player.timeline, c);
+      if (player.timeline.length >= WIN_CARDS && !room.winnerId) {
+        room.winnerId = player.id;
+        room.phase = 'over';
+      }
+      return;
+    }
+
+    case 'restart':
+      if (!isHost || room.phase !== 'over') fail('Réservé à l’hôte.');
+      room.phase = 'lobby'; room.cur = null; room.winnerId = null;
+      for (const p of room.players) { p.timeline = []; p.tokens = START_TOKENS; }
+      return;
+
+    default:
+      fail('Action inconnue.');
+  }
+}
+
+function enqueue(room, player, m) {
+  room.queue = room.queue
+    .then(() => handle(room, player, m))
+    .catch((e) => send(player.ws, { t: 'error', msg: e.message }))
+    .then(() => { scheduleReveal(room); broadcast(room); });
+}
+
+// ---------- WebSocket ----------
+wss.on('connection', (ws) => {
+  let room = null, player = null;
+  ws.isAlive = true;
+  ws.on('pong', () => { ws.isAlive = true; });
+
+  const bind = (r, p) => {
+    if (p.ws && p.ws !== ws) { try { p.ws.close(); } catch { /* ignore */ } }
+    room = r; player = p; p.ws = ws;
+  };
+
+  ws.on('message', (raw) => {
+    let m;
+    try { m = JSON.parse(raw); } catch { return; }
+    if (!m || typeof m.t !== 'string') return;
+
+    if (m.t === 'create') {
+      const name = cleanName(m.name);
+      if (!name) return send(ws, { t: 'error', msg: 'Entrez un pseudo.' });
+      const r = createRoom();
+      const p = { id: uid(), name, ws: null, tokens: START_TOKENS, timeline: [] };
+      r.players.push(p); r.hostId = p.id; bind(r, p);
+      if (DEFAULT_PLAYLIST) loadPlaylist(r, DEFAULT_PLAYLIST);
+      return broadcast(r);
+    }
+
+    if (m.t === 'join') {
+      const r = rooms.get(String(m.code || '').toUpperCase().trim());
+      const name = cleanName(m.name);
+      if (!r) return send(ws, { t: 'error', msg: 'Partie introuvable.' });
+      if (!name) return send(ws, { t: 'error', msg: 'Entrez un pseudo.' });
+      if (r.phase !== 'lobby' || r.startAt) return send(ws, { t: 'error', msg: 'La partie a déjà commencé.' });
+      if (r.players.length >= MAX_PLAYERS) return send(ws, { t: 'error', msg: 'Partie pleine.' });
+      const p = { id: uid(), name, ws: null, tokens: START_TOKENS, timeline: [] };
+      r.players.push(p); bind(r, p);
+      return broadcast(r);
+    }
+
+    if (m.t === 'rejoin') {
+      const r = rooms.get(String(m.code || '').toUpperCase());
+      const p = r && r.players.find((x) => x.id === m.playerId);
+      if (!p) return send(ws, { t: 'error', msg: 'Session expirée.', fatal: true });
+      bind(r, p);
+      return broadcast(r);
+    }
+
+    if (m.t === 'leave' && room && player) {
+      if (room.phase === 'lobby') {
+        room.players = room.players.filter((x) => x !== player);
+        if (room.hostId === player.id && room.players[0]) room.hostId = room.players[0].id;
+        if (!room.players.length) rooms.delete(room.code);
+      }
+      player.ws = null;
+      const r = room; room = null; player = null;
+      scheduleReveal(r);
+      return broadcast(r);
+    }
+
+    if (room && player) enqueue(room, player, m);
+  });
+
+  ws.on('close', () => {
+    if (room && player && player.ws === ws) { player.ws = null; scheduleReveal(room); broadcast(room); }
+  });
+});
+
+setInterval(() => {
+  for (const ws of wss.clients) {
+    if (!ws.isAlive) { ws.terminate(); continue; }
+    ws.isAlive = false; ws.ping();
+  }
+  for (const [code, r] of rooms) {
+    if (Date.now() - r.touched > 6 * 3600e3) rooms.delete(code);
+  }
+}, 30000);
+
+server.listen(PORT, () => console.log(`Hitster en écoute sur le port ${PORT}`));

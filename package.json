@@ -1,0 +1,16 @@
+{
+  "name": "hitster-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hitster multijoueur dans le navigateur, sons via les extraits Deezer (30 s)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.21.0",
+    "ws": "^8.18.0"
+  }
+}

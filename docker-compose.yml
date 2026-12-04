@@ -1,0 +1,32 @@
+# Configuration PROD (derrière Traefik : TLS + SSO global-auth)
+#   docker compose up -d --build
+# Configuration locale : voir docker-compose.dev.yml
+services:
+  hitster:
+    build: .
+    container_name: hitster
+    restart: unless-stopped
+    volumes:
+      # Cache des titres, extraits audio et pochettes. Dossier de l'hôte configurable via HITSTER_CACHE (.env)
+      - type: bind
+        source: ${HITSTER_CACHE:-./cache}
+        target: /cache
+        bind:
+          create_host_path: true
+    networks:
+      - traefik-proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: traefik-proxy
+      traefik.http.routers.hitster.rule: Host(`${HITSTER_HOST:-hitster.dev.homeip.fr}`)
+      traefik.http.routers.hitster.entrypoints: websecure
+      traefik.http.routers.hitster.tls.certresolver: ${TRAEFIK_CERT_RESOLVER:-le}
+      # SSO : le middleware est porté par le service auth
+      traefik.http.routers.hitster.middlewares: ${AUTH_MIDDLEWARE:-global-auth@docker}
+      traefik.http.services.hitster.loadbalancer.server.port: "3000"
+      # Permet à auth/ de découvrir l'application
+      custom.project: hitster
+
+networks:
+  traefik-proxy:
+    external: true
