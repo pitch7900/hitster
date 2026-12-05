@@ -11,6 +11,7 @@ let lastSeq = -1;
 let plInput = '';          // contenu du champ playlist (conservé entre les rendus)
 let lastRevealSeq = -1;
 let seenBets = null;       // dernier état de mises déjà mis en avant
+let waitingJoin = false; // arrivé en cours de partie : en attente de la fin du tour
 const openTl = new Set(); // joueurs dont la ligne de temps est dépliée dans le classement
 let rulesOpen = false;    // fenêtre « Règles du jeu » ouverte (lobby) ?
 const form = { name: localStorage.getItem('hitsterName') || '', code: (new URLSearchParams(location.search).get('room') || '').toUpperCase() };
@@ -22,7 +23,7 @@ function connect() {
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
     if (m.t === 'state') {
-      S = m.s;
+      S = m.s; waitingJoin = false;
       S.skew = Date.now() - S.now; // décalage d'horloge client/serveur
       trackArrivals();
       if (S.current && S.current.now) S.current.skew = Date.now() - S.current.now; // décalage d'horloge client/serveur
@@ -30,9 +31,11 @@ function connect() {
       localStorage.setItem('hitster', JSON.stringify(sess));
       audioSync();
       render();
+    } else if (m.t === 'wait') {
+      waitingJoin = true; S = null; render();
     } else if (m.t === 'error') {
       toast(m.msg);
-      if (m.fatal) { sess = null; localStorage.removeItem('hitster'); S = null; render(); }
+      if (m.fatal) { sess = null; waitingJoin = false; localStorage.removeItem('hitster'); S = null; render(); }
     }
   };
   ws.onclose = () => setTimeout(connect, 1500);
@@ -72,12 +75,12 @@ function beep(freq, dur) {
   } catch { /* sans importance */ }
 }
 function trackArrivals() {
-  if (S.phase !== 'lobby') { knownIds = null; knownCode = null; return; }
+  if (S.phase === 'over') { knownIds = null; knownCode = null; return; }
   const ids = S.players.map((p) => p.id);
   if (knownIds && knownCode === S.code) {
     const added = ids.filter((id) => !knownIds.includes(id) && id !== S.you);
     if (added.length) {
-      added.forEach((id) => { freshIds.add(id); setTimeout(() => freshIds.delete(id), 1500); });
+      added.forEach((id) => { freshIds.add(id); setTimeout(() => freshIds.delete(id), S.phase === 'lobby' ? 1500 : 6000); });
       ping();
     }
   }
@@ -114,9 +117,15 @@ function render() {
   // Fond vert pendant son propre tour (placement, défis, révélation)
   const myTurn = !!S && S.turnId === S.you && ['placing', 'challenge', 'reveal'].includes(S.phase);
   document.body.classList.toggle('my-turn', myTurn);
-  if (!S) return renderHome();
+  if (!S) return waitingJoin ? renderWaiting() : renderHome();
   if (S.phase === 'lobby') return renderLobby();
   renderGame();
+}
+
+function renderWaiting() {
+  $app.innerHTML = `<div class="home"><div class="center"><img class="logo" src="img/logo.svg" alt="Hitster" width="160" height="160"></div>
+    <div class="panel center"><h2>⏳ Partie en cours</h2><p class="muted">Vous rejoindrez la partie à la fin du tour, avec 1 carte et ${2} jetons.</p>
+    <button class="ghost" data-act="leave">Annuler</button></div></div>`;
 }
 
 function renderHome() {
@@ -298,7 +307,7 @@ function renderGame() {
       ${timelineHtml(active, { board: true })}
     </div>
     <div class="panel scoreboard"><h2>🏆 Classement</h2>${boardOrder(!!rm)
-      .map((p, i) => `<div class="score-item" data-id="${p.id}" data-rank="${i}"><div class="score-row ${p.id === S.turnId ? 'active' : ''} ${p.connected ? '' : 'off'}" data-act="toggleTl" data-id="${p.id}" role="button" aria-expanded="${openTl.has(p.id)}" title="Voir la ligne de temps"><span class="rank">${i + 1}</span><span class="pname"><b>${esc(p.name)}</b>${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${chipStatus(p)}</span><span>🪙 ${p.tokens}</span><span class="pts">🃏 ${p.timeline.length}/${S.rules.win}</span><span class="chev">${openTl.has(p.id) ? '▾' : '▸'}</span></div>${openTl.has(p.id) ? timelineHtml(p, { mini: true }) : ''}</div>`).join('')}</div>
+      .map((p, i) => `<div class="score-item ${freshIds.has(p.id) ? 'joined' : ''}" data-id="${p.id}" data-rank="${i}"><div class="score-row ${p.id === S.turnId ? 'active' : ''} ${p.connected ? '' : 'off'}" data-act="toggleTl" data-id="${p.id}" role="button" aria-expanded="${openTl.has(p.id)}" title="Voir la ligne de temps"><span class="rank">${i + 1}</span><span class="pname"><b>${esc(p.name)}</b>${freshIds.has(p.id) ? ' <span class="newbadge">🆕 vient d’arriver</span>' : ''}${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${chipStatus(p)}</span><span>🪙 ${p.tokens}</span><span class="pts">🃏 ${p.timeline.length}/${S.rules.win}</span><span class="chev">${openTl.has(p.id) ? '▾' : '▸'}</span></div>${openTl.has(p.id) ? timelineHtml(p, { mini: true }) : ''}</div>`).join('')}</div>
     <div class="bottom-actions">
       ${S.hostId === S.you && ['placing', 'challenge'].includes(S.phase) && S.turnId !== S.you ? '<button class="ghost" data-act="skipTurn">👑 Passer le tour du joueur</button>' : ''}
       <button class="ghost" data-act="leave">Quitter la partie</button>
@@ -501,7 +510,7 @@ $app.addEventListener('click', (e) => {
       if (!openTl.delete(el.dataset.id)) openTl.add(el.dataset.id);
       return render();
     case 'leave':
-      send({ t: 'leave' }); sess = null; S = null; localStorage.removeItem('hitster'); audio.pause(); lastSeq = -1;
+      send({ t: 'leave' }); sess = null; S = null; waitingJoin = false; localStorage.removeItem('hitster'); audio.pause(); lastSeq = -1;
       return render();
     default: return send({ t: act });
   }

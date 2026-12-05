@@ -259,3 +259,9 @@ body:has(.sticky-sound) #app { padding-bottom: 72px; } /* ne pas masquer le bas 
 .score-item .timeline { margin: 6px 0 10px; }
 .score-item + .score-item { margin-top: 4px; }
 .score-item .score-row + .score-row { margin-top: 0; }
+
+/* Un joueur rejoint la partie entre deux tours : flash dans le classement */
+.score-item.joined .score-row { animation: joined 3.2s ease-out; }
+@keyframes joined { 0%, 55% { background: #ffd24a40; box-shadow: 0 0 18px #ffd24aa0; } 100% { box-shadow: none; } }
+.newbadge { color: var(--gold, #ffd24a); font-size: .75rem; font-weight: 700; animation: newbadge 6s ease-out forwards; }
+@keyframes newbadge { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }

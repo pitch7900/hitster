@@ -49,6 +49,8 @@ Tour d'un joueur (« joueur actif ») :
 5. **Fenêtre de résultat** (tous les joueurs) pendant ces 5 s : pochette, année, qui gagne la carte, mises perdues (−1 jeton), artiste trouvé ou raté, compte à rebours. Un clic sur le fond la ferme pour ce tour.
 6. **Tour suivant automatique** 5 s après la révélation (bouton « Tour suivant (5 s) » de la page de jeu pour accélérer, joueur actif ou hôte).
 
+**Arriver en cours de partie** : on peut rejoindre avec le code de la salle. Le nouvel arrivant attend la **fin du tour** (écran « Partie en cours »), puis reçoit 1 carte (jamais une carte déjà jouée dans la partie) et 2 jetons, comme au départ, sans rattrapage. Il est ajouté **en fin d'ordre de jeu** (le tour en cours n'est pas décalé) et un flash 🆕 prévient les autres dans le classement. Impossible si la partie est terminée.
+
 Un joueur qui atteint 10 cartes gagne (fin de partie au tour suivant). L'achat d'une carte (3 jetons) et le passage de titre existent encore côté serveur (`buy`, `skip`) mais n'ont plus de bouton dans l'interface. Modes Pro, Expert et coopératif non implémentés.
 
 ## Architecture
@@ -71,7 +73,7 @@ Principes :
 - **Une vue par joueur** : après chaque action le serveur envoie à chaque joueur connecté son `state` (fonction `viewFor`). Les années et titres des cartes en jeu ne sont envoyés **qu'à la révélation** ; les 8 choix d'artiste (noms et photos) ne vont qu'au joueur actif.
 - **File sérialisée par salle** : `room.queue` (chaîne de promesses). Toute action (`enqueue`) et tout minuteur (révélation auto, tour suivant auto) passent par elle, donc jamais deux mutations concurrentes. Après chaque étape : `scheduleReveal(room)` puis `broadcast(room)`. Une erreur levée par `handle()` (`throw new Error(msg)`) est renvoyée à l'émetteur seul (`{t:'error', msg}`).
 - **Audio** : le serveur ne transmet jamais l'identifiant Deezer. Le client lit `/audio/<jeton aléatoire>.mp3` (mp3 du cache, requêtes Range gérées). Un seul appareil joue le son (celui du créateur par défaut ; les autres l'activent avec le bouton 🔇/🔊).
-- Salles purgées après 6 h d'inactivité ; 4 lettres de code (sans I/O) ; 10 joueurs max ; on ne peut rejoindre qu'au lobby.
+- Salles purgées après 6 h d'inactivité ; 4 lettres de code (sans I/O) ; 10 joueurs max ; au lobby on rejoint tout de suite ; en cours de partie l'arrivant passe par `room.waiting` (voir Règles).
 
 ## Structures de données
 
@@ -94,7 +96,9 @@ Room = {
   winnerId: string | null,
   queue: Promise,                // file sérialisée (voir Architecture)
   touched: number,               // Date.now() du dernier broadcast (purge)
-  warming: boolean               // préchargement de la pioche en cours
+  warming: boolean,              // préchargement de la pioche en cours
+  waiting: Player[],             // arrivants en cours de partie, admis à la fin du tour (admitWaiting)
+  drawn: Set<string>             // ids Deezer déjà tirés dans la partie : la pioche n'en redonne jamais deux fois le même
 }
 
 Player = {
@@ -155,12 +159,12 @@ Les horodatages (`deadline`, `nextAt`) sont en horloge serveur ; le client calcu
 
 ## Protocole WebSocket
 
-Endpoint `/ws`, messages JSON `{ t: <action>, ... }`. Le serveur répond par `{t:'state', s}` (à tous les joueurs après chaque action) ou `{t:'error', msg, fatal?}` (à l'émetteur).
+Endpoint `/ws`, messages JSON `{ t: <action>, ... }`. Le serveur répond par `{t:'state', s}` (à tous les joueurs après chaque action), `{t:'error', msg, fatal?}` (à l'émetteur) ou `{t:'wait', code}` (arrivant en attente de la fin du tour : il ne reçoit pas de `state` avant son admission, et ne peut envoyer que `leave`).
 
 | Action (`t`) | Paramètres | Qui / quand | Effet |
 |---|---|---|---|
 | `create` | `name` | n'importe qui | crée la salle, le joueur devient hôte, charge la playlist par défaut |
-| `join` | `code`, `name` | lobby uniquement | ajoute le joueur |
+| `join` | `code`, `name` | lobby, ou partie en cours (pas terminée, pas pendant le décompte de départ) | au lobby : ajoute le joueur. En cours de partie : réponse `{t:'wait', code}`, le joueur rejoint à la fin du tour (admission immédiate si on est déjà en `reveal`) |
 | `rejoin` | `code`, `playerId` | reconnexion | rattache la socket au joueur (état conservé) |
 | `leave` | – | tous | quitte (retiré au lobby, sinon simplement déconnecté) |
 | `setPlaylist` | `input` | hôte, lobby | charge une playlist (voir `loadSource`) |
@@ -188,6 +192,7 @@ lobby ──start──▶ placing ──place──▶ challenge ──(révél
 ```
 
 - `scheduleReveal(room)` (rappelé après chaque action, connexion/déconnexion, et après le démarrage de partie et le tour suivant automatique) pose un seul `setTimeout` (`cur.timer`). En phase `placing` il vise `startedAt + CLIP_MS` : à l'échéance, `resolveTimeout` défausse la carte (tour perdu) et passe en `reveal`. En phase `challenge`, sur l'échéance utile : `readyEarly` (artiste répondu et plus d'indécis → `REVEAL_DELAY_MS`) sinon `revealAt(cur) = min(deadline si artiste répondu, hardEnd)`. Au déclenchement, la condition est **re-vérifiée dans la file** avant `resolveReveal`.
+- `admitWaiting(room)` : appelé au début de `nextTurn` (et tout de suite si un `join` arrive pendant `reveal`). Pour chaque arrivant : `drawCard`, 1 carte, `START_TOKENS` jetons, `players.push` (en fin d'ordre, `room.turn` inchangé). `endGame` renvoie une erreur fatale aux arrivants encore en attente.
 - `scheduleNext(room)` (appelé par `resolveReveal`) pose le minuteur de tour suivant ; il vérifie `room.cur === cur && phase === 'reveal'` avant `nextTurn`.
 - `undecided(room)` = joueurs non-actifs connectés, sans pari, sans passe, avec `canBet` (≥ 1 jeton et un emplacement libre).
 - `resolveReveal` : `slotOk(timeline, slot, year)` vérifie l'ordre chronologique (égalité d'année acceptée) ; `insertSorted` insère après les cartes de même année.
@@ -202,6 +207,7 @@ lobby ──start──▶ placing ──place──▶ challenge ──(révél
 - Animation du classement (`boardOrder`, `snapshotBoard`, `animateBoard`) : pendant la fenêtre de résultat l'ancien ordre reste affiché ; à sa disparition, la ligne qui monte glisse et clignote en vert.
 - Le son est activé par défaut sur chaque appareil (`playHere = true`) ; le bouton 🔊/🔇 le coupe localement.
 - Le champ playlist du lobby a un bouton « 📋 Coller » (`navigator.clipboard.readText`).
+- Arrivée d'un joueur : `trackArrivals` suit les nouveaux ids dans toutes les phases (hors fin de partie) ; en jeu, sa ligne du classement clignote et porte le badge « 🆕 vient d'arriver » (`.joined`, `.newbadge`). Écran `renderWaiting()` pour l'arrivant en attente (`waitingJoin`).
 - Session conservée dans `localStorage` (`hitster` = `{code, playerId}`, `hitsterName`) ; reconnexion automatique par `rejoin`.
 - Mise en page mobile d'abord (une colonne, lignes de temps défilantes, panneau « autres lignes de temps » repliable).
 

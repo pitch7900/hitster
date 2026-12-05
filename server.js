@@ -88,7 +88,7 @@ const cleanName = (n) => String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim(
 function createRoom() {
   const room = {
     code: newCode(), hostId: null, players: [], phase: 'lobby',
-    playlist: { status: 'none' }, tracks: [], deck: [],
+    playlist: { status: 'none' }, tracks: [], deck: [], waiting: [], drawn: new Set(),
     turn: 0, cur: null, seq: 0, winnerId: null, queue: Promise.resolve(), touched: Date.now(),
   };
   rooms.set(room.code, room);
@@ -137,9 +137,11 @@ function broadcast(room) {
 async function drawCard(room) {
   for (let tries = 0; tries < 12 && room.deck.length; tries++) {
     const t = room.deck.pop();
+    if (room.drawn.has(String(t.deezerId))) continue; // déjà joué (ex. même titre présent deux fois dans la playlist)
     try {
       const c = await resolveTrack(t);
       if (c) {
+        room.drawn.add(String(t.deezerId));
         c.preview = c.localAudio ? `/audio/${audioToken(c.id)}.mp3` : c.preview;
         warm(room);
         return c;
@@ -177,6 +179,7 @@ async function loadPlaylist(room, input) {
 async function startGame(room) {
   if (room.playlist.status !== 'ready') throw new Error('Chargez une playlist d’abord.');
   room.deck = shuffle(room.tracks.slice());
+  room.drawn = new Set(); room.waiting = [];
   room.winnerId = null; room.cur = null; room.seq = 0;
   for (const p of room.players) { p.timeline = []; p.tokens = START_TOKENS; }
   for (const p of room.players) {
@@ -278,7 +281,21 @@ function artistPictures(room, names) {
   });
 }
 
+// Arrivants en cours de partie : ils attendent la fin du tour, puis reçoivent 1 carte (jamais déjà jouée) et START_TOKENS jetons, en fin d'ordre de jeu
+async function admitWaiting(room) {
+  const list = room.waiting.splice(0);
+  for (const p of list) {
+    if (!p.ws) continue; // parti pendant l'attente
+    if (room.players.length >= MAX_PLAYERS) { send(p.ws, { t: 'error', msg: 'Partie pleine.', fatal: true }); continue; }
+    const c = await drawCard(room);
+    if (!c) { send(p.ws, { t: 'error', msg: 'Plus de titres disponibles.', fatal: true }); continue; }
+    p.timeline = [c]; p.tokens = START_TOKENS;
+    room.players.push(p); // en fin d'ordre : room.turn ne bouge pas
+  }
+}
+
 function endGame(room) {
+  for (const p of room.waiting.splice(0)) send(p.ws, { t: 'error', msg: 'La partie est terminée.', fatal: true });
   room.phase = 'over';
   if (!room.winnerId) {
     const best = [...room.players].sort((a, b) => b.timeline.length - a.timeline.length)[0];
@@ -338,6 +355,7 @@ function scheduleNext(room) {
 
 async function nextTurn(room) {
   if (room.winnerId) return endGame(room);
+  await admitWaiting(room);
   room.turn = (room.turn + 1) % room.players.length;
   await startTurn(room);
 }
@@ -464,6 +482,7 @@ async function handle(room, player, m) {
     case 'restart':
       if (!isHost || room.phase !== 'over') fail('Réservé à l’hôte.');
       room.phase = 'lobby'; room.cur = null; room.winnerId = null;
+      room.players.push(...room.waiting.splice(0).filter((p) => p.ws));
       for (const p of room.players) { p.timeline = []; p.tokens = START_TOKENS; }
       return;
 
@@ -510,11 +529,21 @@ wss.on('connection', (ws) => {
       const name = cleanName(m.name);
       if (!r) return send(ws, { t: 'error', msg: 'Partie introuvable.' });
       if (!name) return send(ws, { t: 'error', msg: 'Entrez un pseudo.' });
-      if (r.phase !== 'lobby' || r.startAt) return send(ws, { t: 'error', msg: 'La partie a déjà commencé.' });
-      if (r.players.length >= MAX_PLAYERS) return send(ws, { t: 'error', msg: 'Partie pleine.' });
+      if (r.startAt) return send(ws, { t: 'error', msg: 'La partie démarre, réessayez dans un instant.' });
+      if (r.players.length + r.waiting.length >= MAX_PLAYERS) return send(ws, { t: 'error', msg: 'Partie pleine.' });
       const p = { id: uid(), name, ws: null, tokens: START_TOKENS, timeline: [] };
-      r.players.push(p); bind(r, p);
-      return broadcast(r);
+      if (r.phase === 'lobby') { r.players.push(p); bind(r, p); return broadcast(r); }
+      // Partie en cours : on attend la fin du tour (pas de changement de joueurs pendant un tour)
+      if (r.phase === 'over' || r.winnerId) return send(ws, { t: 'error', msg: 'La partie est terminée.' });
+      r.waiting.push(p); bind(r, p);
+      send(ws, { t: 'wait', code: r.code });
+      if (r.phase === 'reveal') { // déjà entre deux tours : admission immédiate (dans la file de la salle)
+        r.queue = r.queue
+          .then(() => { if (r.phase === 'reveal' && !r.winnerId) return admitWaiting(r); })
+          .catch((e) => console.warn('admission:', e.message))
+          .then(() => broadcast(r));
+      }
+      return;
     }
 
     if (m.t === 'rejoin') {
@@ -537,10 +566,15 @@ wss.on('connection', (ws) => {
       return broadcast(r);
     }
 
+    if (room && player && room.waiting.includes(player)) {
+      if (m.t === 'leave') { room.waiting = room.waiting.filter((x) => x !== player); player.ws = null; room = null; player = null; }
+      return;
+    }
     if (room && player) enqueue(room, player, m);
   });
 
   ws.on('close', () => {
+    if (room && player && room.waiting.includes(player)) { room.waiting = room.waiting.filter((x) => x !== player); return; }
     if (room && player && player.ws === ws) { player.ws = null; scheduleReveal(room); broadcast(room); }
   });
 });
