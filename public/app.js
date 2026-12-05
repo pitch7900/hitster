@@ -5,6 +5,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 let ws, S = null, guestFails = 0;
 let sess = JSON.parse(localStorage.getItem('hitster') || 'null');
+let games = JSON.parse(localStorage.getItem('hitsterGames') || '[]'); // parties démarrées où ce navigateur a un joueur
+let resumable = [];      // celles qu'on peut reprendre (confirmées par le serveur)
+const saveGames = () => localStorage.setItem('hitsterGames', JSON.stringify(games));
 let playHere = true;
 let revealClosed = -1;       // seq du tour dont la fenêtre de résultat a été fermée
 let lastSeq = -1;
@@ -29,18 +32,25 @@ function connect() {
   const path = invite ? `/ws-guest?room=${invite.code}&t=${encodeURIComponent(invite.token)}` : '/ws';
   let opened = false;
   ws = new WebSocket((location.protocol === 'https:' ? 'wss' : 'ws') + '://' + location.host + path);
-  ws.onopen = () => { opened = true; guestFails = 0; if (sess) send({ t: 'rejoin', code: sess.code, playerId: sess.playerId }); };
+  ws.onopen = () => { opened = true; guestFails = 0; if (sess) send({ t: 'rejoin', code: sess.code, playerId: sess.playerId }); else if (!invite && games.length) send({ t: 'resume', games }); };
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
     if (m.t === 'state') {
       S = m.s; waitingJoin = false;
       S.skew = Date.now() - S.now; // décalage d'horloge client/serveur
       trackArrivals();
+      ensureAvatar();
       if (S.current && S.current.now) S.current.skew = Date.now() - S.current.now; // décalage d'horloge client/serveur
       sess = { code: S.code, playerId: S.you };
       localStorage.setItem('hitster', JSON.stringify(sess));
+      games = games.filter((g) => g.code !== S.code);
+      if (!S.guest && !['lobby', 'over'].includes(S.phase)) games.push({ code: S.code, playerId: S.you });
+      saveGames();
       audioSync();
       render();
+    } else if (m.t === 'games') {
+      resumable = m.list; games = games.filter((g) => m.list.some((x) => x.code === g.code)); saveGames();
+      if (!S) render();
     } else if (m.t === 'wait') {
       waitingJoin = true; S = null; render();
     } else if (m.t === 'error') {
@@ -158,8 +168,7 @@ function renderHome() {
   if (invite) return renderInvite();
   $app.innerHTML = `
     <div class="home">
-      <div class="center"><img class="logo" src="img/logo.svg" alt="Hitster" width="240" height="240"><h1 class="sr-only">Hitster web</h1>
-      <p class="muted">Placez les chansons dans l’ordre chronologique.</p></div>
+      <div class="center"><img class="logo" src="img/logo.svg" alt="Hitster" width="240" height="240"><h1 class="sr-only">Hitster web</h1></div>
       <div class="panel home-card">
         <label for="name" class="muted">Votre pseudo</label>
         <input id="name" maxlength="20" placeholder="Pseudo" value="${esc(form.name)}" autocomplete="nickname">
@@ -170,6 +179,7 @@ function renderHome() {
         </div>
         ${form.code ? '<div class="or">ou</div><button class="ghost" data-act="create">Créer ma propre partie</button>' : ''}
       </div>
+      ${resumable.length ? `<div class="panel home-card resume"><h2>Parties en cours</h2>${resumable.map((g) => `<div class="resume-row"><div><b>Salle ${esc(g.code)}</b>${g.host ? ' 👑' : ''}<div class="muted">${g.players} joueur${g.players > 1 ? 's' : ''} · ${g.online} en ligne · vous : ${esc(g.name)}</div></div><button data-act="resume" data-code="${esc(g.code)}">Reprendre</button></div>`).join('')}</div>` : ''}
     </div>`;
 }
 
@@ -186,6 +196,64 @@ function playlistPanel(isHost) {
       <button class="ghost small" data-act="setPlaylist">Charger</button></div></details>` : ''}</div>`;
 }
 
+// Pastille ronde : photo de profil si le joueur est authentifié et en a une, sinon son initiale sur une couleur dérivée du pseudo
+function avatarHtml(p) {
+  let h = 0;
+  for (const c of p.name) h = (h * 31 + c.codePointAt(0)) % 360;
+  return `<span class="avatar" style="--h:${h}">${esc([...p.name][0] || '?').toUpperCase()}${p.avatar ? `<img src="${esc(p.avatar)}" alt="" onerror="this.remove()">` : ''}</span>`;
+}
+
+// Une pastille par joueur du lobby : avatar (point vert = en ligne), nom, 👑 pour l'hôte
+function lobbyPlayerHtml(p) {
+  return `<li class="lobby-player ${p.connected ? '' : 'off'} ${freshIds.has(p.id) ? 'pop' : ''}" title="${p.connected ? 'En ligne' : 'Hors ligne'}">
+    ${avatarHtml(p)}
+    <span class="pl-name">${esc(p.name)}${p.id === S.hostId ? ' <span class="crown" title="Hôte">👑</span>' : ''}${p.id === S.you ? ' <span class="you-note">(vous)</span>' : ''}</span></li>`;
+}
+
+// Joueur authentifié : retrouve sa photo auprès du service d'auth et la partage avec les autres joueurs. Sources, dans l'ordre :
+//  1. profile_picture_url de /auth/me.json : si c'est une URL externe (Google), le serveur la télécharge (liste blanche) ;
+//  2. si c'est un chemin du service d'auth, ou à défaut /auth/me/picture (photo stockée par l'auth : Microsoft, initiales générées…),
+//     le navigateur la récupère avec son cookie, la réduit en JPEG 96×96 et l'envoie.
+// Sans service d'auth (ex. localhost) on garde l'initiale.
+let avatarTriedFor = null;
+async function findMyPhoto() {
+  let url = null;
+  try {
+    const r = await fetch('/auth/me.json', { credentials: 'same-origin' });
+    if (r.ok) url = (await r.json()).profile_picture_url || null;
+  } catch { /* pas de service d'auth */ }
+  // Photo hébergée par Google : le serveur la télécharge lui-même (liste blanche)
+  try { if (url && /(^|\.)googleusercontent\.com$/i.test(new URL(url).hostname)) return { url, source: 'google' }; } catch { /* URL invalide */ }
+  // Sinon le navigateur la récupère : chemin du service d'auth (cookie) ou URL externe lisible en CORS, puis /auth/me/picture
+  for (const src of [url, '/auth/me/picture']) {
+    if (!src) continue;
+    const same = src.startsWith('/');
+    try {
+      const r = await fetch(src, same ? { credentials: 'same-origin' } : { mode: 'cors', credentials: 'omit' });
+      if (r.ok && /^image\//.test(r.headers.get('content-type') || '')) return { blob: await r.blob(), source: src };
+    } catch { /* source suivante */ }
+  }
+  return null;
+}
+async function ensureAvatar() {
+  if (!S || S.guest || avatarTriedFor === S.code + S.you) return;
+  const mine = S.players.find((p) => p.id === S.you);
+  if (!mine || mine.avatar) return;
+  avatarTriedFor = S.code + S.you;
+  try {
+    const photo = await findMyPhoto();
+    console.info('[hitster] photo de profil :', photo ? photo.source : 'aucune (initiale)');
+    if (!photo) return;
+    if (photo.url) return send({ t: 'avatar', url: photo.url });
+    const bmp = await createImageBitmap(photo.blob);
+    const c = document.createElement('canvas'); c.width = c.height = 96;
+    const g = c.getContext('2d'), side = Math.min(bmp.width, bmp.height);
+    g.fillStyle = '#2a2142'; g.fillRect(0, 0, 96, 96); // fond pour les PNG transparents
+    g.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 96, 96);
+    send({ t: 'avatar', data: c.toDataURL('image/jpeg', 0.82).split(',')[1] });
+  } catch { /* pas de photo : sans importance */ }
+}
+
 function renderLobby() {
   const isHost = S.hostId === S.you;
   const link = S.invite ? `${location.origin}/join/${S.code}/${S.invite}` : `${location.origin}/?room=${S.code}`;
@@ -194,8 +262,8 @@ function renderLobby() {
     <div class="panel center lobby-head"><img class="logo" src="img/logo.svg" alt="Hitster" width="120" height="120"><h1 class="sr-only">Hitster</h1>
       <div class="muted">Code de la partie</div><div class="code">${S.code}</div>
       ${S.guest ? '' : `<button class="ghost small" data-act="copyLink" data-link="${esc(link)}">🔗 Copier le lien d’invitation</button>`}</div>
-    <div class="panel"><h2>Joueurs (${S.players.length})</h2>
-      <div class="players wrap">${S.players.map((p) => `<div class="chip ${p.connected ? '' : 'off'} ${freshIds.has(p.id) ? 'pop' : ''}">${esc(p.name)}${p.id === S.hostId ? ' 👑' : ''}${p.id === S.you ? ' <span class="badge">(vous)</span>' : ''}</div>`).join('')}</div></div>
+    <div class="panel"><h2>Joueurs <span class="count">${S.players.length} / ${S.rules.maxPlayers}</span></h2>
+      <ul class="lobby-players">${S.players.map(lobbyPlayerHtml).join('')}</ul></div>
     ${playlistPanel(isHost)}
     <button class="rules-btn" data-act="rules"><span class="ico">📖</span> Règles du jeu <span class="chev">›</span></button>
     <div class="lobby-actions">
@@ -307,6 +375,7 @@ function statusText() {
 function actionsHtml() {
   const imActive = S.turnId === S.you, isHost = S.hostId === S.you, btn = [], host = [];
   if (S.phase === 'challenge' && !imActive && S.current.pending.includes(S.you)) btn.push('<button class="gold" data-act="passBet">Passer (ne pas miser)</button>');
+  if (isHost && ['placing', 'challenge'].includes(S.phase) && !imActive) host.push('<button class="ghost small" data-act="skipTurn">👑 Passer le tour du joueur</button>');
   if (S.phase === 'challenge' && isHost) host.push('<button class="ghost small" data-act="reveal">👑 Forcer la révélation</button>');
   if (S.phase === 'reveal') {
     if (imActive || isHost) btn.push('<button data-act="next">Tour suivant <span id="nextcount"></span></button>');
@@ -323,21 +392,22 @@ function renderGame() {
   const rm = revealModal(); // fenêtre de résultat (vide si fermée ou hors révélation)
   const oldBoard = snapshotBoard(); // positions du classement avant la réécriture, pour animer les changements de rang
   $app.innerHTML = `
-    <div class="sticky-room">Salle ${S.code}</div>
-    <button class="ghost sticky-sound" data-act="sound" title="${playHere ? 'Son activé ici' : 'Activer le son ici'}">${playHere ? '🔊' : '🔇'}</button>
     <div class="panel">
       <div class="status">${statusText()}</div>
       ${mystery ? `<div class="mystery"><div class="disc" id="disc"></div>
         <div class="grow"><div class="bar"><i id="prog"></i></div></div></div>` : ''}
       <div class="actions">${actionsHtml()}</div>
-      <h2 class="tl-title"><b>${esc(active.name)}</b>${active.id === S.you ? ' <span class="you">(vous)</span>' : ''}</h2>
+      <h2 class="tl-title">${avatarHtml(active)}<b>${esc(active.name)}</b>${active.id === S.you ? ' <span class="you">(vous)</span>' : ''}</h2>
       ${timelineHtml(active, { board: true })}
     </div>
     <div class="panel scoreboard"><h2>🏆 Classement</h2>${boardOrder(!!rm)
-      .map((p, i) => `<div class="score-item ${freshIds.has(p.id) ? 'joined' : ''}" data-id="${p.id}" data-rank="${i}"><div class="score-row ${p.id === S.turnId ? 'active' : ''} ${p.connected ? '' : 'off'}" data-act="toggleTl" data-id="${p.id}" role="button" aria-expanded="${openTl.has(p.id)}" title="Voir la ligne de temps"><span class="rank">${i + 1}</span><span class="pname"><b>${esc(p.name)}</b>${freshIds.has(p.id) ? ' <span class="newbadge">🆕 vient d’arriver</span>' : ''}${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${chipStatus(p)}</span><span>🪙 ${p.tokens}</span><span class="pts">🃏 ${p.timeline.length}/${S.rules.win}</span><span class="chev">${openTl.has(p.id) ? '▾' : '▸'}</span></div>${openTl.has(p.id) ? timelineHtml(p, { mini: true }) : ''}</div>`).join('')}</div>
-    <div class="bottom-actions">
-      ${S.hostId === S.you && ['placing', 'challenge'].includes(S.phase) && S.turnId !== S.you ? '<button class="ghost" data-act="skipTurn">👑 Passer le tour du joueur</button>' : ''}
-      <button class="ghost" data-act="leave">Quitter la partie</button>
+      .map((p, i) => `<div class="score-item ${freshIds.has(p.id) ? 'joined' : ''}" data-id="${p.id}" data-rank="${i}"><div class="score-row ${p.id === S.turnId ? 'active' : ''} ${p.connected ? '' : 'off'}" data-act="toggleTl" data-id="${p.id}" role="button" aria-expanded="${openTl.has(p.id)}" title="Voir la ligne de temps"><span class="rank">${i + 1}</span>${avatarHtml(p)}<span class="pname"><b>${esc(p.name)}</b>${freshIds.has(p.id) ? ' <span class="newbadge">🆕 vient d’arriver</span>' : ''}${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${chipStatus(p)}</span><span>🪙 ${p.tokens}</span><span class="pts">🃏 ${p.timeline.length}/${S.rules.win}</span><span class="chev">${openTl.has(p.id) ? '▾' : '▸'}</span></div>${openTl.has(p.id) ? timelineHtml(p, { mini: true }) : ''}</div>`).join('')}</div>
+    <div class="bottom-bar">
+      <div class="bar-row">
+        <span class="room-pill">Salle ${S.code}</span>
+        <button class="bar-leave" data-act="leave">Quitter la partie</button>
+        <button class="ghost bar-sound" data-act="sound" title="${playHere ? 'Son activé ici' : 'Activer le son ici'}">${playHere ? '🔊' : '🔇'}</button>
+      </div>
     </div>
     ${artistModal()}${rm}`;
   document.querySelectorAll('.timeline').forEach((t, i) => { t.scrollLeft = scrolls[i] || 0; });
@@ -459,21 +529,22 @@ function revealModal() {
   const cur = S.current;
   if (S.phase !== 'reveal' || !cur || !cur.result || revealClosed === cur.seq) return '';
   const r = cur.result, c = cur.card, active = byId(S.turnId), you = (p) => (p.id === S.you ? ' (vous)' : '');
+  const who = (p) => `<span class="who">${avatarHtml(p)}<b>${esc(p.name)}</b></span>`;
   const line = (cls, html) => `<div class="result ${cls}">${html}</div>`;
   let h = '';
-  if (r.type === 'kept') h += line('good', `✅ <b>${esc(active.name)}</b>${you(active)} a bien placé la carte et la garde.`);
-  else if (r.type === 'stolen') { const t = byId(r.by); h += line('good', `🔥 <b>${esc(t.name)}</b>${you(t)} vole la carte avec HITSTER !`); }
-  else if (r.timeout) h += line('badr', `⏱ <b>${esc(active.name)}</b>${you(active)} n’a pas placé la carte à temps : tour perdu.`);
-  else h += line('badr', `❌ <b>${esc(active.name)}</b>${you(active)} a mal placé la carte, personne ne la prend : elle est défaussée.`);
+  if (r.type === 'kept') h += line('good', `✅ ${who(active)}${you(active)} a bien placé la carte et la garde.`);
+  else if (r.type === 'stolen') { const t = byId(r.by); h += line('good', `🔥 ${who(t)}${you(t)} vole la carte avec HITSTER !`); }
+  else if (r.timeout) h += line('badr', `⏱ ${who(active)}${you(active)} n’a pas placé la carte à temps : tour perdu.`);
+  else h += line('badr', `❌ ${who(active)}${you(active)} a mal placé la carte, personne ne la prend : elle est défaussée.`);
   for (const ch of cur.challenges) {
     if (r.type === 'stolen' && ch.playerId === r.by) continue;
     const p = byId(ch.playerId);
-    h += line('badr', `🪙 <b>${esc(p.name)}</b>${you(p)} avait misé et s’est trompé : mise perdue (−1 jeton).`);
+    h += line('badr', `🪙 ${who(p)}${you(p)} avait misé et s’est trompé : mise perdue (−1 jeton).`);
   }
   const g = r.artist;
   if (g) {
-    if (g.correct) h += line('good', `🎤 <b>${esc(active.name)}</b>${you(active)} a trouvé l’artiste !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}`);
-    else h += line('badr', `🎤 <b>${esc(active.name)}</b>${you(active)} a répondu « ${esc(g.guess)} » : raté.`);
+    if (g.correct) h += line('good', `🎤 ${who(active)}${you(active)} a trouvé l’artiste !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}`);
+    else h += line('badr', `🎤 ${who(active)}${you(active)} a répondu « ${esc(g.guess)} » : raté.`);
   } else if (!r.timeout) h += line('muted', `🎤 L’artiste n’a pas été choisi.`);
   return `<div class="modal modal-bg" data-act="closeReveal"><div class="modal-box reveal-modal" role="dialog" aria-modal="true">
     ${c.cover ? `<img class="reveal-cover" src="${esc(c.cover)}" alt="">` : ''}
@@ -538,8 +609,15 @@ $app.addEventListener('click', (e) => {
       if (!openTl.delete(el.dataset.id)) openTl.add(el.dataset.id);
       return render();
     case 'leave':
+      if (S && ['lobby', 'over'].includes(S.phase)) { games = games.filter((g) => g.code !== S.code); saveGames(); }
       send({ t: 'leave' }); sess = null; S = null; waitingJoin = false; localStorage.removeItem('hitster'); audio.pause(); lastSeq = -1;
+      if (games.length) send({ t: 'resume', games });
       return render();
+    case 'resume': { // reprend une partie en cours quittée
+      const g = games.find((x) => x.code === el.dataset.code);
+      if (!g) return;
+      sess = { code: g.code, playerId: g.playerId }; return send({ t: 'rejoin', code: g.code, playerId: g.playerId });
+    }
     default: return send({ t: act });
   }
 });

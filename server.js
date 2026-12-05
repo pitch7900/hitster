@@ -42,6 +42,41 @@ app.get('/cover/:id.jpg', (req, res) => {
   res.type('image/jpeg');
   res.sendFile(f);
 });
+// Avatars des joueurs authentifiés, gardés en mémoire et servis sous une URL aléatoire (les invités les voient aussi).
+// Deux sources : une image envoyée par leur navigateur (récupérée sur /auth/me/picture du service d'auth), ou l'URL d'une photo
+// externe (compte Google) que le serveur télécharge lui-même, en liste blanche stricte (pas de SSRF).
+const avatars = new Map(); // jeton -> { buf, type }
+const AVATAR_MAX = 40 * 1024;
+const AVATAR_HOSTS = /(^|\.)googleusercontent\.com$/i;
+function imageType(b) {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
+  if (b.length > 8 && b.readUInt32BE(0) === 0x89504e47) return 'image/png';
+  if (b.length > 12 && b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') return 'image/webp';
+  return null;
+}
+function storeAvatar(player, buf) {
+  const type = imageType(buf);
+  if (buf.length < 100 || buf.length > AVATAR_MAX || !type) throw new Error('Image invalide.');
+  if (player.avatar) avatars.delete(player.avatar);
+  player.avatar = crypto.randomBytes(9).toString('hex');
+  avatars.set(player.avatar, { buf, type });
+  if (avatars.size > 1000) avatars.delete(avatars.keys().next().value);
+}
+async function fetchAvatarUrl(player, raw) {
+  const u = new URL(String(raw));
+  if (u.protocol !== 'https:' || u.username || u.password || u.port || !AVATAR_HOSTS.test(u.hostname)) throw new Error('Source refusée.');
+  const href = u.href.replace(/=s\d+(-c)?$/, '=s96-c'); // taille réduite côté Google
+  const r = await fetch(href, { redirect: 'manual', signal: AbortSignal.timeout(4000), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; HitsterWeb/1.0)' } });
+  if (r.status !== 200 || Number(r.headers.get('content-length') || 0) > 200 * 1024) throw new Error('Téléchargement impossible.');
+  storeAvatar(player, Buffer.from(await r.arrayBuffer()));
+}
+app.get('/avatar/:token.jpg', (req, res) => {
+  const a = avatars.get(req.params.token);
+  if (!a) return res.sendStatus(404);
+  res.set({ 'Cache-Control': 'public, max-age=86400, immutable', 'X-Content-Type-Options': 'nosniff' });
+  res.type(a.type).send(a.buf);
+});
+
 // Photos d'artistes : téléchargées une seule fois depuis le CDN Deezer, puis servies depuis le cache disque (HITSTER_CACHE)
 const artistUrls = new Map(); // id d'artiste -> URL Deezer d'origine (remplie quand une question d'artiste est posée)
 app.get('/artist/:id.jpg', async (req, res) => {
@@ -104,7 +139,7 @@ app.get('/join/:code/:token', (req, res) => {
 
 app.use(express.static(path.join(__dirname, 'public')));
 const server = http.createServer(app);
-const wss = new WebSocketServer({ noServer: true });
+const wss = new WebSocketServer({ noServer: true, maxPayload: 256 * 1024 });
 server.on('upgrade', (req, socket, head) => {
   const reject = (code, text) => { socket.write(`HTTP/1.1 ${code} ${text}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`); socket.destroy(); };
   const url = new URL(req.url, 'http://x');
@@ -186,9 +221,9 @@ function viewFor(room, pid) {
     code: room.code, you: pid, guest: isGuest, invite: isGuest ? undefined : room.invite, hostId: room.hostId, phase: room.phase, startAt: room.startAt || null, now: Date.now(),
     turnId: active ? active.id : null, current,
     playlist: room.playlist, deckLeft: room.deck.length, winnerId: room.winnerId,
-    rules: { win: WIN_CARDS, maxTokens: MAX_TOKENS, buyCost: BUY_COST },
+    rules: { win: WIN_CARDS, maxTokens: MAX_TOKENS, buyCost: BUY_COST, maxPlayers: MAX_PLAYERS },
     players: room.players.map((p) => ({
-      id: p.id, name: p.name, tokens: p.tokens, connected: !!p.ws, timeline: p.timeline.map(pub),
+      id: p.id, name: p.name, tokens: p.tokens, connected: !!p.ws, guest: !!p.guest, avatar: p.avatar ? '/avatar/' + p.avatar + '.jpg' : null, timeline: p.timeline.map(pub),
     })),
   };
 }
@@ -544,6 +579,17 @@ async function handle(room, player, m) {
       return;
     }
 
+    case 'avatar': // photo de profil (utilisateurs authentifiés seulement, une fois toutes les 5 s au plus)
+      if (player.guest) fail('Réservé aux utilisateurs connectés.');
+      if (player.avatarAt && Date.now() - player.avatarAt < 5000) return;
+      player.avatarAt = Date.now();
+      if (typeof m.url === 'string') { // photo externe : téléchargée hors de la file (ne bloque pas la partie), sans erreur visible si elle échoue
+        fetchAvatarUrl(player, m.url).then(() => broadcast(room)).catch((e) => console.warn('avatar:', e.message));
+        return;
+      }
+      storeAvatar(player, Buffer.from(String(m.data || ''), 'base64'));
+      return;
+
     case 'restart':
       if (!isHost || room.phase !== 'over') fail('Réservé à l’hôte.');
       room.phase = 'lobby'; room.cur = null; room.winnerId = null;
@@ -610,6 +656,18 @@ wss.on('connection', (ws) => {
           .then(() => broadcast(r));
       }
       return;
+    }
+
+    if (m.t === 'resume') { // parties en cours que ce navigateur a quittées et où il peut revenir (jamais pour un invité)
+      if (ws.guest || !Array.isArray(m.games)) return;
+      const list = [];
+      for (const g of m.games.slice(0, 10)) {
+        const r = rooms.get(String(g && g.code || '').toUpperCase());
+        const p = r && r.players.find((x) => x.id === (g && g.playerId));
+        if (!p || p.guest || p.ws || r.phase === 'lobby' || r.phase === 'over') continue;
+        list.push({ code: r.code, playerId: p.id, phase: r.phase, players: r.players.length, online: r.players.filter((x) => x.ws).length, host: r.hostId === p.id, name: p.name });
+      }
+      return send(ws, { t: 'games', list });
     }
 
     if (m.t === 'rejoin') {

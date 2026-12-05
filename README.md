@@ -143,8 +143,8 @@ Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, 
 { t: 'state', s: {
   code, you /* mon playerId */, guest /* suis-je un invité ? */, invite /* jeton d'invitation, absent pour un invité */, hostId, phase, turnId /* id du joueur actif */,
   playlist, deckLeft, winnerId,
-  rules: { win, maxTokens, buyCost },
-  players: [{ id, name, tokens, connected, timeline: pub(Card)[] }],
+  rules: { win, maxTokens, buyCost, maxPlayers },
+  players: [{ id, name, tokens, connected, guest, avatar /* '/avatar/<jeton>.jpg' ou null */, timeline: pub(Card)[] }],
   current: null | {                     // absent au lobby et à la fin
     seq, preview /* URL audio */, slot, challenges, passes, artistAnswered, now /* horloge serveur */,
     // phase 'challenge' :
@@ -167,6 +167,7 @@ Endpoints `/ws` (derrière le SSO Traefik) et `/ws-guest?room=<code>&t=<jeton>` 
 |---|---|---|---|
 | `create` | `name` | joueur authentifié (`/ws` uniquement ; refusé sur `/ws-guest`) | crée la salle, le joueur devient hôte, charge la playlist par défaut |
 | `join` | `code`, `name` | lobby, ou partie en cours (pas terminée, pas pendant le décompte de départ) | au lobby : ajoute le joueur. En cours de partie : réponse `{t:'wait', code}`, le joueur rejoint à la fin du tour (admission immédiate si on est déjà en `reveal`) |
+| `resume` | `games` (`[{code, playerId}]`) | accueil, utilisateur authentifié (ignoré pour un invité) | répond `{t:'games', list}` : parmi ces parties, celles en cours (ni lobby ni terminée) où ce joueur existe et est hors ligne (`code`, `playerId`, `phase`, `players`, `online`, `host`, `name`) |
 | `rejoin` | `code`, `playerId` | reconnexion (sur `/ws-guest` : seulement pour un joueur invité) | rattache la socket au joueur (état conservé) |
 | `leave` | – | tous | quitte (retiré au lobby, sinon simplement déconnecté) |
 | `setPlaylist` | `input` | hôte, lobby | charge une playlist (voir `loadSource`) |
@@ -181,9 +182,10 @@ Endpoints `/ws` (derrière le SSO Traefik) et `/ws-guest?room=<code>&t=<jeton>` 
 | `next` | – | actif ou hôte, `reveal` | tour suivant tout de suite |
 | `skipTurn` | – | hôte, `placing`/`challenge` | abandonne le tour d'un joueur absent |
 | `buy` | – | tous sauf actif en `challenge`, jusqu'à la révélation | −3 jetons, +1 carte (plus de bouton dans le client) |
+| `avatar` | `data` (image en base64) **ou** `url` | utilisateur authentifié (pas un invité), toute phase | enregistre sa photo de profil (JPEG/PNG/WebP ≤ 40 Ko, format vérifié sur les octets de tête, une fois / 5 s) ; avec `url`, le serveur télécharge lui-même la photo si l'hôte est en `*.googleusercontent.com` (https, sans redirection), échec silencieux ; visible dans `players[].avatar` |
 | `restart` | – | hôte, `over` | retour au lobby, scores remis à zéro |
 
-Routes HTTP : `GET /health` (`ok`), `GET /join/:code/:jeton` (page d'invitation : `index.html` si code + jeton valides, sinon 404), `GET /audio/:token.mp3`, `GET /cover/:id.jpg`, `GET /artist/:id.jpg` (photo d'artiste : téléchargée une fois depuis le CDN Deezer puis servie depuis le cache disque), statiques de `public/`.
+Routes HTTP : `GET /health` (`ok`), `GET /join/:code/:jeton` (page d'invitation : `index.html` si code + jeton valides, sinon 404), `GET /audio/:token.mp3`, `GET /cover/:id.jpg`, `GET /avatar/:jeton.jpg` (photo de profil d'un joueur authentifié, en mémoire, jeton aléatoire, type MIME détecté), `GET /artist/:id.jpg` (photo d'artiste : téléchargée une fois depuis le CDN Deezer puis servie depuis le cache disque), statiques de `public/`.
 
 ## Machine à états et minuteries
 
@@ -204,7 +206,7 @@ lobby ──start──▶ placing ──place──▶ challenge ──(révél
 Le site est derrière le SSO Traefik (`global-auth`), mais on peut inviter des **anonymes** à rejoindre une salle existante ; seuls les utilisateurs authentifiés peuvent **créer** une salle.
 
 - **Lien** : `https://<hôte>/join/<CODE>/<JETON>` (bouton « Copier le lien d'invitation » du lobby). Le jeton (`room.invite`, 16 caractères aléatoires) n'est envoyé qu'aux joueurs authentifiés (`state.invite`) : le code à 4 lettres seul ne suffit pas à entrer pour un anonyme (il se devinerait). Le jeton ne change pas pendant la vie de la salle.
-- **Traefik** (labels des deux `docker-compose*.yml`) : le routeur principal `hitster` garde le SSO ; le routeur `hitster-guest` (priorité 1000, **sans** `global-auth`, avec un `ratelimit`) ne couvre que `/join/<CODE>/<JETON>` (regex), `/ws-guest`, `/app.js`, `/style.css`, `/img/`, `/audio/`, `/cover/`, `/artist/`. Le routeur `hitster` doit rester celui qui porte `global-auth` et le nom du projet : le service `auth` y lit l'hôte de l'application. CrowdSec (IP bannies + WAF) reste appliqué à tout l'entrypoint `websecure`, donc aussi aux invités. Dans un fichier compose, `$` s'écrit `$$`.
+- **Traefik** (labels des deux `docker-compose*.yml`) : le routeur principal `hitster` garde le SSO ; le routeur `hitster-guest` (priorité 1000, **sans** `global-auth`, avec un `ratelimit`) ne couvre que `/join/<CODE>/<JETON>` (regex), `/ws-guest`, `/app.js`, `/style.css`, `/img/`, `/audio/`, `/cover/`, `/artist/`, `/avatar/`. Le routeur `hitster` doit rester celui qui porte `global-auth` et le nom du projet : le service `auth` y lit l'hôte de l'application. CrowdSec (IP bannies + WAF) reste appliqué à tout l'entrypoint `websecure`, donc aussi aux invités. Dans un fichier compose, `$` s'écrit `$$`.
 - **Contrôles côté application** (ne pas se reposer sur Traefik seul) :
   - `/ws` et `/ws-guest` sont deux endpoints du même serveur (`server.on('upgrade')`, `ws.guest`). Sur `/ws-guest`, le code et le jeton sont vérifiés **à la poignée de main HTTP** (403 sinon), pour que les échecs apparaissent dans le journal d'accès et que CrowdSec puisse bannir les sondages.
   - Un invité ne peut que `join` (toujours la salle de son invitation, le `code` du message est ignoré) et `rejoin` (seulement sous une identité invitée) ; `create` est refusé. Il n'est jamais hôte : si l'hôte quitte au lobby, le rôle va au premier joueur non invité, et s'il n'en reste aucun la salle est fermée.
@@ -218,13 +220,16 @@ Le site est derrière le SSO Traefik (`global-auth`), mais on peut inviter des *
 - `S` = dernier état reçu ; `render()` choisit `renderHome` (pas de `S`), `renderLobby`, `renderGame` (+ `renderOver`). Tout est réécrit en `innerHTML` : pour garder le défilement horizontal des lignes de temps, `renderGame` sauvegarde/restaure `scrollLeft` ; l'état d'interface persistant vit dans des variables globales (`viewId`, `viewOpen`, `plInput`, `seenBets`, `lastRevealSeq`…).
 - Les clics passent par **un seul écouteur délégué** sur `#app` : tout élément avec `data-act="<action>"` envoie `{t: action}` (+ `data-slot`, `data-i`) ; les actions purement locales sont dans le `switch` (`sound`, `replay`, `view`, `copyLink`, `leave`…). Une action inconnue est envoyée telle quelle au serveur.
 - Fond vert (`body.my-turn`) pendant son propre tour ; compte à rebours (`#countdown`, `#nextcount`) rafraîchi par un `setInterval` ; la ligne de temps se recentre (`focusBets`) sur le dernier emplacement placé/misé (`data-focus`).
-- Page de jeu : code de la salle (bas gauche) et bouton son 🔊/🔇 (bas droite) fixes à l’écran (`.sticky-room`, `.sticky-sound`), état du tour, disque de progression de l’extrait avec le logo au centre (`.disc::after`), ligne de temps du joueur actif, puis encart **Classement** (trié par cartes, puis jetons ; un clic sur un joueur déplie/replie sa ligne de temps juste dessous, état gardé dans `openTl`) et, tout en bas, boutons pleine largeur (« 👑 Passer le tour du joueur » pour l'hôte, « Quitter la partie »).
+- Page de jeu : état du tour, disque de progression de l’extrait avec le logo au centre (`.disc::after`), ligne de temps du joueur actif, puis encart **Classement** (trié par cartes, puis jetons ; pastille `avatarHtml` devant chaque nom, comme au lobby ; un clic sur un joueur déplie/replie sa ligne de temps juste dessous, état gardé dans `openTl`) et une **barre fixe en bas de l'écran** (`.bottom-bar`, à l'écart des boutons de jeu) : code de la salle, « Quitter la partie » (rouge) et bouton son 🔊/🔇. « 👑 Passer le tour du joueur » (hôte, hors de son tour) est dans les actions de l'hôte en haut de page, avec « Forcer la révélation ».
 - `revealModal()` : fenêtre de résultat de fin de tour pour tous. `artistModal()` : choix d'artiste avec photos (2 colonnes, repli sur l'initiale si pas de photo ou image en erreur).
 - Animation du classement (`boardOrder`, `snapshotBoard`, `animateBoard`) : pendant la fenêtre de résultat l'ancien ordre reste affiché ; à sa disparition, la ligne qui monte glisse et clignote en vert.
 - Le son est activé par défaut sur chaque appareil (`playHere = true`) ; le bouton 🔊/🔇 le coupe localement.
 - Le champ playlist du lobby a un bouton « 📋 Coller » (`navigator.clipboard.readText`).
+- Lobby : une pastille par joueur (`lobbyPlayerHtml`, `avatarHtml`) : avatar rond avec point vert (en ligne) ou gris (hors ligne, pastille atténuée), nom, 👑 pour l'hôte, « (vous) » discret ; titre « Joueurs n / max ». L'avatar est la photo de profil si le joueur est authentifié, sinon son initiale sur une couleur dérivée du pseudo.
+- Photo de profil : `ensureAvatar()` / `findMyPhoto()` (joueur authentifié uniquement). Sources dans l'ordre : (1) `profile_picture_url` de `/auth/me.json` — si c'est une URL externe (compte Google), l'action `avatar` avec `url` fait télécharger la photo par le serveur (liste blanche `googleusercontent.com`) ; (2) un chemin du service d'auth, une autre URL externe lisible en CORS, ou à défaut `/auth/me/picture` (photo stockée par l'auth : vraie photo Microsoft récupérée à la connexion, sinon initiales générées), que le navigateur récupère (avec son cookie pour le service d'auth) ; la source retenue s'affiche dans la console du navigateur (`[hitster] photo de profil : …`) (ces routes ne sont lisibles que par leur propriétaire ou un admin, d'où le relais), réduit en JPEG 96×96 et envoie (`data`). Le serveur ne fait confiance qu'au format (octets de tête) et à la taille ; `/avatar/` est dans le routeur invité pour que les invités voient les photos. Sans service d'auth (localhost), on garde l'initiale. Un `avatar` d'invité est refusé.
 - Arrivée d'un joueur : `trackArrivals` suit les nouveaux ids dans toutes les phases (hors fin de partie) ; en jeu, sa ligne du classement clignote et porte le badge « 🆕 vient d'arriver » (`.joined`, `.newbadge`). Écran `renderWaiting()` pour l'arrivant en attente (`waitingJoin`).
 - Session conservée dans `localStorage` (`hitster` = `{code, playerId}`, `hitsterName`) ; reconnexion automatique par `rejoin`.
+- **Parties en cours** : `hitsterGames` mémorise les parties démarrées où ce navigateur a un joueur. « Quitter la partie » en cours de jeu ne retire pas le joueur côté serveur ; à l'accueil, un `resume` liste les parties encore existantes et un panneau « Parties en cours » propose « Reprendre » (→ `rejoin`). Retirée de la liste quand la salle disparaît, est terminée ou quittée depuis le lobby.
 - Mise en page mobile d'abord (une colonne, lignes de temps défilantes, panneau « autres lignes de temps » repliable).
 
 ## Playlists
