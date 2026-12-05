@@ -236,7 +236,7 @@ Le site est derrière le SSO Traefik (`global-auth`), mais on peut inviter des *
 
 ## Playlists
 
-Le jeu ne lit que des **JSON figés** dans `playlists/` (ou un lien de playlist Deezer saisi par l'hôte). Par défaut : `hitster.json` (1141 titres, 1137 jouables) : 700 titres d’origine (années saisies à la main, `yearSource: "manual"`) + 441 titres issus des favoris Deezer de Pierre (playlist 5571550342, uniquement ceux avec extrait de 30 s), dont l’année est celle de l’album Deezer (`yearSource: "deezer"`, peu fiable : souvent une réédition, à corriger à la main si besoin).
+Le jeu ne lit que des **JSON figés** dans `playlists/` (ou un lien de playlist Deezer saisi par l'hôte). Par défaut : `hitster.json` (1139 titres, 1135 jouables) : 700 titres d’origine (années saisies à la main) + 439 titres issus des favoris Deezer de Pierre (playlist 5571550342, uniquement ceux avec extrait de 30 s ; les reprises ont été supprimées ou remplacées par l’original). Leurs années ont été revérifiées hors Deezer (dont l’année d’album est souvent celle d’une réédition) : `yearSource` vaut `"musicbrainz"` (date de première sortie MusicBrainz, 369 titres), `"wikipedia"` (5), `"manual"` (corrections à la main, vérifiées sur le web) ou `"deezer"` (46 titres non vérifiés, année d’album Deezer à contrôler).
 
 Forme du fichier :
 
