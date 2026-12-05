@@ -1,7 +1,7 @@
 'use strict';
 // Retrouve chaque titre d'une playlist JSON sur Deezer et ajoute les métadonnées trouvées.
 // Usage : node scripts/resolve-deezer.js [fichier.json] [--force]
-//   fichier par défaut : playlists/hitster_700.json
+//   fichier par défaut : playlists/hitster.json
 //   --force : refait aussi les titres déjà résolus (statut "ok")
 //
 // Ne modifie JAMAIS "year", "yearSource" ni "album" (vos valeurs). Ajoute :
@@ -16,7 +16,7 @@ const { dz, yearOf, norm } = require('../lib/sources');
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
-const file = path.resolve(args.find((a) => !a.startsWith('--')) || path.join(__dirname, '..', 'playlists', 'hitster_700.json'));
+const file = path.resolve(args.find((a) => !a.startsWith('--')) || path.join(__dirname, '..', 'playlists', 'hitster.json'));
 const data = JSON.parse(fs.readFileSync(file, 'utf8'));
 const save = () => fs.writeFileSync(file, JSON.stringify(data, null, 1) + '\n');
 

@@ -11,8 +11,8 @@ const cache = require('./lib/cache');
 cache.init();
 
 const PORT = process.env.PORT || 3000;
-// Playlist par défaut, écrite en dur dans playlists/hitster_700.json
-const DEFAULT_PLAYLIST = 'file:hitster_700.json';
+// Playlist par défaut, écrite en dur dans playlists/hitster.json
+const DEFAULT_PLAYLIST = 'file:hitster.json';
 const WIN_CARDS = 10, START_TOKENS = 2, MAX_TOKENS = 5, BUY_COST = 3, MAX_PLAYERS = 10;
 
 const app = express();

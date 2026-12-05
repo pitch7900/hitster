@@ -135,7 +135,7 @@ Turn = {                         // room.cur, recréé par newTurnState() à cha
 
 Les titres de `room.tracks` portent aussi `artistId` et `artistPicture` (voir Playlists), utilisés pour les photos.
 
-Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, BUY_COST=3, MAX_PLAYERS=10, ARTIST_CHOICES=8, BET_WINDOW_MS=15000, REVEAL_DELAY_MS=1500, CLIP_MS=30000, MIN_BET_MS=10000, NEXT_DELAY_MS=5000, DEFAULT_PLAYLIST='file:hitster_700.json'`.
+Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, BUY_COST=3, MAX_PLAYERS=10, ARTIST_CHOICES=8, BET_WINDOW_MS=15000, REVEAL_DELAY_MS=1500, CLIP_MS=30000, MIN_BET_MS=10000, NEXT_DELAY_MS=5000, DEFAULT_PLAYLIST='file:hitster.json'`.
 
 ### Côté client : le message `state`
 
@@ -236,7 +236,7 @@ Le site est derrière le SSO Traefik (`global-auth`), mais on peut inviter des *
 
 ## Playlists
 
-Le jeu ne lit que des **JSON figés** dans `playlists/` (ou un lien de playlist Deezer saisi par l'hôte). Par défaut : `hitster_700.json` (700 titres, 696 jouables).
+Le jeu ne lit que des **JSON figés** dans `playlists/` (ou un lien de playlist Deezer saisi par l'hôte). Par défaut : `hitster.json` (1141 titres, 1137 jouables) : 700 titres d’origine (années saisies à la main, `yearSource: "manual"`) + 441 titres issus des favoris Deezer de Pierre (playlist 5571550342, uniquement ceux avec extrait de 30 s), dont l’année est celle de l’album Deezer (`yearSource: "deezer"`, peu fiable : souvent une réédition, à corriger à la main si besoin).
 
 Forme du fichier :
 
