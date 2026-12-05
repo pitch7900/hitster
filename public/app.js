@@ -289,10 +289,8 @@ function renderGame() {
   const rm = revealModal(); // fenêtre de résultat (vide si fermée ou hors révélation)
   const oldBoard = snapshotBoard(); // positions du classement avant la réécriture, pour animer les changements de rang
   $app.innerHTML = `
-    <div class="topbar">
-      <div class="brand"><img class="logo-top" src="img/logo.svg" alt="Hitster" width="44" height="44"> <span class="badge">${S.code}</span></div>
-      <button class="ghost small" data-act="sound" title="${playHere ? 'Son activé ici' : 'Activer le son ici'}">${playHere ? '🔊' : '🔇'}</button>
-    </div>
+    <div class="sticky-room">Salle ${S.code}</div>
+    <button class="ghost sticky-sound" data-act="sound" title="${playHere ? 'Son activé ici' : 'Activer le son ici'}">${playHere ? '🔊' : '🔇'}</button>
     <div class="panel">
       <div class="status">${statusText()}</div>
       ${mystery ? `<div class="mystery"><div class="disc" id="disc"></div>
