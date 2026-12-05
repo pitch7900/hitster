@@ -51,9 +51,52 @@ app.get('/artist/:id.jpg', async (req, res) => {
   res.type('image/jpeg');
   res.sendFile(f);
 });
+// ---------- Invités : accès à une salle par lien d'invitation, sans authentification Traefik ----------
+// Traefik n'exempte d'authentification que /join/<code>/<jeton>, les fichiers statiques, les médias et /ws-guest.
+// L'invitation (code + jeton secret de la salle) est vérifiée ici au niveau HTTP : un échec renvoie 404/403, visible
+// dans le journal d'accès (CrowdSec peut bannir les sondages). En plus : limite d'échecs par IP.
+const inviteFails = new Map(); // ip -> { n, until }
+const FAIL_MAX = 10, FAIL_WINDOW_MS = 10 * 60e3;
+function clientIp(req) {
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',').map((x) => x.trim()).filter(Boolean);
+  return xff.length ? xff[xff.length - 1] : req.socket.remoteAddress; // dernière entrée = celle ajoutée par Traefik
+}
+const blocked = (ip) => { const f = inviteFails.get(ip); return !!f && Date.now() < f.until && f.n >= FAIL_MAX; };
+function noteFail(ip) {
+  const f = inviteFails.get(ip);
+  if (!f || Date.now() >= f.until) inviteFails.set(ip, { n: 1, until: Date.now() + FAIL_WINDOW_MS });
+  else f.n++;
+}
+function inviteRoom(code, token) {
+  const r = rooms.get(String(code || '').toUpperCase());
+  if (!r) return null;
+  const a = Buffer.from(String(token || '')), b = Buffer.from(r.invite);
+  return a.length === b.length && crypto.timingSafeEqual(a, b) ? r : null;
+}
+app.get('/join/:code/:token', (req, res) => {
+  const ip = clientIp(req);
+  if (blocked(ip)) return res.sendStatus(429);
+  if (!inviteRoom(req.params.code, req.params.token)) { noteFail(ip); return res.sendStatus(404); }
+  res.set('Cache-Control', 'no-store');
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 const server = http.createServer(app);
-const wss = new WebSocketServer({ server, path: '/ws' });
+const wss = new WebSocketServer({ noServer: true });
+server.on('upgrade', (req, socket, head) => {
+  const reject = (code, text) => { socket.write(`HTTP/1.1 ${code} ${text}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`); socket.destroy(); };
+  const url = new URL(req.url, 'http://x');
+  let guestRoom = null;
+  if (url.pathname === '/ws-guest') {
+    const ip = clientIp(req);
+    if (blocked(ip)) return reject(429, 'Too Many Requests');
+    const r = inviteRoom(url.searchParams.get('room'), url.searchParams.get('t'));
+    if (!r) { noteFail(ip); return reject(403, 'Forbidden'); }
+    guestRoom = r.code;
+  } else if (url.pathname !== '/ws') return reject(404, 'Not Found');
+  wss.handleUpgrade(req, socket, head, (ws) => { ws.guest = !!guestRoom; ws.guestRoom = guestRoom; wss.emit('connection', ws, req); });
+});
 
 const rooms = new Map();
 
@@ -87,7 +130,7 @@ const cleanName = (n) => String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim(
 // ---------- Salles ----------
 function createRoom() {
   const room = {
-    code: newCode(), hostId: null, players: [], phase: 'lobby',
+    code: newCode(), invite: crypto.randomBytes(12).toString('base64url'), hostId: null, players: [], phase: 'lobby',
     playlist: { status: 'none' }, tracks: [], deck: [], waiting: [], drawn: new Set(),
     turn: 0, cur: null, seq: 0, winnerId: null, queue: Promise.resolve(), touched: Date.now(),
   };
@@ -97,6 +140,7 @@ function createRoom() {
 
 function viewFor(room, pid) {
   const active = room.players[room.turn];
+  const me = room.players.find((p) => p.id === pid), isGuest = !!(me && me.guest);
   let current = null;
   if (room.cur && room.phase !== 'lobby' && room.phase !== 'over') {
     current = {
@@ -118,7 +162,7 @@ function viewFor(room, pid) {
     if (room.phase === 'reveal') { current.card = pub(room.cur.card); current.result = room.cur.result; }
   }
   return {
-    code: room.code, you: pid, hostId: room.hostId, phase: room.phase, startAt: room.startAt || null, now: Date.now(),
+    code: room.code, you: pid, guest: isGuest, invite: isGuest ? undefined : room.invite, hostId: room.hostId, phase: room.phase, startAt: room.startAt || null, now: Date.now(),
     turnId: active ? active.id : null, current,
     playlist: room.playlist, deckLeft: room.deck.length, winnerId: room.winnerId,
     rules: { win: WIN_CARDS, maxTokens: MAX_TOKENS, buyCost: BUY_COST },
@@ -515,6 +559,7 @@ wss.on('connection', (ws) => {
     if (!m || typeof m.t !== 'string') return;
 
     if (m.t === 'create') {
+      if (ws.guest) return send(ws, { t: 'error', msg: 'Créer une partie est réservé aux utilisateurs connectés.' });
       const name = cleanName(m.name);
       if (!name) return send(ws, { t: 'error', msg: 'Entrez un pseudo.' });
       const r = createRoom();
@@ -525,13 +570,13 @@ wss.on('connection', (ws) => {
     }
 
     if (m.t === 'join') {
-      const r = rooms.get(String(m.code || '').toUpperCase().trim());
+      const r = rooms.get(ws.guest ? ws.guestRoom : String(m.code || '').toUpperCase().trim());
       const name = cleanName(m.name);
       if (!r) return send(ws, { t: 'error', msg: 'Partie introuvable.' });
       if (!name) return send(ws, { t: 'error', msg: 'Entrez un pseudo.' });
       if (r.startAt) return send(ws, { t: 'error', msg: 'La partie démarre, réessayez dans un instant.' });
       if (r.players.length + r.waiting.length >= MAX_PLAYERS) return send(ws, { t: 'error', msg: 'Partie pleine.' });
-      const p = { id: uid(), name, ws: null, tokens: START_TOKENS, timeline: [] };
+      const p = { id: uid(), name, ws: null, tokens: START_TOKENS, timeline: [], guest: ws.guest };
       if (r.phase === 'lobby') { r.players.push(p); bind(r, p); return broadcast(r); }
       // Partie en cours : on attend la fin du tour (pas de changement de joueurs pendant un tour)
       if (r.phase === 'over' || r.winnerId) return send(ws, { t: 'error', msg: 'La partie est terminée.' });
@@ -547,9 +592,9 @@ wss.on('connection', (ws) => {
     }
 
     if (m.t === 'rejoin') {
-      const r = rooms.get(String(m.code || '').toUpperCase());
+      const r = rooms.get(ws.guest ? ws.guestRoom : String(m.code || '').toUpperCase());
       const p = r && r.players.find((x) => x.id === m.playerId);
-      if (!p) return send(ws, { t: 'error', msg: 'Session expirée.', fatal: true });
+      if (!p || (ws.guest && !p.guest)) return send(ws, { t: 'error', msg: 'Session expirée.', fatal: true });
       bind(r, p);
       return broadcast(r);
     }
@@ -557,8 +602,13 @@ wss.on('connection', (ws) => {
     if (m.t === 'leave' && room && player) {
       if (room.phase === 'lobby') {
         room.players = room.players.filter((x) => x !== player);
-        if (room.hostId === player.id && room.players[0]) room.hostId = room.players[0].id;
-        if (!room.players.length) rooms.delete(room.code);
+        const next = room.players.find((x) => !x.guest); // un invité ne devient jamais hôte
+        if (room.hostId === player.id && next) room.hostId = next.id;
+        if (!next) { // plus aucun joueur authentifié : la salle est fermée
+          for (const g of room.players) send(g.ws, { t: 'error', msg: 'La partie a été fermée.', fatal: true });
+          room.players = [];
+          rooms.delete(room.code);
+        }
       }
       player.ws = null;
       const r = room; room = null; player = null;
@@ -584,6 +634,7 @@ setInterval(() => {
     if (!ws.isAlive) { ws.terminate(); continue; }
     ws.isAlive = false; ws.ping();
   }
+  for (const [ip, f] of inviteFails) if (Date.now() >= f.until) inviteFails.delete(ip);
   for (const [code, r] of rooms) {
     if (Date.now() - r.touched > 6 * 3600e3) rooms.delete(code);
   }

@@ -3,7 +3,7 @@ const $app = document.getElementById('app');
 const audio = document.getElementById('player');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-let ws, S = null;
+let ws, S = null, guestFails = 0;
 let sess = JSON.parse(localStorage.getItem('hitster') || 'null');
 let playHere = true;
 let revealClosed = -1;       // seq du tour dont la fenêtre de résultat a été fermée
@@ -16,10 +16,20 @@ const openTl = new Set(); // joueurs dont la ligne de temps est dépliée dans l
 let rulesOpen = false;    // fenêtre « Règles du jeu » ouverte (lobby) ?
 const form = { name: localStorage.getItem('hitsterName') || '', code: (new URLSearchParams(location.search).get('room') || '').toUpperCase() };
 
+// Lien d'invitation /join/<code>/<jeton> : accès invité (sans authentification), pour rejoindre uniquement
+const inviteMatch = location.pathname.match(/^\/join\/([A-Z]{4})\/([A-Za-z0-9_-]{16,})$/);
+const invite = inviteMatch ? { code: inviteMatch[1], token: inviteMatch[2] } : null;
+if (invite) {
+  form.code = invite.code;
+  if (sess && sess.code !== invite.code) { sess = null; localStorage.removeItem('hitster'); }
+}
+
 // ---------- Réseau ----------
 function connect() {
-  ws = new WebSocket((location.protocol === 'https:' ? 'wss' : 'ws') + '://' + location.host + '/ws');
-  ws.onopen = () => { if (sess) send({ t: 'rejoin', code: sess.code, playerId: sess.playerId }); };
+  const path = invite ? `/ws-guest?room=${invite.code}&t=${encodeURIComponent(invite.token)}` : '/ws';
+  let opened = false;
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss' : 'ws') + '://' + location.host + path);
+  ws.onopen = () => { opened = true; guestFails = 0; if (sess) send({ t: 'rejoin', code: sess.code, playerId: sess.playerId }); };
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
     if (m.t === 'state') {
@@ -38,7 +48,10 @@ function connect() {
       if (m.fatal) { sess = null; waitingJoin = false; localStorage.removeItem('hitster'); S = null; render(); }
     }
   };
-  ws.onclose = () => setTimeout(connect, 1500);
+  ws.onclose = () => {
+    if (invite && !opened && ++guestFails >= 3) { toast('Invitation invalide ou expirée.'); return; } // refusée par le serveur : inutile d'insister
+    setTimeout(connect, 1500);
+  };
 }
 const send = (m) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
 
@@ -128,7 +141,21 @@ function renderWaiting() {
     <button class="ghost" data-act="leave">Annuler</button></div></div>`;
 }
 
+function renderInvite() {
+  $app.innerHTML = `
+    <div class="home">
+      <div class="center"><img class="logo" src="img/logo.svg" alt="Hitster" width="240" height="240"><h1 class="sr-only">Hitster web</h1>
+      <p class="muted">Vous êtes invité(e) à la partie <b>${esc(invite.code)}</b>.</p></div>
+      <div class="panel home-card">
+        <label for="name" class="muted">Votre pseudo</label>
+        <input id="name" maxlength="20" placeholder="Pseudo" value="${esc(form.name)}" autocomplete="nickname">
+        <button class="big" data-act="join">Rejoindre la partie</button>
+      </div>
+    </div>`;
+}
+
 function renderHome() {
+  if (invite) return renderInvite();
   $app.innerHTML = `
     <div class="home">
       <div class="center"><img class="logo" src="img/logo.svg" alt="Hitster" width="240" height="240"><h1 class="sr-only">Hitster web</h1>
@@ -161,12 +188,12 @@ function playlistPanel(isHost) {
 
 function renderLobby() {
   const isHost = S.hostId === S.you;
-  const link = `${location.origin}/?room=${S.code}`;
+  const link = S.invite ? `${location.origin}/join/${S.code}/${S.invite}` : `${location.origin}/?room=${S.code}`;
   $app.innerHTML = `
     <div class="lobby">
     <div class="panel center lobby-head"><img class="logo" src="img/logo.svg" alt="Hitster" width="120" height="120"><h1 class="sr-only">Hitster</h1>
       <div class="muted">Code de la partie</div><div class="code">${S.code}</div>
-      <button class="ghost small" data-act="copyLink" data-link="${esc(link)}">🔗 Copier le lien d’invitation</button></div>
+      ${S.guest ? '' : `<button class="ghost small" data-act="copyLink" data-link="${esc(link)}">🔗 Copier le lien d’invitation</button>`}</div>
     <div class="panel"><h2>Joueurs (${S.players.length})</h2>
       <div class="players wrap">${S.players.map((p) => `<div class="chip ${p.connected ? '' : 'off'} ${freshIds.has(p.id) ? 'pop' : ''}">${esc(p.name)}${p.id === S.hostId ? ' 👑' : ''}${p.id === S.you ? ' <span class="badge">(vous)</span>' : ''}</div>`).join('')}</div></div>
     ${playlistPanel(isHost)}
@@ -476,8 +503,9 @@ $app.addEventListener('click', (e) => {
   if (act === 'create' || act === 'join') {
     form.name = document.getElementById('name').value.trim();
     const codeEl = document.getElementById('code');
-    form.code = codeEl ? codeEl.value.trim().toUpperCase() : '';
+    form.code = invite ? invite.code : codeEl ? codeEl.value.trim().toUpperCase() : '';
     localStorage.setItem('hitsterName', form.name);
+    if (act === 'create' && invite) return; // les invités ne créent pas de partie
     if (act === 'create') { playHere = true; return send({ t: 'create', name: form.name }); }
     return send({ t: 'join', code: form.code, name: form.name });
   }
