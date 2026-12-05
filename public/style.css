@@ -95,7 +95,7 @@ button.small { padding: 6px 10px; font-size: .85rem; }
   border: 2px solid transparent; }
 .artist-choice:hover { border-color: var(--accent2); background: #3a2d5c; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@media (max-width: 420px) { .artist-grid { grid-template-columns: 1fr; } }
+
 #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--bad); color: #fff;
   padding: 10px 18px; border-radius: 10px; z-index: 10; max-width: 90vw; }
 /* ---- Disposition compacte (mobile d'abord) ---- */
@@ -237,3 +237,12 @@ button.small { padding: 6px 10px; font-size: .85rem; }
 .score-row.rise { animation: rise 1.8s ease-out; }
 .score-row.rise .rank::after { content: '▲'; position: absolute; left: -2px; top: -6px; font-size: .7rem; color: var(--ok); }
 @keyframes rise { 0%, 40% { background: #3ddc9740; box-shadow: 0 0 14px #3ddc9780; } 100% { box-shadow: none; } }
+
+/* Choix de l'artiste : photo ronde + nom, 2 colonnes même sur mobile */
+.artist-choice { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; min-height: 0; }
+.artist-photo { position: relative; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; flex: none; background: var(--panel); border: 2px solid #ffffff22;
+  display: grid; place-items: center; }
+.artist-photo::before { content: attr(data-initial); font-size: 2rem; font-weight: 800; color: var(--muted); } /* repli si pas de photo */
+.artist-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.artist-name { font-weight: 700; font-size: .95rem; line-height: 1.2; overflow-wrap: anywhere; }
+.artist-choice:active { transform: scale(.97); }

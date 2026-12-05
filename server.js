@@ -41,6 +41,16 @@ app.get('/cover/:id.jpg', (req, res) => {
   res.type('image/jpeg');
   res.sendFile(f);
 });
+// Photos d'artistes : téléchargées une seule fois depuis le CDN Deezer, puis servies depuis le cache disque (HITSTER_CACHE)
+const artistUrls = new Map(); // id d'artiste -> URL Deezer d'origine (remplie quand une question d'artiste est posée)
+app.get('/artist/:id.jpg', async (req, res) => {
+  let f = cache.artistFile(req.params.id);
+  if (!f && artistUrls.has(req.params.id)) { await cache.downloadArtist(req.params.id, artistUrls.get(req.params.id)); f = cache.artistFile(req.params.id); }
+  if (!f) return res.sendStatus(404);
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  res.type('image/jpeg');
+  res.sendFile(f);
+});
 app.use(express.static(path.join(__dirname, 'public')));
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
@@ -102,6 +112,7 @@ function viewFor(room, pid) {
     // Les 8 artistes ne sont envoyés qu'au joueur dont c'est le tour, une fois sa carte placée
     if (room.phase === 'challenge' && active && active.id === pid) {
       current.artistOptions = room.cur.artistOptions;
+      current.artistPics = room.cur.artistPics;
       current.myGuess = room.cur.artistGuess ? room.cur.artistGuess.choice : null;
     }
     if (room.phase === 'reveal') { current.card = pub(room.cur.card); current.result = room.cur.result; }
@@ -252,6 +263,21 @@ function artistChoices(room, card) {
   return shuffle([card.artist, ...shuffle(pool).slice(0, ARTIST_CHOICES - 1)]);
 }
 
+// Photos des artistes proposés (même ordre que les noms) ; null si la playlist n'en fournit pas
+function artistPictures(room, names) {
+  const pics = new Map();
+  for (const t of room.tracks) if (t.artistPicture && !pics.has(norm(t.artist))) pics.set(norm(t.artist), t);
+  return names.map((n) => {
+    const t = pics.get(norm(n));
+    if (!t) return null;
+    const id = String(t.artistId || '');
+    if (!cache.isEnabled() || !/^d{1,15}$/.test(id)) return t.artistPicture; // sans cache : URL Deezer directe
+    artistUrls.set(id, t.artistPicture);
+    cache.downloadArtist(id, t.artistPicture); // préchauffe le cache (dédoublonné) ; ignoré si déjà présent
+    return `/artist/${id}.jpg`;
+  });
+}
+
 function endGame(room) {
   room.phase = 'over';
   if (!room.winnerId) {
@@ -349,6 +375,7 @@ async function handle(room, player, m) {
       room.cur.slot = slot;
       room.cur.hardEnd = Math.max(room.cur.startedAt + CLIP_MS, Date.now() + MIN_BET_MS);
       room.cur.artistOptions = artistChoices(room, room.cur.card);
+      room.cur.artistPics = artistPictures(room, room.cur.artistOptions);
       room.phase = 'challenge';
       return;
     }

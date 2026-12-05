@@ -20,7 +20,7 @@ Variables (fichier `.env`, modèle dans `.env.sample`) : `HITSTER_HOST`, `TRAEFI
 
 ### Dev / local
 
-`docker-compose.dev.yml` tourne derrière le **Traefik local** (projet `hitster-dev`, conteneur `hitster-dev`, même `HITSTER_HOST` que la prod, TLS + SSO), avec le port `${PORT:-3000}` aussi publié et les sources montées en volume. Ne jamais le combiner avec `docker-compose.yml`, et le faire `down` avant de relancer la prod (même nom de service : sinon il écrase la prod, d'où des 404 sur Traefik).
+`docker-compose.dev.yml` tourne derrière le **Traefik local** (projet `hitster-dev`, conteneur `hitster-dev`, même `HITSTER_HOST` que la prod, TLS + SSO), avec le port `${PORT:-3000}` aussi publié et **tout le dossier du projet monté en volume** (`./:/app`, `node_modules` de l'image conservé par un volume anonyme). `node --watch` surveille `server.js`, `lib/` et `playlists/` ; `public/` est relu à chaque requête (F5). Sous Windows/Docker Desktop les événements de fichiers ne sont pas toujours transmis : en cas de doute, `docker restart hitster-dev`. Ne jamais le combiner avec `docker-compose.yml`, et le faire `down` avant de relancer la prod (même nom de service : sinon il écrase la prod, d'où des 404 sur Traefik).
 
 ```bash
 docker compose -f docker-compose.dev.yml up -d --build   # https://hitster.dev.homeip.fr (ou http://localhost:3000)
@@ -37,8 +37,8 @@ Tests : il n'y a pas de suite de tests dans le dépôt. Pour vérifier une modif
 
 Tour d'un joueur (« joueur actif ») :
 
-1. **Placement** : il écoute l'extrait et place la carte dans sa ligne de temps (triée par année). Il peut passer le titre pour 1 jeton (nouvelle carte).
-2. **Phase de mise** (`challenge`) : dès le placement, la fenêtre « Quel est l'artiste ? » s'ouvre chez le joueur actif (8 choix : le bon + 7 artistes tirés de la playlist ; bonne réponse = +1 jeton, max 5, même si la carte est mal placée ; « Je ne sais pas » = réponse sans récompense). Pendant ce temps, chaque autre joueur doit **miser** (bouton HITSTER sur un autre emplacement, 1 jeton, un seul pari par joueur, un emplacement ne peut être pris qu'une fois) ou **passer**.
+1. **Placement** : il écoute l'extrait et place la carte dans sa ligne de temps (triée par année). **S'il n'a pas placé la carte 30 s après le début du tour (fin de l'extrait), il perd son tour** : la carte est révélée puis défaussée (`result.timeout`). Le bouton « Passer le titre » a été retiré de l'interface.
+2. **Phase de mise** (`challenge`) : dès le placement, la fenêtre « Quel est l'artiste ? » s'ouvre chez le joueur actif (8 choix, chacun avec la **photo** et le nom de l'artiste : le bon + 7 artistes tirés de la playlist ; bonne réponse = +1 jeton, max 5, même si la carte est mal placée ; pas de bouton « Je ne sais pas », un artiste non choisi ne rapporte rien). Pendant ce temps, chaque autre joueur doit **miser** (bouton HITSTER sur un autre emplacement, 1 jeton, un seul pari par joueur, un emplacement ne peut être pris qu'une fois) ou **passer**.
 3. **Révélation automatique** (aucun bouton pour les joueurs) :
    - dès que le joueur actif a répondu sur l'artiste **et** que tous les autres ont misé ou passé → 1,5 s plus tard ;
    - sinon 15 s après la réponse sur l'artiste ;
@@ -46,28 +46,29 @@ Tour d'un joueur (« joueur actif ») :
    - les joueurs déconnectés, sans jeton ou sans emplacement libre ne sont pas attendus ;
    - l'hôte garde un bouton de secours « Forcer la révélation ».
 4. **Résolution** : carte bien placée → le joueur actif la garde ; sinon, le premier pari (dans l'ordre de mise) bien placé la vole (HITSTER) ; sinon elle est défaussée. Le résultat artiste est ajouté.
-5. **Tour suivant automatique** 5 s après la révélation (bouton « Tour suivant (5 s) » pour accélérer, joueur actif ou hôte).
+5. **Fenêtre de résultat** (tous les joueurs) pendant ces 5 s : pochette, année, qui gagne la carte, mises perdues (−1 jeton), artiste trouvé ou raté, compte à rebours. Un clic sur le fond la ferme pour ce tour.
+6. **Tour suivant automatique** 5 s après la révélation (bouton « Tour suivant (5 s) » de la page de jeu pour accélérer, joueur actif ou hôte).
 
-Hors tour : acheter une carte = 3 jetons (placée directement, triée). Un joueur qui atteint 10 cartes gagne. Modes Pro, Expert et coopératif non implémentés.
+Un joueur qui atteint 10 cartes gagne (fin de partie au tour suivant). L'achat d'une carte (3 jetons) et le passage de titre existent encore côté serveur (`buy`, `skip`) mais n'ont plus de bouton dans l'interface. Modes Pro, Expert et coopératif non implémentés.
 
 ## Architecture
 
 ```
-server.js            Serveur unique : HTTP (statique, /health, /audio, /cover) + WebSocket /ws + logique de jeu
+server.js            Serveur unique : HTTP (statique, /health, /audio, /cover, /artist) + WebSocket /ws + logique de jeu
 lib/sources.js       Accès Deezer : chargement des playlists, résolution d'un titre (id, extrait, pochette, année)
-lib/cache.js         Cache disque (métadonnées, mp3, pochettes, listes)
+lib/cache.js         Cache disque (métadonnées, mp3, pochettes, photos d'artistes, listes)
 public/index.html    Coquille : <audio id="player">, #app, #toast
 public/app.js        Client sans framework : une fonction render() qui régénère #app (innerHTML) à chaque état reçu
 public/style.css     Thème sombre, mobile d'abord
 playlists/*.json     Playlists figées (voir plus bas)
-scripts/*.js         Outils hors-ligne pour fabriquer/compléter une playlist
+scripts/*.js         Outils hors-ligne pour fabriquer/compléter une playlist (résolution Deezer, photos d'artistes)
 Dockerfile, docker-compose*.yml, .env.sample, .dockerignore
 ```
 
 Principes :
 
 - **Le serveur est l'autorité** : tout l'état est dans `rooms` (en mémoire, Map `code → room`, perdu au redémarrage). Le client n'envoie que des intentions ; il ne calcule rien de ce qui compte.
-- **Une vue par joueur** : après chaque action le serveur envoie à chaque joueur connecté son `state` (fonction `viewFor`). Les années et titres des cartes en jeu ne sont envoyés **qu'à la révélation** ; les 8 choix d'artiste ne vont qu'au joueur actif.
+- **Une vue par joueur** : après chaque action le serveur envoie à chaque joueur connecté son `state` (fonction `viewFor`). Les années et titres des cartes en jeu ne sont envoyés **qu'à la révélation** ; les 8 choix d'artiste (noms et photos) ne vont qu'au joueur actif.
 - **File sérialisée par salle** : `room.queue` (chaîne de promesses). Toute action (`enqueue`) et tout minuteur (révélation auto, tour suivant auto) passent par elle, donc jamais deux mutations concurrentes. Après chaque étape : `scheduleReveal(room)` puis `broadcast(room)`. Une erreur levée par `handle()` (`throw new Error(msg)`) est renvoyée à l'émetteur seul (`{t:'error', msg}`).
 - **Audio** : le serveur ne transmet jamais l'identifiant Deezer. Le client lit `/audio/<jeton aléatoire>.mp3` (mp3 du cache, requêtes Range gérées). Un seul appareil joue le son (celui du créateur par défaut ; les autres l'activent avec le bouton 🔇/🔊).
 - Salles purgées après 6 h d'inactivité ; 4 lettres de code (sans I/O) ; 10 joueurs max ; on ne peut rejoindre qu'au lobby.
@@ -115,15 +116,18 @@ Turn = {                         // room.cur, recréé par newTurnState() à cha
   challenges: { playerId, slot }[],   // paris HITSTER, dans l'ordre
   passes: string[],              // ids des joueurs qui ont passé
   artistOptions: string[] | null,     // 8 noms, créés au placement
+  artistPics: (string|null)[] | null, // photos dans le même ordre : '/artist/<id>.jpg' (cache) ou URL Deezer ; null si inconnue
   artistGuess: { choice: string|null, correct: boolean, skipped?: true } | null,
   startedAt: number,             // début du tour (ms)
   hardEnd: number | null,        // butoir de révélation = max(startedAt+30 s, placement+10 s)
   deadline: number | null,       // fin de la fenêtre de 15 s après la réponse artiste
   timer: Timeout | null,         // minuteur de révélation auto
   nextAt: number,                // (après révélation) instant du tour suivant auto
-  result: { type: 'kept'|'stolen'|'lost', by?: string, artist: {guess, correct, rewarded} | null } | null
+  result: { type: 'kept'|'stolen'|'lost', by?: string, timeout?: true /* carte non placée à temps */, artist: {guess, correct, rewarded} | null } | null
 }
 ```
+
+Les titres de `room.tracks` portent aussi `artistId` et `artistPicture` (voir Playlists), utilisés pour les photos.
 
 Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, BUY_COST=3, MAX_PLAYERS=10, ARTIST_CHOICES=8, BET_WINDOW_MS=15000, REVEAL_DELAY_MS=1500, CLIP_MS=30000, MIN_BET_MS=10000, NEXT_DELAY_MS=5000, DEFAULT_PLAYLIST='file:hitster_700.json'`.
 
@@ -140,7 +144,7 @@ Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, 
     // phase 'challenge' :
     pending: string[],                  // joueurs qui peuvent encore miser/passer (connectés, ≥1 jeton, emplacement libre)
     deadline: number,                   // échéance de la révélation auto (horloge serveur)
-    artistOptions?, myGuess?,           // uniquement pour le joueur actif
+    artistOptions?, artistPics?, myGuess?, // uniquement pour le joueur actif
     // phase 'reveal' :
     card: pub(Card), result, nextAt
   }
@@ -162,18 +166,18 @@ Endpoint `/ws`, messages JSON `{ t: <action>, ... }`. Le serveur répond par `{t
 | `setPlaylist` | `input` | hôte, lobby | charge une playlist (voir `loadSource`) |
 | `start` | – | hôte, lobby | mélange, distribue 1 carte chacun, démarre le 1er tour |
 | `place` | `slot` | actif, `placing` | fixe l'emplacement, crée `artistOptions`, passe en `challenge` |
-| `skip` | – | actif, `placing` | −1 jeton, nouvelle carte |
+| `skip` | – | actif, `placing` | −1 jeton, nouvelle carte (plus de bouton dans le client) |
 | `guessArtist` | `index` | actif, `challenge` | enregistre le choix (validé côté serveur), démarre les 15 s |
-| `passArtist` | – | actif, `challenge` | « Je ne sais pas » (réponse sans récompense), démarre les 15 s |
+| `passArtist` | – | actif, `challenge` | « Je ne sais pas » : encore géré par le serveur, mais plus de bouton dans le client |
 | `hitster` | `slot` | non-actif, `challenge` | −1 jeton, pari sur un autre emplacement libre ; refusé si déjà misé/passé |
 | `passBet` | – | non-actif, `challenge` | ne pas miser |
 | `reveal` | – | **hôte seulement**, `challenge` | force la révélation (secours) |
 | `next` | – | actif ou hôte, `reveal` | tour suivant tout de suite |
 | `skipTurn` | – | hôte, `placing`/`challenge` | abandonne le tour d'un joueur absent |
-| `buy` | – | tous sauf actif en `challenge`, jusqu'à la révélation | −3 jetons, +1 carte |
+| `buy` | – | tous sauf actif en `challenge`, jusqu'à la révélation | −3 jetons, +1 carte (plus de bouton dans le client) |
 | `restart` | – | hôte, `over` | retour au lobby, scores remis à zéro |
 
-Routes HTTP : `GET /health` (`ok`), `GET /audio/:token.mp3`, `GET /cover/:id.jpg`, statiques de `public/`.
+Routes HTTP : `GET /health` (`ok`), `GET /audio/:token.mp3`, `GET /cover/:id.jpg`, `GET /artist/:id.jpg` (photo d'artiste : téléchargée une fois depuis le CDN Deezer puis servie depuis le cache disque), statiques de `public/`.
 
 ## Machine à états et minuteries
 
@@ -183,7 +187,7 @@ lobby ──start──▶ placing ──place──▶ challenge ──(révél
                     └────────────────────────────────────────────────────────────┴──▶ over ──restart──▶ lobby
 ```
 
-- `scheduleReveal(room)` (rappelé après chaque action, connexion/déconnexion) pose un seul `setTimeout` (`cur.timer`) sur l'échéance utile : `readyEarly` (artiste répondu et plus d'indécis → `REVEAL_DELAY_MS`) sinon `revealAt(cur) = min(deadline si artiste répondu, hardEnd)`. Au déclenchement, la condition est **re-vérifiée dans la file** avant `resolveReveal`.
+- `scheduleReveal(room)` (rappelé après chaque action, connexion/déconnexion, et après le démarrage de partie et le tour suivant automatique) pose un seul `setTimeout` (`cur.timer`). En phase `placing` il vise `startedAt + CLIP_MS` : à l'échéance, `resolveTimeout` défausse la carte (tour perdu) et passe en `reveal`. En phase `challenge`, sur l'échéance utile : `readyEarly` (artiste répondu et plus d'indécis → `REVEAL_DELAY_MS`) sinon `revealAt(cur) = min(deadline si artiste répondu, hardEnd)`. Au déclenchement, la condition est **re-vérifiée dans la file** avant `resolveReveal`.
 - `scheduleNext(room)` (appelé par `resolveReveal`) pose le minuteur de tour suivant ; il vérifie `room.cur === cur && phase === 'reveal'` avant `nextTurn`.
 - `undecided(room)` = joueurs non-actifs connectés, sans pari, sans passe, avec `canBet` (≥ 1 jeton et un emplacement libre).
 - `resolveReveal` : `slotOk(timeline, slot, year)` vérifie l'ordre chronologique (égalité d'année acceptée) ; `insertSorted` insère après les cartes de même année.
@@ -193,6 +197,11 @@ lobby ──start──▶ placing ──place──▶ challenge ──(révél
 - `S` = dernier état reçu ; `render()` choisit `renderHome` (pas de `S`), `renderLobby`, `renderGame` (+ `renderOver`). Tout est réécrit en `innerHTML` : pour garder le défilement horizontal des lignes de temps, `renderGame` sauvegarde/restaure `scrollLeft` ; l'état d'interface persistant vit dans des variables globales (`viewId`, `viewOpen`, `plInput`, `seenBets`, `lastRevealSeq`…).
 - Les clics passent par **un seul écouteur délégué** sur `#app` : tout élément avec `data-act="<action>"` envoie `{t: action}` (+ `data-slot`, `data-i`) ; les actions purement locales sont dans le `switch` (`sound`, `replay`, `view`, `copyLink`, `leave`…). Une action inconnue est envoyée telle quelle au serveur.
 - Fond vert (`body.my-turn`) pendant son propre tour ; compte à rebours (`#countdown`, `#nextcount`) rafraîchi par un `setInterval` ; la ligne de temps se recentre (`focusBets`) sur le dernier emplacement placé/misé (`data-focus`).
+- Page de jeu : barre du haut (logo + code de salle + bouton son), état du tour, ligne de temps du joueur actif, panneau « Voir les autres joueurs », puis boutons du bas pleine largeur (« 👑 Passer le tour du joueur » pour l'hôte, « Quitter la partie ») et encart **Classement** (trié par cartes, puis jetons).
+- `revealModal()` : fenêtre de résultat de fin de tour pour tous. `artistModal()` : choix d'artiste avec photos (2 colonnes, repli sur l'initiale si pas de photo ou image en erreur).
+- Animation du classement (`boardOrder`, `snapshotBoard`, `animateBoard`) : pendant la fenêtre de résultat l'ancien ordre reste affiché ; à sa disparition, la ligne qui monte glisse et clignote en vert.
+- Le son est activé par défaut sur chaque appareil (`playHere = true`) ; le bouton 🔊/🔇 le coupe localement.
+- Le champ playlist du lobby a un bouton « 📋 Coller » (`navigator.clipboard.readText`).
 - Session conservée dans `localStorage` (`hitster` = `{code, playerId}`, `hitsterName`) ; reconnexion automatique par `rejoin`.
 - Mise en page mobile d'abord (une colonne, lignes de temps défilantes, panneau « autres lignes de temps » repliable).
 
@@ -210,6 +219,7 @@ Forme du fichier :
   "id": 608820,                                               // id Deezer (renseigné par resolve-deezer.js)
   "deezerStatus": "ok",                                       // ok | no_preview | not_found | error
   "playable": false,                                          // présent seulement si injouable : le jeu ignore ces titres
+  "artistId": 2025, "artistPicture": "https://cdn-images.dzcdn.net/images/artist/…/250x250-000000-80-0-0.jpg",  // photo de l'artiste (add-artist-pictures.js), null si aucune
   "link", "cover", "deezerTitle", "deezerArtist", "deezerAlbum", "deezerYear", "rank", "matchNote"  // métadonnées Deezer
 }] }
 ```
@@ -224,6 +234,7 @@ Forme du fichier :
 Scripts (Node 20+) :
 
 - `node scripts/resolve-deezer.js [fichier.json] [--force]` : retrouve chaque titre sur Deezer, ajoute `id`, `cover`, `deezerStatus`… sans toucher à `year`, `yearSource`, `album`. Reprenable (écrit tous les 25 titres). Cherche d'abord exactement, puis en approché (`matchNote` signale les correspondances à vérifier).
+- `node scripts/add-artist-pictures.js [fichier.json] [--force]` : ajoute `artistId` et `artistPicture` (via `/track/{id}`) sans toucher aux autres champs ; reprenable, écrit tous les 25 titres. Pour une playlist Deezer saisie par l'hôte, ces champs viennent directement de la liste.
 - `node scripts/build-playlist.js [lien-playlist-deezer]` : génère `playlists/hitster.json` (fichier supprimé du dépôt, à recréer à la demande) depuis une playlist Deezer (respecte `yearSource: "manual"`) ; sans objet pour la liste par défaut, déjà figée.
 
 ## Cache disque
@@ -233,6 +244,7 @@ Dossier `CACHE_DIR` (`/cache` dans Docker, monté depuis `HITSTER_CACHE`) ; sans
 ```
 /cache/audio/<deezerId>.mp3     extrait de 30 s
 /cache/covers/<deezerId>.jpg    pochette
+/cache/artists/<artistId>.jpg   photo d'artiste (téléchargée une fois, servie par /artist/<id>.jpg)
 /cache/meta/<deezerId>.json     { cover, duration, hasPreview, releaseYear, year? }
 /cache/lists/<playlistId>.json  playlist Deezer (24 h)
 ```

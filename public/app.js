@@ -421,8 +421,12 @@ function artistModal() {
     <div class="modal-box">
       <h2 id="artist-title">🎤 Quel est l’artiste ?</h2>
       <p class="muted">${full ? 'Vos jetons sont au maximum : la bonne réponse ne rapportera rien.' : 'Bonne réponse : +1 🪙, même si la carte est mal placée.'}</p>
-      <div class="artist-grid">${cur.artistOptions.map((a, i) =>
-        `<button class="artist-choice" data-act="guessArtist" data-i="${i}">${esc(a)}</button>`).join('')}</div>
+      <div class="artist-grid">${cur.artistOptions.map((a, i) => {
+        const pic = cur.artistPics && cur.artistPics[i];
+        return `<button class="artist-choice" data-act="guessArtist" data-i="${i}">
+          <span class="artist-photo" data-initial="${esc([...a][0] || '?')}">${pic ? `<img src="${esc(pic)}" alt="" onerror="this.remove()">` : ''}</span>
+          <span class="artist-name">${esc(a)}</span></button>`;
+      }).join('')}</div>
     </div></div>`;
 }
 
