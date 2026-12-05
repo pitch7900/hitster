@@ -3,6 +3,7 @@ const express = require('express');
 const http = require('http');
 const path = require('path');
 const crypto = require('crypto');
+const fs = require('fs');
 const { WebSocketServer } = require('ws');
 const { loadSource, resolveTrack, norm } = require('./lib/sources');
 const cache = require('./lib/cache');
@@ -73,12 +74,32 @@ function inviteRoom(code, token) {
   const a = Buffer.from(String(token || '')), b = Buffer.from(r.invite);
   return a.length === b.length && crypto.timingSafeEqual(a, b) ? r : null;
 }
+// Page d'invitation : index.html + balises Open Graph, pour que l'aperçu du lien (WhatsApp, Signal, Telegram…)
+// affiche « Partie Hitster <CODE> », une description et le logo.
+const escAttr = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function invitePage(req, room) {
+  const xfp = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+  const proto = xfp === 'http' || xfp === 'https' ? xfp : req.protocol;
+  const hostHeader = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+  const base = /^[a-z0-9.-]+(:\d{1,5})?$/i.test(hostHeader) ? `${proto}://${hostHeader}` : ''; // hôte validé : il finit dans du HTML
+  const title = `Partie Hitster ${room.code}`;
+  const desc = 'Vous êtes invité(e) à une partie de Hitster : placez les chansons dans l’ordre chronologique. Touchez le lien pour rejoindre.';
+  const meta = [
+    ['og:type', 'website'], ['og:site_name', 'Hitster'], ['og:locale', 'fr_FR'], ['og:title', title], ['og:description', desc],
+    ...(base ? [['og:url', `${base}/join/${room.code}/${room.invite}`], ['og:image', `${base}/img/logo.png`], ['og:image:width', '480'], ['og:image:height', '480']] : []),
+  ].map(([k, v]) => `  <meta property="${k}" content="${escAttr(v)}">`);
+  meta.push(`  <meta name="description" content="${escAttr(desc)}">`, '  <meta name="twitter:card" content="summary">');
+  return fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8')
+    .replace(/<title>.*?<\/title>/, () => `<title>${escAttr(title)}</title>`)
+    .replace('</head>', () => meta.join('\n') + '\n</head>');
+}
 app.get('/join/:code/:token', (req, res) => {
   const ip = clientIp(req);
   if (blocked(ip)) return res.sendStatus(429);
-  if (!inviteRoom(req.params.code, req.params.token)) { noteFail(ip); return res.sendStatus(404); }
+  const room = inviteRoom(req.params.code, req.params.token);
+  if (!room) { noteFail(ip); return res.sendStatus(404); }
   res.set('Cache-Control', 'no-store');
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.type('html').send(invitePage(req, room));
 });
 
 app.use(express.static(path.join(__dirname, 'public')));
