@@ -234,8 +234,8 @@ button.small { padding: 6px 10px; font-size: .85rem; }
 
 /* Un joueur gagne une place au classement */
 .score-row { position: relative; }
-.score-row.rise { animation: rise 1.8s ease-out; }
-.score-row.rise .rank::after { content: '▲'; position: absolute; left: -2px; top: -6px; font-size: .7rem; color: var(--ok); }
+.score-item.rise .score-row { animation: rise 1.8s ease-out; }
+.score-item.rise .rank::after { content: '▲'; position: absolute; left: -2px; top: -6px; font-size: .7rem; color: var(--ok); }
 @keyframes rise { 0%, 40% { background: #3ddc9740; box-shadow: 0 0 14px #3ddc9780; } 100% { box-shadow: none; } }
 
 /* Choix de l'artiste : photo ronde + nom, 2 colonnes même sur mobile */
@@ -252,3 +252,10 @@ button.small { padding: 6px 10px; font-size: .85rem; }
 .sticky-room { left: 12px; padding: 8px 12px; border-radius: 999px; background: var(--panel); color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .05em; box-shadow: 0 2px 10px #0008; }
 .sticky-sound { right: 12px; width: 46px; height: 46px; padding: 0; border-radius: 50%; font-size: 1.3rem; background: var(--panel); box-shadow: 0 2px 10px #0008; }
 body:has(.sticky-sound) #app { padding-bottom: 72px; } /* ne pas masquer le bas de la page */
+
+/* Ligne de temps dépliable sous chaque joueur du classement */
+.score-row { cursor: pointer; }
+.score-row .chev { color: var(--muted); width: 1em; text-align: center; }
+.score-item .timeline { margin: 6px 0 10px; }
+.score-item + .score-item { margin-top: 4px; }
+.score-item .score-row + .score-row { margin-top: 0; }

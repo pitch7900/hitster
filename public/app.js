@@ -11,9 +11,8 @@ let lastSeq = -1;
 let plInput = '';          // contenu du champ playlist (conservé entre les rendus)
 let lastRevealSeq = -1;
 let seenBets = null;       // dernier état de mises déjà mis en avant
-let viewOpen = false;     // panneau « autres lignes de temps » déplié ?
+const openTl = new Set(); // joueurs dont la ligne de temps est dépliée dans le classement
 let rulesOpen = false;    // fenêtre « Règles du jeu » ouverte (lobby) ?
-let viewId = null;       // joueur dont on consulte la ligne de temps
 const form = { name: localStorage.getItem('hitsterName') || '', code: (new URLSearchParams(location.search).get('room') || '').toUpperCase() };
 
 // ---------- Réseau ----------
@@ -283,7 +282,6 @@ function actionsHtml() {
 function renderGame() {
   const m = me(), active = byId(S.turnId);
   if (S.phase === 'over') return renderOver();
-  const showId = viewId && byId(viewId) ? viewId : S.you;
   const mystery = S.phase === 'placing' || S.phase === 'challenge';
   const scrolls = [...document.querySelectorAll('.timeline')].map((t) => t.scrollLeft); // conserve le défilement horizontal
   const rm = revealModal(); // fenêtre de résultat (vide si fermée ou hors révélation)
@@ -299,18 +297,12 @@ function renderGame() {
       <h2 class="tl-title"><b>${esc(active.name)}</b>${active.id === S.you ? ' <span class="you">(vous)</span>' : ''}</h2>
       ${timelineHtml(active, { board: true })}
     </div>
-    <details class="panel others" ${viewOpen ? 'open' : ''}>
-      <summary>Voir les autres joueurs</summary>
-      <div class="tabs">${S.players.map((p) =>
-        `<button class="small ${p.id === showId ? '' : 'ghost'}" data-act="view" data-id="${p.id}">${esc(p.id === S.you ? 'Moi' : p.name)}</button>`).join('')}</div>
-      ${timelineHtml(byId(showId), { mini: true })}
-    </details>
+    <div class="panel scoreboard"><h2>🏆 Classement</h2>${boardOrder(!!rm)
+      .map((p, i) => `<div class="score-item" data-id="${p.id}" data-rank="${i}"><div class="score-row ${p.id === S.turnId ? 'active' : ''} ${p.connected ? '' : 'off'}" data-act="toggleTl" data-id="${p.id}" role="button" aria-expanded="${openTl.has(p.id)}" title="Voir la ligne de temps"><span class="rank">${i + 1}</span><span class="pname"><b>${esc(p.name)}</b>${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${chipStatus(p)}</span><span>🪙 ${p.tokens}</span><span class="pts">🃏 ${p.timeline.length}/${S.rules.win}</span><span class="chev">${openTl.has(p.id) ? '▾' : '▸'}</span></div>${openTl.has(p.id) ? timelineHtml(p, { mini: true }) : ''}</div>`).join('')}</div>
     <div class="bottom-actions">
       ${S.hostId === S.you && ['placing', 'challenge'].includes(S.phase) && S.turnId !== S.you ? '<button class="ghost" data-act="skipTurn">👑 Passer le tour du joueur</button>' : ''}
       <button class="ghost" data-act="leave">Quitter la partie</button>
     </div>
-    <div class="panel scoreboard"><h2>🏆 Classement</h2>${boardOrder(!!rm)
-      .map((p, i) => `<div data-id="${p.id}" data-rank="${i}" class="score-row ${p.id === S.turnId ? 'active' : ''} ${p.connected ? '' : 'off'}"><span class="rank">${i + 1}</span><span class="pname"><b>${esc(p.name)}</b>${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${chipStatus(p)}</span><span>🪙 ${p.tokens}</span><span class="pts">🃏 ${p.timeline.length}/${S.rules.win}</span></div>`).join('')}</div>
     ${artistModal()}${rm}`;
   document.querySelectorAll('.timeline').forEach((t, i) => { t.scrollLeft = scrolls[i] || 0; });
   animateBoard(oldBoard);
@@ -320,8 +312,6 @@ function renderGame() {
     hit.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
   focusBets();
-  const det = document.querySelector('details.others');
-  if (det) det.addEventListener('toggle', () => { viewOpen = det.open; });
   const p = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
   const bar = document.getElementById('prog'), disc = document.getElementById('disc');
   if (bar) bar.style.width = p + '%';
@@ -349,14 +339,14 @@ function snapshotBoard() {
   const board = document.querySelector('.scoreboard');
   if (!board) return null;
   const top = board.getBoundingClientRect().top, rows = {};
-  board.querySelectorAll('.score-row').forEach((r) => { rows[r.dataset.id] = { rank: +r.dataset.rank, y: r.getBoundingClientRect().top - top }; });
+  board.querySelectorAll('.score-item').forEach((r) => { rows[r.dataset.id] = { rank: +r.dataset.rank, y: r.getBoundingClientRect().top - top }; });
   return { code: S.code, rows };
 }
 function animateBoard(old) {
   const board = document.querySelector('.scoreboard');
   if (!old || !board || old.code !== S.code || !board.animate) return;
   const top = board.getBoundingClientRect().top;
-  board.querySelectorAll('.score-row').forEach((r) => {
+  board.querySelectorAll('.score-item').forEach((r) => {
     const o = old.rows[r.dataset.id];
     if (!o || o.rank === +r.dataset.rank) return;
     const dy = o.y - (r.getBoundingClientRect().top - top);
@@ -507,7 +497,9 @@ $app.addEventListener('click', (e) => {
       rulesOpen = false; return render();
     case 'sound': return toggleSound();
     case 'replay': audio.currentTime = 0; return audio.play().catch(() => toast('Activez le son d’abord.'));
-    case 'view': viewId = el.dataset.id; return render();
+    case 'toggleTl': // déplie / replie la ligne de temps d'un joueur dans le classement
+      if (!openTl.delete(el.dataset.id)) openTl.add(el.dataset.id);
+      return render();
     case 'leave':
       send({ t: 'leave' }); sess = null; S = null; localStorage.removeItem('hitster'); audio.pause(); lastSeq = -1;
       return render();
