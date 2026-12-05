@@ -665,9 +665,22 @@ wss.on('connection', (ws) => {
         const r = rooms.get(String(g && g.code || '').toUpperCase());
         const p = r && r.players.find((x) => x.id === (g && g.playerId));
         if (!p || p.guest || p.ws || r.phase === 'lobby' || r.phase === 'over') continue;
-        list.push({ code: r.code, playerId: p.id, phase: r.phase, players: r.players.length, online: r.players.filter((x) => x.ws).length, host: r.hostId === p.id, name: p.name });
+        list.push({ code: r.code, playerId: p.id, phase: r.phase, players: r.players.length, online: r.players.filter((x) => x.ws).length, authOnline: r.players.filter((x) => x.ws && !x.guest).length, host: r.hostId === p.id, name: p.name });
       }
       return send(ws, { t: 'games', list });
+    }
+
+    if (m.t === 'closeRoom') { // ferme une salle où plus aucun utilisateur authentifié n'est en ligne (demandé par un de ses joueurs authentifiés)
+      if (ws.guest) return;
+      const r = rooms.get(String(m.code || '').toUpperCase());
+      const p = r && r.players.find((x) => x.id === m.playerId);
+      if (!p || p.guest) return send(ws, { t: 'error', msg: 'Salle introuvable.' });
+      if (r.players.some((x) => x.ws && !x.guest)) return send(ws, { t: 'error', msg: 'Un joueur est encore en ligne dans cette salle.' });
+      if (r.cur && r.cur.timer) { clearTimeout(r.cur.timer); r.cur.timer = null; }
+      r.cur = null; r.phase = 'over'; // neutralise les minuteurs en attente
+      for (const g of [...r.players, ...r.waiting]) send(g.ws, { t: 'error', msg: 'La partie a été fermée.', fatal: true });
+      rooms.delete(r.code);
+      return;
     }
 
     if (m.t === 'rejoin') {

@@ -16,12 +16,14 @@ let lastRevealSeq = -1;
 let seenBets = null;       // dernier état de mises déjà mis en avant
 let waitingJoin = false; // arrivé en cours de partie : en attente de la fin du tour
 const openTl = new Set(); // joueurs dont la ligne de temps est dépliée dans le classement
+let closeAsk = null;      // code de la salle dont on demande la fermeture (modale de confirmation, accueil)
 let rulesOpen = false;    // fenêtre « Règles du jeu » ouverte (lobby) ?
 const form = { name: localStorage.getItem('hitsterName') || '', code: (new URLSearchParams(location.search).get('room') || '').toUpperCase() };
 
 // Lien d'invitation /join/<code>/<jeton> : accès invité (sans authentification), pour rejoindre uniquement
 const inviteMatch = location.pathname.match(/^\/join\/([A-Z]{4})\/([A-Za-z0-9_-]{16,})$/);
 const invite = inviteMatch ? { code: inviteMatch[1], token: inviteMatch[2] } : null;
+let asGuest = !!invite; // passe à false si le navigateur a une session SSO valide : on se connecte alors comme un joueur authentifié
 if (invite) {
   form.code = invite.code;
   if (sess && sess.code !== invite.code) { sess = null; localStorage.removeItem('hitster'); }
@@ -29,10 +31,10 @@ if (invite) {
 
 // ---------- Réseau ----------
 function connect() {
-  const path = invite ? `/ws-guest?room=${invite.code}&t=${encodeURIComponent(invite.token)}` : '/ws';
+  const path = asGuest ? `/ws-guest?room=${invite.code}&t=${encodeURIComponent(invite.token)}` : '/ws';
   let opened = false;
   ws = new WebSocket((location.protocol === 'https:' ? 'wss' : 'ws') + '://' + location.host + path);
-  ws.onopen = () => { opened = true; guestFails = 0; if (sess) send({ t: 'rejoin', code: sess.code, playerId: sess.playerId }); else if (!invite && games.length) send({ t: 'resume', games }); };
+  ws.onopen = () => { opened = true; guestFails = 0; if (sess) send({ t: 'rejoin', code: sess.code, playerId: sess.playerId }); else if (!asGuest && games.length) send({ t: 'resume', games }); };
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
     if (m.t === 'state') {
@@ -59,7 +61,7 @@ function connect() {
     }
   };
   ws.onclose = () => {
-    if (invite && !opened && ++guestFails >= 3) { toast('Invitation invalide ou expirée.'); return; } // refusée par le serveur : inutile d'insister
+    if (asGuest && !opened && ++guestFails >= 3) { toast('Invitation invalide ou expirée.'); return; } // refusée par le serveur : inutile d'insister
     setTimeout(connect, 1500);
   };
 }
@@ -179,8 +181,18 @@ function renderHome() {
         </div>
         ${form.code ? '<div class="or">ou</div><button class="ghost" data-act="create">Créer ma propre partie</button>' : ''}
       </div>
-      ${resumable.length ? `<div class="panel home-card resume"><h2>Parties en cours</h2>${resumable.map((g) => `<div class="resume-row"><div><b>Salle ${esc(g.code)}</b>${g.host ? ' 👑' : ''}<div class="muted">${g.players} joueur${g.players > 1 ? 's' : ''} · ${g.online} en ligne · vous : ${esc(g.name)}</div></div><button data-act="resume" data-code="${esc(g.code)}">Reprendre</button></div>`).join('')}</div>` : ''}
+      ${closeAsk ? closeModal() : ''}
+      ${resumable.length ? `<div class="panel home-card resume"><h2>Parties en cours</h2>${resumable.map((g) => `<div class="resume-row"><div><b>Salle ${esc(g.code)}</b>${g.host ? ' 👑' : ''}<div class="muted">${g.players} joueur${g.players > 1 ? 's' : ''} · ${g.online} en ligne · vous : ${esc(g.name)}</div></div><div class="resume-btns"><button data-act="resume" data-code="${esc(g.code)}">Reprendre</button>${g.authOnline === 0 ? `<button class="ghost small" data-act="closeRoom" data-code="${esc(g.code)}" title="Aucun joueur connecté : fermer cette salle">Fermer la salle</button>` : ''}</div></div>`).join('')}</div>` : ''}
     </div>`;
+}
+
+// Confirmation de fermeture d'une salle (accueil)
+function closeModal() {
+  return `<div class="overlay modal-bg" data-act="closeCancelBg"><div class="rules-modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="close-title">
+    <h2 id="close-title">Fermer la salle ${esc(closeAsk)} ?</h2>
+    <p class="muted">La partie sera définitivement supprimée pour tous les joueurs. Cette action est irréversible.</p>
+    <div class="confirm-btns"><button class="ghost" data-act="closeCancel">Annuler</button><button class="danger" data-act="closeConfirm">Fermer la salle</button></div>
+  </div></div>`;
 }
 
 function playlistPanel(isHost) {
@@ -613,6 +625,18 @@ $app.addEventListener('click', (e) => {
       send({ t: 'leave' }); sess = null; S = null; waitingJoin = false; localStorage.removeItem('hitster'); audio.pause(); lastSeq = -1;
       if (games.length) send({ t: 'resume', games });
       return render();
+    case 'closeRoom': closeAsk = el.dataset.code; return render();
+    case 'closeCancelBg': if (e.target !== el) return; // clic sur le fond seulement
+    // falls through
+    case 'closeCancel': closeAsk = null; return render();
+    case 'closeConfirm': { // ferme une salle sans aucun joueur authentifié en ligne
+      const g = games.find((x) => x.code === closeAsk);
+      closeAsk = null;
+      if (!g) return render();
+      send({ t: 'closeRoom', code: g.code, playerId: g.playerId });
+      games = games.filter((x) => x !== g); saveGames(); resumable = resumable.filter((x) => x.code !== g.code);
+      return render();
+    }
     case 'resume': { // reprend une partie en cours quittée
       const g = games.find((x) => x.code === el.dataset.code);
       if (!g) return;
@@ -622,5 +646,13 @@ $app.addEventListener('click', (e) => {
   }
 });
 
-connect();
+// Lien d'invitation ouvert par quelqu'un de déjà connecté (SSO) : on le laisse jouer sous son identité (photo, droits complets)
+// plutôt qu'en invité. La page d'invitation étant servie sans authentification, on sonde /auth/me.json (redirection = pas connecté).
+async function detectAuth() {
+  try {
+    const r = await fetch('/auth/me.json', { credentials: 'same-origin', redirect: 'manual', signal: AbortSignal.timeout(3000) });
+    if (r.ok && /json/.test(r.headers.get('content-type') || '')) { await r.json(); asGuest = false; }
+  } catch { /* anonyme (ou pas de service d'auth) : on reste invité */ }
+}
+(invite ? detectAuth() : Promise.resolve()).then(connect);
 render();
