@@ -171,7 +171,7 @@ button.small { padding: 6px 10px; font-size: .85rem; }
 .act-main, .act-host { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .act-main button { flex: 1 1 auto; min-width: 0; padding: 9px 8px; font-size: .85rem; white-space: nowrap; }
 .act-host { font-size: .85rem; }
-.act-host button { flex: 1 1 auto; white-space: nowrap; }
+.act-host button { flex: 1 1 100%; width: 100%; white-space: nowrap; }
 /* Arrivée d'un joueur dans le lobby */
 .chip.pop { animation: arrive .9s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes arrive {
@@ -184,3 +184,56 @@ button.small { padding: 6px 10px; font-size: .85rem; }
 .overlay-box { text-align: center; font-size: 1.2rem; font-weight: 700; }
 .bignum { font-size: 8rem; line-height: 1; font-weight: 900; color: var(--accent2); margin: 6px 0; animation: tick 1s ease-out infinite; }
 @keyframes tick { 0% { transform: scale(1.5); opacity: .3; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(.92); opacity: .9; } }
+
+/* Fenêtre « Règles du jeu » */
+.modal-bg { align-items: center; padding: 14px; }
+.rules-modal { position: relative; width: min(480px, 100%); max-height: 88vh; overflow-y: auto; background: var(--panel); border-radius: var(--radius);
+  padding: 22px 20px 18px; text-align: left; font-weight: 400; font-size: 1rem; line-height: 1.55; box-shadow: 0 10px 40px #000a; }
+.rules-modal h2 { font-size: 1.35rem; color: var(--text); margin: 0 28px 10px 0; }
+.rules-modal h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 16px 0 4px; }
+.rules-modal p, .rules-modal ol, .rules-modal ul { margin: 0; }
+.rules-modal ol, .rules-modal ul { padding-left: 1.3em; }
+.rules-modal li { margin-bottom: 4px; }
+.rules-modal .big { width: 100%; margin-top: 18px; }
+.modal-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: var(--panel2); color: var(--text); font-size: 1rem; }
+
+.rules-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 10px; padding: 12px 16px;
+  background: var(--panel); color: var(--text); border: 1px solid #ffffff1f; border-radius: var(--radius); font-weight: 600; }
+.rules-btn:hover { border-color: #ff3b7f88; background: var(--panel2); }
+.rules-btn .chev { color: var(--muted); font-size: 1.2rem; line-height: 1; }
+
+/* Scores de tous les joueurs, sous le bouton « Quitter » */
+.players.scores { margin: 12px 0 8px; justify-content: center; }
+
+/* Boutons du bas : pleine largeur */
+.bottom-actions { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; }
+.bottom-actions button { width: 100%; padding: 12px; }
+
+/* Fenêtre de résultat de fin de tour */
+.reveal-modal .reveal-cover { width: 120px; height: 120px; border-radius: 12px; object-fit: cover; margin: 0 auto 8px; display: block; }
+.reveal-modal .reveal-year { font-size: 2.4rem; font-weight: 800; color: var(--gold, #ffd24a); line-height: 1.1; }
+.reveal-modal .reveal-title { font-weight: 700; font-size: 1.15rem; }
+.reveal-modal .reveal-artist { color: var(--muted); margin-bottom: 12px; }
+.reveal-results { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; text-align: left; }
+.reveal-results .result { margin: 0; }
+
+/* Logo dans la barre du haut */
+.topbar .brand { display: flex; align-items: center; gap: 8px; }
+.logo-top { width: 44px; height: 44px; display: block; }
+
+/* Classement des joueurs, en bas de la page de jeu */
+.scoreboard { margin-top: 12px; }
+.scoreboard h2 { margin-bottom: 8px; }
+.score-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 2px solid transparent; }
+.score-row + .score-row { margin-top: 4px; }
+.score-row.active { border-color: var(--accent); background: var(--panel2); }
+.score-row.off { opacity: .45; }
+.score-row .rank { width: 1.6em; text-align: center; font-weight: 800; color: var(--muted); }
+.score-row .pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.score-row .pts { font-weight: 700; min-width: 4.2em; text-align: right; }
+
+/* Un joueur gagne une place au classement */
+.score-row { position: relative; }
+.score-row.rise { animation: rise 1.8s ease-out; }
+.score-row.rise .rank::after { content: '▲'; position: absolute; left: -2px; top: -6px; font-size: .7rem; color: var(--ok); }
+@keyframes rise { 0%, 40% { background: #3ddc9740; box-shadow: 0 0 14px #3ddc9780; } 100% { box-shadow: none; } }

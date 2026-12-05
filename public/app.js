@@ -5,13 +5,15 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 let ws, S = null;
 let sess = JSON.parse(localStorage.getItem('hitster') || 'null');
-let playHere = false;
+let playHere = true;
+let revealClosed = -1;       // seq du tour dont la fenêtre de résultat a été fermée
 let lastSeq = -1;
 let plInput = '';          // contenu du champ playlist (conservé entre les rendus)
 let lastRevealSeq = -1;
 let seenBets = null;       // dernier état de mises déjà mis en avant
 let viewOpen = false;     // panneau « autres lignes de temps » déplié ?
-let viewId = null;        // joueur dont on consulte la ligne de temps
+let rulesOpen = false;    // fenêtre « Règles du jeu » ouverte (lobby) ?
+let viewId = null;       // joueur dont on consulte la ligne de temps
 const form = { name: localStorage.getItem('hitsterName') || '', code: (new URLSearchParams(location.search).get('room') || '').toUpperCase() };
 
 // ---------- Réseau ----------
@@ -145,6 +147,7 @@ function playlistPanel(isHost) {
   return `<div class="panel lobby-pl"><h2>🎵 Playlist</h2><div class="pl-status">${st}</div>
     ${isHost ? `<details class="pl-change"${plInput ? ' open' : ''}><summary>Changer de playlist</summary>
       <div class="join-row"><input id="pl" placeholder="Lien Deezer" value="${esc(plInput)}">
+      <button class="ghost small" data-act="pastePlaylist" title="Coller depuis le presse-papiers">📋 Coller</button>
       <button class="ghost small" data-act="setPlaylist">Charger</button></div></details>` : ''}</div>`;
 }
 
@@ -159,16 +162,41 @@ function renderLobby() {
     <div class="panel"><h2>Joueurs (${S.players.length})</h2>
       <div class="players wrap">${S.players.map((p) => `<div class="chip ${p.connected ? '' : 'off'} ${freshIds.has(p.id) ? 'pop' : ''}">${esc(p.name)}${p.id === S.hostId ? ' 👑' : ''}${p.id === S.you ? ' <span class="badge">(vous)</span>' : ''}</div>`).join('')}</div></div>
     ${playlistPanel(isHost)}
+    <button class="rules-btn" data-act="rules"><span class="ico">📖</span> Règles du jeu <span class="chev">›</span></button>
     <div class="lobby-actions">
       ${isHost ? `<button class="big" data-act="start" ${S.playlist.status === 'ready' && !S.startAt ? '' : 'disabled'}>▶ Lancer la partie</button>` : '<div class="muted center">⏳ En attente de l’hôte…</div>'}
       <button class="ghost small" data-act="leave">Quitter</button>
     </div>
-    <details class="panel others"><summary>Règles du jeu</summary>
-      <p>Chacun démarre avec 1 carte et ${2} jetons. À son tour, on écoute un extrait et on le place dans sa ligne de temps. Les autres peuvent crier <b>HITSTER</b> (1 jeton) pour voler la carte en pariant sur un autre emplacement.
-      Après avoir placé sa carte, on choisit l’artiste parmi 8 : bonne réponse = 1 jeton (max ${S.rules.maxTokens}). Ensuite les autres ont 15 s pour miser ou passer, puis la carte se retourne toute seule. 1 jeton = passer un titre. ${S.rules.buyCost} jetons = une carte gratuite.
-      Le premier à ${S.rules.win} cartes gagne.</p></details></div>${S.startAt ? '<div class="overlay"><div class="overlay-box"><div>La partie commence dans</div><div class="bignum" id="startcount">3</div><div class="muted">Soyez prêts !</div></div></div>' : ''}`;
+    </div>
+    ${rulesOpen ? rulesModal() : ''}${S.startAt ? '<div class="overlay"><div class="overlay-box"><div>La partie commence dans</div><div class="bignum" id="startcount">3</div><div class="muted">Soyez prêts !</div></div></div>' : ''}`;
   const ta = document.getElementById('pl');
   if (ta) ta.addEventListener('input', () => (plInput = ta.value));
+}
+
+function rulesModal() {
+  const r = S.rules;
+  return `<div class="overlay modal-bg" data-act="closeRules"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <button class="modal-x" data-act="closeRules" aria-label="Fermer">✕</button>
+    <h2 id="rules-title">Règles du jeu</h2>
+    <h3>But</h3>
+    <p>Le premier à posséder <b>${r.win} cartes</b> dans sa ligne de temps gagne.</p>
+    <h3>Au départ</h3>
+    <p>Chacun reçoit <b>1 carte</b> et <b>2 jetons</b> 🪙.</p>
+    <h3>À son tour</h3>
+    <ol>
+      <li>On écoute l’extrait et on place la carte au bon endroit dans sa ligne de temps (du plus ancien au plus récent).</li>
+      <li>On choisit l’artiste parmi 8 : une bonne réponse rapporte <b>1 jeton</b> (maximum ${r.maxTokens}).</li>
+      <li>Les autres joueurs ont <b>15 s</b> pour miser ou passer, puis la carte se retourne toute seule.</li>
+    </ol>
+    <h3>Crier HITSTER</h3>
+    <p>Un autre joueur peut miser <b>1 jeton</b> sur un autre emplacement. Si la carte du joueur actif est mal placée, le premier pari correct lui <b>vole</b> la carte.</p>
+    <h3>Jetons</h3>
+    <ul>
+      <li><b>1 jeton</b> : passer un titre.</li>
+      <li><b>${r.buyCost} jetons</b> : acheter une carte gratuite.</li>
+    </ul>
+    <button class="big" data-act="closeRules">Compris</button>
+  </div></div>`;
 }
 
 function timelineHtml(owner, opts = {}) {
@@ -204,7 +232,7 @@ function slotHtml(i, owner, board) {
 
 function statusText() {
   const a = byId(S.turnId), imActive = S.turnId === S.you, cur = S.current;
-  if (S.phase === 'placing') return imActive ? 'À vous ! Écoutez, puis placez la carte dans votre ligne de temps.' : `${esc(a.name)} écoute et place la carte…`;
+  if (S.phase === 'placing') return imActive ? 'C’est à vous de jouer' : `${esc(a.name)} écoute et place la carte…`;
   if (S.phase === 'challenge') {
     const waiting = cur.pending.map((id) => esc(byId(id).name)).join(', ');
     const count = cur.deadline ? ` <span class="countdown" id="countdown">⏱</span>` : '';
@@ -221,6 +249,7 @@ function statusText() {
     let res;
     if (r.type === 'kept') res = `<div class="result good">✅ ${esc(byId(r.by).name)} garde la carte.</div>`;
     else if (r.type === 'stolen') res = `<div class="result good">🔥 ${esc(byId(r.by).name)} vole la carte avec HITSTER !</div>`;
+    else if (r.timeout) res = '<div class="result badr">⏱ Temps écoulé : la carte n’a pas été placée, elle est défaussée.</div>';
     else res = '<div class="result badr">❌ Mal placée : la carte est défaussée.</div>';
     const g = r.artist;
     if (g) {
@@ -241,18 +270,14 @@ function statusText() {
 }
 
 function actionsHtml() {
-  const imActive = S.turnId === S.you, isHost = S.hostId === S.you, m = me(), btn = [], host = [];
-  if (S.phase === 'placing' && imActive) btn.push(`<button class="ghost" data-act="skip" ${m.tokens < 1 ? 'disabled' : ''}>Passer le titre 🪙</button>`);
+  const imActive = S.turnId === S.you, isHost = S.hostId === S.you, btn = [], host = [];
   if (S.phase === 'challenge' && !imActive && S.current.pending.includes(S.you)) btn.push('<button class="gold" data-act="passBet">Passer (ne pas miser)</button>');
-  if (S.phase === 'challenge' && isHost) host.push('<button class="ghost small" data-act="reveal">Forcer la révélation</button>');
+  if (S.phase === 'challenge' && isHost) host.push('<button class="ghost small" data-act="reveal">👑 Forcer la révélation</button>');
   if (S.phase === 'reveal') {
     if (imActive || isHost) btn.push('<button data-act="next">Tour suivant <span id="nextcount"></span></button>');
     else btn.push('<span class="muted">Tour suivant <span id="nextcount"></span></span>');
   }
-  if (['placing', 'challenge', 'reveal'].includes(S.phase) && !(imActive && S.phase === 'challenge'))
-    btn.push(`<button class="ghost" data-act="buy" ${m.tokens < S.rules.buyCost ? 'disabled' : ''}>Acheter une carte ${'🪙'.repeat(S.rules.buyCost)}</button>`);
-  if (isHost && ['placing', 'challenge'].includes(S.phase) && !imActive) host.push('<button class="ghost small" data-act="skipTurn">Passer le tour du joueur</button>');
-  return `<div class="act-main">${btn.join('')}</div>` + (host.length ? `<div class="act-host">👑 ${host.join('')}</div>` : '');
+  return `<div class="act-main">${btn.join('')}</div>` + (host.length ? `<div class="act-host">${host.join('')}</div>` : '');
 }
 
 function renderGame() {
@@ -261,31 +286,36 @@ function renderGame() {
   const showId = viewId && byId(viewId) ? viewId : S.you;
   const mystery = S.phase === 'placing' || S.phase === 'challenge';
   const scrolls = [...document.querySelectorAll('.timeline')].map((t) => t.scrollLeft); // conserve le défilement horizontal
+  const rm = revealModal(); // fenêtre de résultat (vide si fermée ou hors révélation)
+  const oldBoard = snapshotBoard(); // positions du classement avant la réécriture, pour animer les changements de rang
   $app.innerHTML = `
     <div class="topbar">
-      <div><b>HITSTER</b> <span class="badge">${S.code} · 🃏 pioche ${S.deckLeft}</span></div>
+      <div class="brand"><img class="logo-top" src="img/logo.svg" alt="Hitster" width="44" height="44"> <span class="badge">${S.code}</span></div>
       <button class="ghost small" data-act="sound" title="${playHere ? 'Son activé ici' : 'Activer le son ici'}">${playHere ? '🔊' : '🔇'}</button>
     </div>
-    <div class="players">${S.players.map((p) =>
-      `<div class="chip ${p.id === S.turnId ? 'active' : ''} ${p.connected ? '' : 'off'}"><b>${esc(p.name)}</b>${chipStatus(p)}<span>🪙 ${p.tokens}</span><span>🃏 ${p.timeline.length}/${S.rules.win}</span></div>`).join('')}</div>
     <div class="panel">
       <div class="status">${statusText()}</div>
       ${mystery ? `<div class="mystery"><div class="disc" id="disc"></div>
-        <div class="grow"><div class="bar"><i id="prog"></i></div>
-        <button class="ghost small" data-act="replay">↻ Réécouter</button></div></div>` : ''}
+        <div class="grow"><div class="bar"><i id="prog"></i></div></div></div>` : ''}
       <div class="actions">${actionsHtml()}</div>
-      <h2 class="tl-title">Ligne de temps de <b>${esc(active.name)}</b>${active.id === S.you ? ' <span class="you">(vous)</span>' : ''}</h2>
+      <h2 class="tl-title"><b>${esc(active.name)}</b>${active.id === S.you ? ' <span class="you">(vous)</span>' : ''}</h2>
       ${timelineHtml(active, { board: true })}
     </div>
     <details class="panel others" ${viewOpen ? 'open' : ''}>
-      <summary>Voir les lignes de temps</summary>
+      <summary>Voir les autres joueurs</summary>
       <div class="tabs">${S.players.map((p) =>
         `<button class="small ${p.id === showId ? '' : 'ghost'}" data-act="view" data-id="${p.id}">${esc(p.id === S.you ? 'Moi' : p.name)}</button>`).join('')}</div>
       ${timelineHtml(byId(showId), { mini: true })}
     </details>
-    <div class="center"><button class="ghost small" data-act="leave">Quitter la partie</button></div>
-    ${artistModal()}`;
+    <div class="bottom-actions">
+      ${S.hostId === S.you && ['placing', 'challenge'].includes(S.phase) && S.turnId !== S.you ? '<button class="ghost" data-act="skipTurn">👑 Passer le tour du joueur</button>' : ''}
+      <button class="ghost" data-act="leave">Quitter la partie</button>
+    </div>
+    <div class="panel scoreboard"><h2>🏆 Classement</h2>${boardOrder(!!rm)
+      .map((p, i) => `<div data-id="${p.id}" data-rank="${i}" class="score-row ${p.id === S.turnId ? 'active' : ''} ${p.connected ? '' : 'off'}"><span class="rank">${i + 1}</span><span class="pname"><b>${esc(p.name)}</b>${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${chipStatus(p)}</span><span>🪙 ${p.tokens}</span><span class="pts">🃏 ${p.timeline.length}/${S.rules.win}</span></div>`).join('')}</div>
+    ${artistModal()}${rm}`;
   document.querySelectorAll('.timeline').forEach((t, i) => { t.scrollLeft = scrolls[i] || 0; });
+  animateBoard(oldBoard);
   const hit = document.querySelector('.timeline .card.ok');
   if (S.phase === 'reveal' && hit && lastRevealSeq !== S.current.seq) { // montre la carte gagnée une seule fois
     lastRevealSeq = S.current.seq;
@@ -298,6 +328,44 @@ function renderGame() {
   const bar = document.getElementById('prog'), disc = document.getElementById('disc');
   if (bar) bar.style.width = p + '%';
   if (disc) disc.style.setProperty('--p', p + '%');
+}
+
+// Ordre affiché du classement. Pendant la fenêtre de résultat on garde l'ancien ordre (les chiffres, eux, sont à jour) :
+// le changement de rang n'apparaît, avec son animation, qu'à la disparition de la fenêtre.
+let shownOrder = [], shownCode = null;
+function boardOrder(modalOpen) {
+  const ranked = [...S.players].sort((a, b) => b.timeline.length - a.timeline.length || b.tokens - a.tokens);
+  if (modalOpen && shownCode === S.code && shownOrder.length) {
+    const byPid = new Map(S.players.map((p) => [p.id, p]));
+    const kept = shownOrder.filter((id) => byPid.has(id)).map((id) => byPid.get(id));
+    const extra = ranked.filter((p) => !shownOrder.includes(p.id));
+    shownOrder = [...kept, ...extra].map((p) => p.id);
+    return [...kept, ...extra];
+  }
+  shownCode = S.code; shownOrder = ranked.map((p) => p.id);
+  return ranked;
+}
+
+// Animation du classement : une ligne qui monte glisse vers sa nouvelle place et clignote en vert ; celles qu'elle dépasse glissent vers le bas
+function snapshotBoard() {
+  const board = document.querySelector('.scoreboard');
+  if (!board) return null;
+  const top = board.getBoundingClientRect().top, rows = {};
+  board.querySelectorAll('.score-row').forEach((r) => { rows[r.dataset.id] = { rank: +r.dataset.rank, y: r.getBoundingClientRect().top - top }; });
+  return { code: S.code, rows };
+}
+function animateBoard(old) {
+  const board = document.querySelector('.scoreboard');
+  if (!old || !board || old.code !== S.code || !board.animate) return;
+  const top = board.getBoundingClientRect().top;
+  board.querySelectorAll('.score-row').forEach((r) => {
+    const o = old.rows[r.dataset.id];
+    if (!o || o.rank === +r.dataset.rank) return;
+    const dy = o.y - (r.getBoundingClientRect().top - top);
+    const up = +r.dataset.rank < o.rank;
+    r.animate([{ transform: `translateY(${dy}px)` }, { transform: 'translateY(0)' }], { duration: 700, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    if (up) { r.classList.add('rise'); setTimeout(() => r.classList.remove('rise'), 1800); }
+  });
 }
 
 // Centre la ligne de temps du joueur actif sur le dernier emplacement qui vient d'être choisi (carte placée ou mise d'un autre joueur)
@@ -339,6 +407,8 @@ setInterval(() => {
   if (el && S.current.deadline) el.textContent = `⏱ ${secs(S.current.deadline)} s`;
   const nx = document.getElementById('nextcount');
   if (nx && S.current.nextAt) nx.textContent = `(${secs(S.current.nextAt)} s)`;
+  const mc = document.getElementById('modalcount');
+  if (mc && S.current.nextAt) mc.textContent = `${secs(S.current.nextAt)} s`;
 }, 250);
 
 // Fenêtre « Quel est l'artiste ? » : s'ouvre pour le joueur actif juste après le placement de sa carte
@@ -353,8 +423,38 @@ function artistModal() {
       <p class="muted">${full ? 'Vos jetons sont au maximum : la bonne réponse ne rapportera rien.' : 'Bonne réponse : +1 🪙, même si la carte est mal placée.'}</p>
       <div class="artist-grid">${cur.artistOptions.map((a, i) =>
         `<button class="artist-choice" data-act="guessArtist" data-i="${i}">${esc(a)}</button>`).join('')}</div>
-      <button class="ghost" data-act="dismissArtist">Je ne sais pas</button>
     </div></div>`;
+}
+
+// Fenêtre de fin de tour, pour tout le monde : qui a gagné la carte, les mises perdues, l'artiste. Elle reste ouverte pendant le délai avant le tour suivant.
+function revealModal() {
+  const cur = S.current;
+  if (S.phase !== 'reveal' || !cur || !cur.result || revealClosed === cur.seq) return '';
+  const r = cur.result, c = cur.card, active = byId(S.turnId), you = (p) => (p.id === S.you ? ' (vous)' : '');
+  const line = (cls, html) => `<div class="result ${cls}">${html}</div>`;
+  let h = '';
+  if (r.type === 'kept') h += line('good', `✅ <b>${esc(active.name)}</b>${you(active)} a bien placé la carte et la garde.`);
+  else if (r.type === 'stolen') { const t = byId(r.by); h += line('good', `🔥 <b>${esc(t.name)}</b>${you(t)} vole la carte avec HITSTER !`); }
+  else if (r.timeout) h += line('badr', `⏱ <b>${esc(active.name)}</b>${you(active)} n’a pas placé la carte à temps : tour perdu.`);
+  else h += line('badr', `❌ <b>${esc(active.name)}</b>${you(active)} a mal placé la carte, personne ne la prend : elle est défaussée.`);
+  for (const ch of cur.challenges) {
+    if (r.type === 'stolen' && ch.playerId === r.by) continue;
+    const p = byId(ch.playerId);
+    h += line('badr', `🪙 <b>${esc(p.name)}</b>${you(p)} avait misé et s’est trompé : mise perdue (−1 jeton).`);
+  }
+  const g = r.artist;
+  if (g) {
+    if (g.correct) h += line('good', `🎤 <b>${esc(active.name)}</b>${you(active)} a trouvé l’artiste !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}`);
+    else h += line('badr', `🎤 <b>${esc(active.name)}</b>${you(active)} a répondu « ${esc(g.guess)} » : raté.`);
+  } else if (!r.timeout) h += line('muted', `🎤 L’artiste n’a pas été choisi.`);
+  return `<div class="modal modal-bg" data-act="closeReveal"><div class="modal-box reveal-modal" role="dialog" aria-modal="true">
+    ${c.cover ? `<img class="reveal-cover" src="${esc(c.cover)}" alt="">` : ''}
+    <div class="reveal-year">${c.year}</div>
+    <div class="reveal-title">${esc(c.title)}</div>
+    <div class="reveal-artist">${esc(c.artist)}</div>
+    <div class="reveal-results">${h}</div>
+    <div class="muted">Tour suivant dans <span id="modalcount"></span></div>
+  </div></div>`;
 }
 
 function renderOver() {
@@ -382,12 +482,27 @@ $app.addEventListener('click', (e) => {
   }
   switch (act) {
     case 'setPlaylist': return send({ t: 'setPlaylist', input: plInput });
+    case 'closeReveal': // on peut fermer la fenêtre de résultat (ex. pour acheter une carte) ; elle ne revient pas pour ce tour
+      if (e.target !== el && el.classList.contains('modal-bg')) return;
+      revealClosed = S.current.seq; return render();
+    case 'pastePlaylist':
+      return (navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText() : Promise.reject())
+        .then((txt) => {
+          plInput = (txt || '').trim();
+          const inp = document.getElementById('pl');
+          if (inp) inp.value = plInput;
+          if (!plInput) toast('Presse-papiers vide.');
+        }, () => toast('Collage impossible : collez à la main dans le champ.'));
     case 'place': case 'hitster': return send({ t: act, slot: +el.dataset.slot });
     case 'guessArtist': return send({ t: 'guessArtist', index: +el.dataset.i });
     case 'dismissArtist': return send({ t: 'passArtist' });
     case 'copyLink':
       return (navigator.clipboard ? navigator.clipboard.writeText(el.dataset.link) : Promise.reject())
         .then(() => toast('Lien copié !'), () => toast(el.dataset.link));
+    case 'rules': rulesOpen = true; return render();
+    case 'closeRules':
+      if (e.target !== el && el.classList.contains('modal-bg')) return; // clic dans la fenêtre : ne pas fermer
+      rulesOpen = false; return render();
     case 'sound': return toggleSound();
     case 'replay': audio.currentTime = 0; return audio.play().catch(() => toast('Activez le son d’abord.'));
     case 'view': viewId = el.dataset.id; return render();

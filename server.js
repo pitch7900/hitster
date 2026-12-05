@@ -214,6 +214,17 @@ function scheduleReveal(room) {
   const cur = room.cur;
   if (!cur) return;
   if (cur.timer) { clearTimeout(cur.timer); cur.timer = null; }
+  if (room.phase === 'placing') { // extrait terminé sans placement : le joueur actif perd son tour
+    cur.timer = setTimeout(() => {
+      cur.timer = null;
+      room.queue = room.queue.then(() => {
+        if (room.cur !== cur || room.phase !== 'placing') return;
+        if (Date.now() >= cur.startedAt + CLIP_MS - 50) resolveTimeout(room);
+        else scheduleReveal(room);
+      }).catch((e) => console.warn('temps écoulé:', e.message)).then(() => broadcast(room));
+    }, Math.max(0, cur.startedAt + CLIP_MS - Date.now()));
+    return;
+  }
   if (room.phase !== 'challenge') return;
   const wait = readyEarly(room) ? REVEAL_DELAY_MS : Math.max(0, revealAt(cur) - Date.now());
   cur.timer = setTimeout(() => {
@@ -247,6 +258,13 @@ function endGame(room) {
     const best = [...room.players].sort((a, b) => b.timeline.length - a.timeline.length)[0];
     room.winnerId = best ? best.id : null;
   }
+}
+
+// Le joueur actif n'a pas placé la carte avant la fin de l'extrait : carte défaussée, tour perdu
+function resolveTimeout(room) {
+  room.cur.result = { type: 'lost', timeout: true, artist: null };
+  room.phase = 'reveal';
+  scheduleNext(room);
 }
 
 function resolveReveal(room) {
@@ -288,7 +306,7 @@ function scheduleNext(room) {
   setTimeout(() => {
     room.queue = room.queue.then(async () => {
       if (room.cur === cur && room.phase === 'reveal') await nextTurn(room);
-    }).catch((e) => console.warn('tour suivant auto:', e.message)).then(() => broadcast(room));
+    }).catch((e) => console.warn('tour suivant auto:', e.message)).then(() => { scheduleReveal(room); broadcast(room); });
   }, NEXT_DELAY_MS);
 }
 
@@ -320,7 +338,7 @@ async function handle(room, player, m) {
         room.queue = room.queue.then(async () => {
           try { if (room.phase === 'lobby') await startGame(room); } finally { room.startAt = null; }
         }).catch((e) => { for (const p of room.players) send(p.ws, { t: 'error', msg: e.message }); })
-          .then(() => broadcast(room));
+          .then(() => { scheduleReveal(room); broadcast(room); });
       }, START_DELAY_MS);
       return;
 

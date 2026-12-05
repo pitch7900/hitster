@@ -8,7 +8,7 @@ services:
     build: .
     container_name: hitster-dev
     restart: "no"
-    command: ["node", "--watch", "server.js"]
+    command: ["node", "--watch", "--watch-path=./server.js", "--watch-path=./lib", "--watch-path=./playlists", "server.js"]
     ports:
       - "${PORT:-3000}:3000"
     environment:
@@ -25,10 +25,12 @@ services:
       traefik.http.services.hitster-dev.loadbalancer.server.port: "3000"
       custom.project: hitster
     volumes:
-      - ./server.js:/app/server.js
-      - ./lib:/app/lib
-      - ./public:/app/public
-      - ./playlists:/app/playlists
+      # Tout le dossier du projet est monté (et non des fichiers isolés : un montage de fichier garde l'ancien
+      # contenu quand l'éditeur remplace le fichier au lieu de l'écrire en place).
+      # `node --watch` redémarre le serveur à chaque modification ; public/ est relu à chaque requête (F5).
+      - ./:/app
+      # Conserve les dépendances installées dans l'image (sinon masquées par le montage ci-dessus)
+      - /app/node_modules
       # Cache des titres, extraits audio et pochettes (dossier de l'hôte : HITSTER_CACHE dans .env)
       - type: bind
         source: ${HITSTER_CACHE:-./cache}
