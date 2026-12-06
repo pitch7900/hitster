@@ -434,7 +434,7 @@ function renderLobby() {
       </div>
     </div>
 
-    ${rulesOpen ? rulesModal() : ''}${S.startAt ? '<div class="overlay"><div class="overlay-box"><div>La partie commence dans</div><div class="bignum" id="startcount">3</div><div class="muted">Soyez prêts !</div></div></div>' : ''}`;
+    ${rulesOpen ? rulesModal() : ''}${S.startAt ? startOverlay() : ''}`;
   const ta = document.getElementById('pl');
   if (ta) ta.addEventListener('input', () => (plInput = ta.value));
 }
@@ -767,6 +767,30 @@ function chipStatus(p) {
   if (cur.challenges.some((c) => c.playerId === p.id)) return '<span title="a misé">🔥</span>';
   if (cur.passes.includes(p.id)) return '<span title="a passé">⏭️</span>';
   return cur.pending.includes(p.id) || !cur.artistAnswered ? '<span title="en attente">⏳</span>' : '';
+}
+// Écran de décompte avant le début de la partie : rang de jeu du joueur, sa carte de départ et l'ordre de tous les joueurs
+const ORDINALS = ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième', 'neuvième', 'dixième'];
+function startOverlay() {
+  const order = S.startOrder || [];
+  const rank = order.indexOf(S.you);
+  const me = byId(S.you), card = me && me.timeline[0];
+  const rankTxt = rank < 0 ? '' : `Vous êtes le <b>${ORDINALS[rank] || (rank + 1) + 'ᵉ'}</b> à jouer${rank === 0 ? ' !' : ''}`;
+  const list = order.map((id, i) => {
+    const p = byId(id);
+    if (!p) return '';
+    return `<li class="${id === S.you ? 'me' : ''}"><span class="n">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="yr">${p.timeline[0] ? p.timeline[0].year : ''}</span></li>`;
+  }).join('');
+  const cardHtml = card
+    ? `<div class="start-card">${card.cover ? `<img src="${esc(card.cover)}" alt="">` : ''}
+        <div class="start-card-txt"><div class="muted">Votre carte de départ</div><div class="year">${card.year}</div>
+        <div class="t">${esc(card.title)}</div><div class="a">${esc(card.artist)}</div></div></div>`
+    : '';
+  return `<div class="overlay"><div class="overlay-box start-box">
+    <div>La partie commence dans</div><div class="bignum" id="startcount">5</div>
+    ${rankTxt ? `<div class="start-rank">${rankTxt}</div>` : ''}
+    ${cardHtml}
+    ${list ? `<ol class="start-order">${list}</ol><div class="muted start-hint">Le plus ancien commence. Soyez prêts !</div>` : '<div class="muted">Soyez prêts !</div>'}
+  </div></div>`;
 }
 // Décompte avant le début de la partie (affiché pour tous, un tic sonore par seconde)
 let lastTick = null;

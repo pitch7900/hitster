@@ -219,6 +219,7 @@ function viewFor(room, pid) {
   }
   return {
     code: room.code, you: pid, guest: isGuest, invite: isGuest ? undefined : room.invite, hostId: room.hostId, phase: room.phase, startAt: room.startAt || null, now: Date.now(),
+    startOrder: room.startAt && room.startOrder ? room.startOrder.filter((id) => room.players.some((p) => p.id === id)) : null, // ordre de jeu annoncé pendant le décompte
     turnId: active ? active.id : null, current,
     playlist: room.playlist, deckLeft: room.deck.length, winnerId: room.winnerId,
     rules: { win: WIN_CARDS, maxTokens: MAX_TOKENS, buyCost: BUY_COST, maxPlayers: MAX_PLAYERS },
@@ -276,21 +277,37 @@ async function loadPlaylist(room, input) {
 }
 
 // ---------- Déroulement ----------
-async function startGame(room) {
+// Distribution : mélange la pioche, donne 1 carte et START_TOKENS jetons à chacun et fixe l'ordre de jeu (room.startOrder :
+// ids des joueurs, le premier est celui dont la carte est la plus ancienne). Faite AVANT le décompte de départ pour que
+// chacun voie sa carte et son rang pendant ces secondes ; le premier tour ne commence qu'à la fin (beginGame).
+async function dealGame(room) {
   if (room.playlist.status !== 'ready') throw new Error('Chargez une playlist d’abord.');
   room.deck = shuffle(room.tracks.slice());
   room.drawn = new Set(); room.waiting = [];
   room.winnerId = null; room.cur = null; room.seq = 0;
-  for (const p of room.players) { p.timeline = []; p.tokens = START_TOKENS; }
-  for (const p of room.players) {
+  const players = room.players.slice(); // la distribution est asynchrone : on travaille sur un instantané
+  for (const p of players) { p.timeline = []; p.tokens = START_TOKENS; }
+  for (const p of players) {
     const c = await drawCard(room);
     if (!c) throw new Error('Impossible de trouver assez de titres sur Deezer.');
     p.timeline.push(c);
   }
   // Le joueur dont la carte est la plus ancienne commence
   let first = 0;
-  room.players.forEach((p, i) => { if (p.timeline[0].year < room.players[first].timeline[0].year) first = i; });
-  room.turn = first;
+  players.forEach((p, i) => { if (p.timeline[0].year < players[first].timeline[0].year) first = i; });
+  room.startOrder = players.map((_, i) => players[(first + i) % players.length].id);
+}
+
+// Fin du décompte : le premier joueur encore présent de startOrder ouvre la partie (certains ont pu quitter pendant le décompte)
+async function beginGame(room) {
+  const order = (room.startOrder || []).filter((id) => room.players.some((p) => p.id === id));
+  room.startOrder = null;
+  if (!order.length) return;
+  // On fait commencer le tableau au premier joueur : l'ordre de jeu = l'ordre du tableau, donc un arrivant en cours de partie
+  // (ajouté en fin de tableau) joue bien en dernier du tour courant.
+  const i = room.players.findIndex((p) => p.id === order[0]);
+  room.players = [...room.players.slice(i), ...room.players.slice(0, i)];
+  room.turn = 0;
   await startTurn(room);
 }
 
@@ -442,7 +459,7 @@ function resolveReveal(room) {
 
 // Après la révélation, le tour suivant démarre tout seul au bout de NEXT_DELAY_MS (le bouton « Tour suivant » reste utilisable)
 const NEXT_DELAY_MS = 5000;
-const START_DELAY_MS = 3000; // décompte avant le début de la partie
+const START_DELAY_MS = 5000; // décompte avant le début de la partie (cartes déjà distribuées, rang et carte affichés)
 function scheduleNext(room) {
   const cur = room.cur;
   cur.nextAt = Date.now() + NEXT_DELAY_MS;
@@ -469,18 +486,23 @@ async function handle(room, player, m) {
 
   switch (m.t) {
     case 'setPlaylist':
-      if (!isHost || room.phase !== 'lobby' || room.startAt) fail('Réservé à l’hôte, dans le lobby.');
+      if (!isHost || room.phase !== 'lobby' || room.startAt || room.dealing) fail('Réservé à l’hôte, dans le lobby.');
       await loadPlaylist(room, String(m.input || '').slice(0, 100000));
       return;
 
-    case 'start': // décompte de START_DELAY_MS pour que tout le monde soit prêt, puis la partie démarre
+    case 'start': // distribue les cartes, puis décompte de START_DELAY_MS (rang + carte affichés) avant le premier tour
       if (!isHost || room.phase !== 'lobby') fail('Réservé à l’hôte, dans le lobby.');
       if (room.startAt) fail('Le démarrage est déjà en cours.');
       if (room.playlist.status !== 'ready') fail('Chargez une playlist d’abord.');
+      room.dealing = true; // pendant la distribution, personne ne peut rejoindre (il n'aurait pas de carte)
+      try { await dealGame(room); } catch (e) {
+        for (const p of room.players) p.timeline = [];
+        throw e;
+      } finally { room.dealing = false; }
       room.startAt = Date.now() + START_DELAY_MS;
       setTimeout(() => {
         room.queue = room.queue.then(async () => {
-          try { if (room.phase === 'lobby') await startGame(room); } finally { room.startAt = null; }
+          try { if (room.phase === 'lobby') await beginGame(room); } finally { room.startAt = null; room.startOrder = null; }
         }).catch((e) => { for (const p of room.players) send(p.ws, { t: 'error', msg: e.message }); })
           .then(() => { scheduleReveal(room); broadcast(room); });
       }, START_DELAY_MS);
@@ -641,7 +663,7 @@ wss.on('connection', (ws) => {
       const name = cleanName(m.name);
       if (!r) return send(ws, { t: 'error', msg: 'Partie introuvable.' });
       if (!name) return send(ws, { t: 'error', msg: 'Entrez un pseudo.' });
-      if (r.startAt) return send(ws, { t: 'error', msg: 'La partie démarre, réessayez dans un instant.' });
+      if (r.startAt || r.dealing) return send(ws, { t: 'error', msg: 'La partie démarre, réessayez dans un instant.' });
       if (r.players.length + r.waiting.length >= MAX_PLAYERS) return send(ws, { t: 'error', msg: 'Partie pleine.' });
       const p = { id: uid(), name, ws: null, tokens: START_TOKENS, timeline: [], guest: ws.guest };
       if (r.phase === 'lobby') { r.players.push(p); bind(r, p); return broadcast(r); }

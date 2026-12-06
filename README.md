@@ -33,7 +33,9 @@ Tests : il n'y a pas de suite de tests dans le dépôt. Pour vérifier une modif
 
 ## Règles du jeu
 
-2 jetons et 1 carte au départ ; le joueur dont la carte est la plus ancienne commence. Premier à **10 cartes** gagne.
+2 jetons et 1 carte au départ ; le joueur dont la carte est la plus ancienne commence, puis on suit l'ordre d'arrivée dans la salle (circulaire). Premier à **10 cartes** gagne.
+
+**Démarrage** : au clic sur « Lancer », le serveur distribue tout de suite les cartes de départ, puis un **décompte de 5 s** s'affiche chez tous : « Vous êtes le premier / deuxième… à jouer », la carte de départ du joueur (pochette, année, titre, artiste) et l'ordre de jeu de tous (avec l'année de leur carte). Le premier tour commence à la fin du décompte. Pendant la distribution et le décompte, personne ne peut rejoindre ; un joueur qui quitte pendant le décompte est simplement retiré de l'ordre.
 
 Tour d'un joueur (« joueur actif ») :
 
@@ -99,6 +101,9 @@ Room = {
   touched: number,               // Date.now() du dernier broadcast (purge)
   warming: boolean,              // préchargement de la pioche en cours
   waiting: Player[],             // arrivants en cours de partie, admis à la fin du tour (admitWaiting)
+  startAt: number | null,        // fin du décompte de départ (ms, horloge serveur) ; null hors décompte
+  startOrder: string[] | null,   // ids des joueurs dans l'ordre de jeu, fixé par dealGame et annoncé pendant le décompte ; null sinon
+  dealing: boolean,              // distribution des cartes de départ en cours (les join sont refusés)
   drawn: Set<string>             // ids Deezer déjà tirés dans la partie : la pioche n'en redonne jamais deux fois le même
 }
 
@@ -135,13 +140,14 @@ Turn = {                         // room.cur, recréé par newTurnState() à cha
 
 Les titres de `room.tracks` portent aussi `artistId` et `artistPicture` (voir Playlists), utilisés pour les photos.
 
-Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, BUY_COST=3, MAX_PLAYERS=10, ARTIST_CHOICES=8, BET_WINDOW_MS=15000, REVEAL_DELAY_MS=1500, CLIP_MS=30000, MIN_BET_MS=10000, NEXT_DELAY_MS=5000, DEFAULT_PLAYLIST='file:hitster.json'`.
+Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, BUY_COST=3, MAX_PLAYERS=10, ARTIST_CHOICES=8, BET_WINDOW_MS=15000, REVEAL_DELAY_MS=1500, CLIP_MS=30000, MIN_BET_MS=10000, NEXT_DELAY_MS=5000, START_DELAY_MS=5000, DEFAULT_PLAYLIST='file:hitster.json'`.
 
 ### Côté client : le message `state`
 
 ```js
 { t: 'state', s: {
   code, you /* mon playerId */, guest /* suis-je un invité ? */, invite /* jeton d'invitation, absent pour un invité */, hostId, phase, turnId /* id du joueur actif */,
+  startAt /* fin du décompte de départ (horloge serveur), null sinon */, startOrder /* ids dans l'ordre de jeu pendant le décompte, null sinon */,
   playlist, deckLeft, winnerId,
   rules: { win, maxTokens, buyCost, maxPlayers },
   players: [{ id, name, tokens, connected, guest, avatar /* '/avatar/<jeton>.jpg' ou null */, timeline: pub(Card)[] }],
@@ -172,7 +178,7 @@ Endpoints `/ws` (derrière le SSO Traefik) et `/ws-guest?room=<code>&t=<jeton>` 
 | `rejoin` | `code`, `playerId` | reconnexion (sur `/ws-guest` : seulement pour un joueur invité) | rattache la socket au joueur (état conservé) |
 | `leave` | – | tous | quitte (retiré au lobby, sinon simplement déconnecté) |
 | `setPlaylist` | `input` | hôte, lobby | charge une playlist (voir `loadSource`) |
-| `start` | – | hôte, lobby | mélange, distribue 1 carte chacun, démarre le 1er tour |
+| `start` | – | hôte, lobby | `dealGame` : mélange, distribue 1 carte chacun, fixe `startOrder` ; puis décompte de `START_DELAY_MS` (cartes et rangs visibles) ; puis `beginGame` démarre le 1er tour |
 | `place` | `slot` | actif, `placing` | fixe l'emplacement, crée `artistOptions`, passe en `challenge` |
 | `skip` | – | actif, `placing` | −1 jeton, nouvelle carte (plus de bouton dans le client) |
 | `guessArtist` | `index` | actif, `challenge` | enregistre le choix (validé côté serveur), démarre les 15 s |
@@ -197,7 +203,7 @@ lobby ──start──▶ placing ──place──▶ challenge ──(révél
 ```
 
 - `scheduleReveal(room)` (rappelé après chaque action, connexion/déconnexion, et après le démarrage de partie et le tour suivant automatique) pose un seul `setTimeout` (`cur.timer`). En phase `placing` il vise `startedAt + CLIP_MS` : à l'échéance, `resolveTimeout` défausse la carte (tour perdu) et passe en `reveal`. En phase `challenge`, sur l'échéance utile : `readyEarly` (artiste répondu et plus d'indécis → `REVEAL_DELAY_MS`) sinon `revealAt(cur) = min(deadline si artiste répondu, hardEnd)`. Au déclenchement, la condition est **re-vérifiée dans la file** avant `resolveReveal`.
-- `admitWaiting(room)` : appelé au début de `nextTurn` (et tout de suite si un `join` arrive pendant `reveal`). Pour chaque arrivant : `drawCard`, 1 carte, `START_TOKENS` jetons, `players.push` (en fin d'ordre, `room.turn` inchangé). `endGame` renvoie une erreur fatale aux arrivants encore en attente.
+- `admitWaiting(room)` : appelé au début de `nextTurn` (et tout de suite si un `join` arrive pendant `reveal`). Pour chaque arrivant : `drawCard`, 1 carte, `START_TOKENS` jetons, `players.push` (en fin de tableau, `room.turn` inchangé ; comme `beginGame` fait commencer le tableau au premier joueur, l'ordre du tableau est l'ordre de jeu et l'arrivant joue en dernier du tour courant). `endGame` renvoie une erreur fatale aux arrivants encore en attente.
 - `scheduleNext(room)` (appelé par `resolveReveal`) pose le minuteur de tour suivant ; il vérifie `room.cur === cur && phase === 'reveal'` avant `nextTurn`.
 - `undecided(room)` = joueurs non-actifs connectés, sans pari, sans passe, avec `canBet` (≥ 1 jeton et un emplacement libre).
 - `resolveReveal` : `slotOk(timeline, slot, year)` vérifie l'ordre chronologique (égalité d'année acceptée) ; `insertSorted` insère après les cartes de même année.
