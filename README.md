@@ -246,7 +246,7 @@ Le site est derrière le SSO Traefik (`global-auth`), mais on peut inviter des *
   - `lobby.css` : salon d'attente (style néon/vinyle, encart d'invitation `.invite-btn`/`.invite-help`, liste des joueurs, playlist, dock fixe en bas).
   - `game.css` : partie en cours (fond vert `body.my-turn`, lecteur, lignes de temps, classement, barre fixe du bas).
   - `modals.css` : modales (artiste, résultat, règles, confirmation) et décompte.
-  - Règles : **mobile d'abord** (la mise en page de base est celle du téléphone ; `@media (max-width: 600px)` n'ajuste que des détails) ; `viewport-fit=cover` dans `index.html` et `env(safe-area-inset-bottom)` sur les barres fixes (encoche, barre d'accueil iOS) ; `theme-color` à `#14101f` (fond du thème). Toute nouvelle couleur passe par une variable de `base.css`.
+  - Règles : **mobile d'abord** (la mise en page de base est celle du téléphone ; `@media (max-width: 600px)` n'ajuste que des détails) ; **pas de `viewport-fit=cover`** dans `index.html` (sur iPhone, les barres flottantes de Safari mangeraient le haut et le bas de la page ; sans `cover`, Safari garde le contenu et les barres fixes dans la zone visible), hauteurs en `dvh` (avec repli `vh`) et `env(safe-area-inset-bottom)` conservé sur les barres fixes au cas où ; `theme-color` à `#14101f` (fond du thème). Toute nouvelle couleur passe par une variable de `base.css`.
   - Ajouter une feuille : la déclarer dans `index.html` **et** vérifier que son chemin reste couvert par `PathPrefix(`/css/`)` du routeur invité Traefik, sinon les invités n'ont aucun style.
 
 ## Playlists
