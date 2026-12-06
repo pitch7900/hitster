@@ -265,6 +265,7 @@ body.my-turn .bottom-bar { background: linear-gradient(to top, rgba(9, 31, 21, .
   line-height: 1.18;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
