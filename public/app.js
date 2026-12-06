@@ -12,6 +12,7 @@ let playHere = true;
 let revealClosed = -1;       // seq du tour dont la fenêtre de résultat a été fermée
 let lastSeq = -1;
 let plInput = '';          // contenu du champ playlist (conservé entre les rendus)
+let plEditOpen = false;    // tiroir « Changer de playlist » ouvert (lobby) ?
 let lastRevealSeq = -1;
 let seenBets = null;       // dernier état de mises déjà mis en avant
 let waitingJoin = false; // arrivé en cours de partie : en attente de la fin du tour
@@ -67,9 +68,14 @@ function connect() {
 }
 const send = (m) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
 
-function toast(msg) {
+/**
+ * Affiche un message temporaire (toast) en bas de l'écran.
+ * @param {string} msg - Texte à afficher à l'utilisateur.
+ * @param {boolean} [ok=false] - Si vrai, affiche le bandeau en style succès (vert) plutôt qu'erreur (rouge).
+ */
+function toast(msg, ok = false) {
   const t = document.getElementById('toast');
-  t.textContent = msg; t.hidden = false;
+  t.textContent = msg; t.classList.toggle('ok', !!ok); t.hidden = false;
   clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 3500);
 }
 
@@ -130,7 +136,7 @@ audio.addEventListener('timeupdate', () => {
 });
 function toggleSound() {
   playHere = !playHere;
-  if (playHere) { if (audio.src) audio.play().catch(() => {}); } else audio.pause();
+  if (playHere) { if (audio.src) audio.play().catch(() => { }); } else audio.pause();
   render();
 }
 
@@ -195,31 +201,72 @@ function closeModal() {
   </div></div>`;
 }
 
+/**
+ * Génère le bloc HTML de la playlist sélectionnée pour la salle (lobby).
+ * Affiche un vinyle stylisé, le titre et le nombre de titres, ainsi qu'un tiroir d'édition pour l'hôte.
+ * @param {boolean} isHost - Indique si le joueur courant est l'hôte de la salle.
+ * @returns {string} Fragment HTML du panneau playlist.
+ */
 function playlistPanel(isHost) {
   const pl = S.playlist;
-  let st = '<span class="muted">Aucune playlist chargée.</span>';
-  if (pl.status === 'loading') st = '<span class="muted">Chargement…</span>';
-  if (pl.status === 'ready') st = `<b style="color:var(--ok)">✓ ${esc(pl.title)}</b> <span class="muted">– ${pl.count} titres</span>`;
-  if (pl.status === 'error') st = `<b style="color:var(--bad)">${esc(pl.error)}</b>`;
-  return `<div class="panel lobby-pl"><h2>🎵 Playlist</h2><div class="pl-status">${st}</div>
-    ${isHost ? `<details class="pl-change"${plInput ? ' open' : ''}><summary>Changer de playlist</summary>
-      <div class="join-row"><input id="pl" placeholder="Lien Deezer" value="${esc(plInput)}">
-      <button class="ghost small" data-act="pastePlaylist" title="Coller depuis le presse-papiers">📋 Coller</button>
-      <button class="ghost small" data-act="setPlaylist">Charger</button></div></details>` : ''}</div>`;
+  const loading = pl.status === 'loading';
+  const showEdit = isHost && plEditOpen;
+  let title = 'Aucune playlist', sub = 'Choisissez une source musicale', stateCls = '';
+  if (loading) { title = 'Chargement…'; sub = 'Récupération des titres en cours'; stateCls = 'is-loading'; }
+  if (pl.status === 'ready') { title = pl.title; sub = `${pl.count} titres prêts à jouer`; stateCls = 'is-ready'; }
+  if (pl.status === 'error') { title = 'Erreur de chargement'; sub = pl.error; stateCls = 'is-error'; }
+  return `<section class="lobby-card lobby-pl ${stateCls}">
+    <div class="pl-row">
+      <div class="pl-vinyl ${loading ? 'spin' : ''}" aria-hidden="true"><span></span></div>
+      <div class="pl-meta">
+        <div class="pl-kicker">Playlist active</div>
+        <div class="pl-title">${esc(title)}</div>
+        <div class="pl-sub">${esc(sub)}</div>
+      </div>
+      ${isHost ? `<button class="pill-btn pl-toggle" data-act="togglePl" aria-expanded="${showEdit}">${showEdit ? 'Fermer' : 'Changer'}</button>` : ''}
+    </div>
+    ${showEdit ? `<div class="pl-editor">
+      <div class="pl-input-wrap">
+        <input id="pl" placeholder="Lien ou ID de playlist Deezer" value="${esc(plInput)}">
+      </div>
+      <div class="pl-editor-btns">
+        <button class="ghost small" data-act="pastePlaylist" title="Coller depuis le presse-papiers">📋 Coller</button>
+        <button class="small" data-act="setPlaylist">Charger</button>
+      </div>
+    </div>` : ''}
+  </section>`;
 }
 
-// Pastille ronde : photo de profil si le joueur est authentifié et en a une, sinon son initiale sur une couleur dérivée du pseudo
+/**
+ * Génère la pastille d'avatar ronde d'un joueur (photo de profil si disponible, sinon initiale colorée).
+ * @param {object} p - Objet joueur contenant name et éventuellement avatar.
+ * @returns {string} Fragment HTML de l'avatar.
+ */
 function avatarHtml(p) {
   let h = 0;
   for (const c of p.name) h = (h * 31 + c.codePointAt(0)) % 360;
   return `<span class="avatar" style="--h:${h}">${esc([...p.name][0] || '?').toUpperCase()}${p.avatar ? `<img src="${esc(p.avatar)}" alt="" onerror="this.remove()">` : ''}</span>`;
 }
 
-// Une pastille par joueur du lobby : avatar (point vert = en ligne), nom, 👑 pour l'hôte
+/**
+ * Génère la carte d'un joueur dans la grille du lobby (avatar, statut en ligne, rôle hôte/vous).
+ * @param {object} p - Objet joueur issu de l'état de la salle.
+ * @returns {string} Élément de liste HTML représentant le joueur.
+ */
 function lobbyPlayerHtml(p) {
-  return `<li class="lobby-player ${p.connected ? '' : 'off'} ${freshIds.has(p.id) ? 'pop' : ''}" title="${p.connected ? 'En ligne' : 'Hors ligne'}">
-    ${avatarHtml(p)}
-    <span class="pl-name">${esc(p.name)}${p.id === S.hostId ? ' <span class="crown" title="Hôte">👑</span>' : ''}${p.id === S.you ? ' <span class="you-note">(vous)</span>' : ''}</span></li>`;
+  const isHost = p.id === S.hostId, isMe = p.id === S.you;
+  const tags = [];
+  if (isHost) tags.push('<span class="role-tag host">Hôte</span>');
+  if (isMe) tags.push('<span class="role-tag me">Vous</span>');
+  if (!p.connected) tags.push('<span class="role-tag off">Hors ligne</span>');
+  else if (!isHost && !isMe) tags.push(`<span class="role-tag ready">${p.guest ? 'Invité' : 'Prêt'}</span>`);
+  return `<li class="lobby-player ${p.connected ? '' : 'off'} ${isMe ? 'is-me' : ''} ${isHost ? 'is-host' : ''} ${freshIds.has(p.id) ? 'pop' : ''}" title="${p.connected ? 'En ligne' : 'Hors ligne'}">
+    <div class="lp-av">${avatarHtml(p)}${isHost ? '<span class="crown-badge" title="Hôte" aria-label="Hôte">👑</span>' : ''}</div>
+    <div class="lp-info">
+      <div class="pl-name">${esc(p.name)}</div>
+      <div class="lp-tags">${tags.join('')}</div>
+    </div>
+  </li>`;
 }
 
 // Joueur authentifié : retrouve sa photo auprès du service d'auth et la partage avec les autres joueurs. Sources, dans l'ordre :
@@ -266,24 +313,104 @@ async function ensureAvatar() {
   } catch { /* pas de photo : sans importance */ }
 }
 
+/**
+ * Construit le bloc d'invitation du lobby : un bouton principal « Inviter des amis »
+ * (partage natif si le navigateur le supporte, sinon copie automatique du lien)
+ * accompagné d'un bouton dédié pour copier directement le lien.
+ * @param {string} link - URL complète d'invitation à partager ou copier.
+ * @returns {string} Fragment HTML du bloc d'invitation (vide pour un invité).
+ */
+function lobbyInviteHtml(link) {
+  if (S.guest) return '';
+  const shareIco = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>';
+  const copyIco = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  return `<div class="invite-box">
+    <div class="invite-row">
+      <button class="gold invite-btn" data-act="shareLink" data-link="${esc(link)}">${shareIco}<span>Inviter des amis</span></button>
+      <button class="invite-copy" data-act="copyLink" data-link="${esc(link)}" title="Copier le lien" aria-label="Copier le lien">${copyIco}</button>
+    </div>
+    <p class="invite-help">Sans compte ni code · rejoint même en cours de partie</p>
+  </div>`;
+}
+
+/**
+ * Rendu complet de la page de lobby (salon d'attente avant le début de la partie),
+ * optimisé pour smartphone avec barre supérieure légère, carte salle/code, grille de joueurs,
+ * panneau playlist et barre d'action fixe en bas de l'écran.
+ */
 function renderLobby() {
   const isHost = S.hostId === S.you;
+  const host = byId(S.hostId);
   const link = S.invite ? `${location.origin}/join/${S.code}/${S.invite}` : `${location.origin}/?room=${S.code}`;
+  const codeTiles = [...S.code].map((ch) => `<span class="code-tile">${esc(ch)}</span>`).join('');
+  const soloHint = S.players.length === 1
+    ? `<li class="lobby-slot-empty" ${S.guest ? '' : `data-act="shareLink" data-link="${esc(link)}" role="button" tabindex="0"`}>
+        <span class="slot-plus" aria-hidden="true">＋</span>
+        <span class="slot-txt">En attente d’amis…</span>
+      </li>`
+    : '';
+  const ready = S.playlist.status === 'ready' && !S.startAt;
   $app.innerHTML = `
     <div class="lobby">
-    <div class="panel center lobby-head"><img class="logo" src="img/logo.svg" alt="Hitster" width="120" height="120"><h1 class="sr-only">Hitster</h1>
-      <div class="muted">Code de la partie</div><div class="code">${S.code}</div>
-      ${S.guest ? '' : `<div class="invite-box"><button class="gold invite-btn" data-act="copyLink" data-link="${esc(link)}">🔗 Inviter des amis : copier le lien</button>
-        <p class="invite-help">Pas besoin du code ni d’un compte : envoyez ce lien à qui vous voulez (WhatsApp, SMS…), la personne n’a qu’à l’ouvrir, choisir un pseudo et elle rejoint la partie, même une fois celle-ci commencée.</p></div>`}</div>
-    <div class="panel"><h2>Joueurs <span class="count">${S.players.length} / ${S.rules.maxPlayers}</span></h2>
-      <ul class="lobby-players">${S.players.map(lobbyPlayerHtml).join('')}</ul></div>
-    ${playlistPanel(isHost)}
-    <button class="rules-btn" data-act="rules"><span class="ico">📖</span> Règles du jeu <span class="chev">›</span></button>
-    <div class="lobby-actions">
-      ${isHost ? `<button class="big" data-act="start" ${S.playlist.status === 'ready' && !S.startAt ? '' : 'disabled'}>▶ Lancer la partie</button>` : '<div class="muted center">⏳ En attente de l’hôte…</div>'}
-      <button class="ghost small" data-act="leave">Quitter</button>
+      <header class="lobby-top">
+        <button class="pill-btn" data-act="leave" aria-label="Quitter la salle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Quitter</span>
+        </button>
+        <div class="lobby-live"><span class="live-dot" aria-hidden="true"></span>Salon prêt</div>
+        <button class="pill-btn" data-act="rules" aria-label="Voir les règles du jeu">
+          <span aria-hidden="true">📖</span>
+          <span>Règles</span>
+        </button>
+      </header>
+
+      <section class="lobby-card lobby-hero">
+        <div class="hero-brand">
+          <img class="logo" src="img/logo.svg" alt="Hitster" width="84" height="84">
+          <h1 class="sr-only">Hitster</h1>
+        </div>
+        <div class="code-label">Code de la partie</div>
+        <button class="code-trigger" data-act="copyCode" title="Toucher pour copier le code" aria-label="Copier le code ${esc(S.code)}">
+          <span class="code-tiles">${codeTiles}</span>
+          <span class="code-hint">Toucher pour copier</span>
+        </button>
+        ${lobbyInviteHtml(link)}
+      </section>
+
+      <section class="lobby-card lobby-roster">
+        <div class="card-head">
+          <h2>Joueurs</h2>
+          <span class="count-pill">${S.players.length} / ${S.rules.maxPlayers}</span>
+        </div>
+        <ul class="lobby-players">${S.players.map(lobbyPlayerHtml).join('')}${soloHint}</ul>
+      </section>
+
+      ${playlistPanel(isHost)}
+
+      <button class="lobby-quick-rules" data-act="rules" aria-label="Ouvrir les règles du jeu">
+        <span>🎯 ${S.rules.win} cartes</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>🪙 2 jetons</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>⏱ 30 s / titre</span>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
     </div>
+
+    <div class="lobby-dock">
+      <div class="lobby-dock-inner">
+        ${isHost
+      ? `<button class="lobby-start-btn" data-act="start" ${ready ? '' : 'disabled'}>
+              <span class="play-tri" aria-hidden="true">▶</span>
+              <span>${S.playlist.status === 'loading' ? 'Chargement de la playlist…' : 'Lancer la partie'}</span>
+            </button>`
+      : `<div class="lobby-wait-pill">
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>En attente de <b>${esc(host ? host.name : 'l’hôte')}</b>…</span>
+            </div>`}
+      </div>
     </div>
+
     ${rulesOpen ? rulesModal() : ''}${S.startAt ? '<div class="overlay"><div class="overlay-box"><div>La partie commence dans</div><div class="bignum" id="startcount">3</div><div class="muted">Soyez prêts !</div></div></div>' : ''}`;
   const ta = document.getElementById('pl');
   if (ta) ta.addEventListener('input', () => (plInput = ta.value));
@@ -529,11 +656,11 @@ function artistModal() {
       <h2 id="artist-title">🎤 Quel est l’artiste ?</h2>
       <p class="muted">${full ? 'Vos jetons sont au maximum : la bonne réponse ne rapportera rien.' : 'Bonne réponse : +1 🪙, même si la carte est mal placée.'}</p>
       <div class="artist-grid">${cur.artistOptions.map((a, i) => {
-        const pic = cur.artistPics && cur.artistPics[i];
-        return `<button class="artist-choice" data-act="guessArtist" data-i="${i}">
+    const pic = cur.artistPics && cur.artistPics[i];
+    return `<button class="artist-choice" data-act="guessArtist" data-i="${i}">
           <span class="artist-photo" data-initial="${esc([...a][0] || '?')}">${pic ? `<img src="${esc(pic)}" alt="" onerror="this.remove()">` : ''}</span>
           <span class="artist-name">${esc(a)}</span></button>`;
-      }).join('')}</div>
+  }).join('')}</div>
     </div></div>`;
 }
 
@@ -594,7 +721,17 @@ $app.addEventListener('click', (e) => {
     return send({ t: 'join', code: form.code, name: form.name });
   }
   switch (act) {
-    case 'setPlaylist': return send({ t: 'setPlaylist', input: plInput });
+    case 'togglePl':
+      plEditOpen = !plEditOpen;
+      if (!plEditOpen) plInput = '';
+      render();
+      if (plEditOpen) { const inp = document.getElementById('pl'); if (inp) inp.focus(); }
+      return;
+    case 'setPlaylist': {
+      const inp = plInput;
+      plEditOpen = false;
+      return send({ t: 'setPlaylist', input: inp });
+    }
     case 'closeReveal': // on peut fermer la fenêtre de résultat (ex. pour acheter une carte) ; elle ne revient pas pour ce tour
       if (e.target !== el && el.classList.contains('modal-bg')) return;
       revealClosed = S.current.seq; return render();
@@ -609,9 +746,24 @@ $app.addEventListener('click', (e) => {
     case 'place': case 'hitster': return send({ t: act, slot: +el.dataset.slot });
     case 'guessArtist': return send({ t: 'guessArtist', index: +el.dataset.i });
     case 'dismissArtist': return send({ t: 'passArtist' });
+    case 'copyCode':
+      return (navigator.clipboard ? navigator.clipboard.writeText(S.code) : Promise.reject())
+        .then(() => toast(`Code ${S.code} copié !`, true), () => toast(`Code : ${S.code}`, true));
+    case 'shareLink':
+      if (typeof navigator.share === 'function') {
+        return navigator.share({
+          title: `Partie Hitster ${S.code}`,
+          text: `Rejoins ma partie de Hitster (salle ${S.code}) !`,
+          url: el.dataset.link,
+        }).catch((err) => {
+          if (err && err.name === 'AbortError') return;
+          if (navigator.clipboard) navigator.clipboard.writeText(el.dataset.link).then(() => toast('Lien copié !', true), () => toast(el.dataset.link));
+        });
+      }
+    // repli sur la copie classique si le partage natif n'est pas disponible
     case 'copyLink':
       return (navigator.clipboard ? navigator.clipboard.writeText(el.dataset.link) : Promise.reject())
-        .then(() => toast('Lien copié !'), () => toast(el.dataset.link));
+        .then(() => toast('Lien copié !', true), () => toast(el.dataset.link));
     case 'rules': rulesOpen = true; return render();
     case 'closeRules':
       if (e.target !== el && el.classList.contains('modal-bg')) return; // clic dans la fenêtre : ne pas fermer
@@ -623,6 +775,7 @@ $app.addEventListener('click', (e) => {
       return render();
     case 'leave':
       if (S && ['lobby', 'over'].includes(S.phase)) { games = games.filter((g) => g.code !== S.code); saveGames(); }
+      plEditOpen = false; rulesOpen = false;
       send({ t: 'leave' }); sess = null; S = null; waitingJoin = false; localStorage.removeItem('hitster'); audio.pause(); lastSeq = -1;
       if (games.length) send({ t: 'resume', games });
       return render();

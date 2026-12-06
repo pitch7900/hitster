@@ -25,7 +25,7 @@ services:
       traefik.http.services.hitster-dev.loadbalancer.server.port: "3000"
       # Invités : accès par lien d'invitation, SANS authentification Traefik (CrowdSec reste appliqué à l'entrypoint).
       # Seuls ces chemins sont exemptés ; l'invitation (code + jeton) est vérifiée par l'application. Priorité > routeur principal.
-      traefik.http.routers.hitster-dev-guest.rule: Host(`${HITSTER_HOST:-hitster.dev.homeip.fr}`) && (PathRegexp(`^/join/[A-Z]{4}/[A-Za-z0-9_-]{16,}$$`) || Path(`/ws-guest`) || Path(`/app.js`) || Path(`/style.css`) || PathPrefix(`/img/`) || PathPrefix(`/audio/`) || PathPrefix(`/cover/`) || PathPrefix(`/artist/`) || PathPrefix(`/avatar/`))
+      traefik.http.routers.hitster-dev-guest.rule: Host(`${HITSTER_HOST:-hitster.dev.homeip.fr}`) && (PathRegexp(`^/join/[A-Z]{4}/[A-Za-z0-9_-]{16,}$$`) || Path(`/ws-guest`) || Path(`/app.js`) || PathPrefix(`/css/`) || PathPrefix(`/img/`) || PathPrefix(`/audio/`) || PathPrefix(`/cover/`) || PathPrefix(`/artist/`) || PathPrefix(`/avatar/`))
       traefik.http.routers.hitster-dev-guest.priority: "1000"
       traefik.http.routers.hitster-dev-guest.entrypoints: websecure
       traefik.http.routers.hitster-dev-guest.tls.certresolver: ${TRAEFIK_CERT_RESOLVER:-le}

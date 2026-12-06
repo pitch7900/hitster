@@ -1,0 +1,66 @@
+/* ==========================================================================
+   BASE : Variables de thème, réinitialisation, fond commun et utilitaires
+   ========================================================================== */
+
+:root {
+  --bg: #14101f;
+  --panel: #1e1830;
+  --panel2: #2a2142;
+  --text: #f4f0ff;
+  --muted: #a89fc4;
+  --accent: #ff3d81;
+  --accent2: #ffc83d;
+  --ok: #3ddc97;
+  --bad: #ff5c5c;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+/* Fond commun à toutes les pages (accueil, lobby, jeu, fin de partie) */
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background:
+    radial-gradient(circle at 12% 4%, rgba(255, 61, 129, .24), transparent 44%),
+    radial-gradient(circle at 88% 12%, rgba(0, 158, 227, .17), transparent 42%),
+    radial-gradient(circle at 50% 100%, rgba(114, 46, 209, .2), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Conteneur principal (mobile d'abord) */
+#app { max-width: 1100px; margin: 0 auto; padding: 8px; }
+
+/* Titres de base */
+h1 { font-size: 2.4rem; margin: .2em 0; letter-spacing: -1px; }
+h1 span { color: var(--accent); }
+h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+
+/* Utilitaires de mise en page et d'accessibilité */
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.grow { flex: 1; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Animations partagées */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes arrive {
+  0% { transform: scale(.2) translateY(14px); opacity: 0; box-shadow: 0 0 0 0 #ffc83d; }
+  50% { transform: scale(1.18); opacity: 1; box-shadow: 0 0 0 10px #ffc83d44; border-color: var(--accent2); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 #ffc83d00; }
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.8rem; }
+}

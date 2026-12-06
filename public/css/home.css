@@ -1,0 +1,30 @@
+/* ==========================================================================
+   HOME : Écran d'accueil, lien d'invitation, attente et reprise de parties
+   ========================================================================== */
+
+.home { max-width: 420px; margin: 0 auto; padding-top: 4vh; }
+.home .logo { display: block; margin: 0 auto 8px; width: min(240px, 60vw); height: auto; border-radius: 24px; }
+.home h1 { font-size: 2rem; margin: 0 0 4px; }
+.home p { margin: 0 0 16px; font-size: .95rem; }
+
+/* Carte de création / connexion à une partie */
+.home-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.home-card label { font-size: .85rem; margin-bottom: -4px; }
+.home-card button { width: 100%; }
+.home-card .big { padding: 15px; font-size: 1.1rem; }
+
+/* Ligne « code + rejoindre » */
+.join-row { display: flex; gap: 8px; }
+.join-row input { width: 40%; flex: none; text-align: center; text-transform: uppercase; letter-spacing: 4px; font-weight: 700; }
+.join-row button { flex: 1; }
+
+/* Séparateur « ou » */
+.or { text-align: center; color: var(--muted); font-size: .8rem; display: flex; align-items: center; gap: 10px; }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: #ffffff22; }
+
+/* Panneau « Parties en cours » */
+.resume h2 { margin: 0 0 8px; font-size: 1rem; }
+.resume-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; }
+.resume-row + .resume-row { border-top: 1px solid rgba(255, 255, 255, .1); }
+.resume-btns { display: flex; flex-direction: column; gap: 6px; min-width: 130px; }
+.resume-btns button { width: 100%; }

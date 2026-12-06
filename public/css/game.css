@@ -1,0 +1,225 @@
+/* ==========================================================================
+   GAME : Partie en cours (tour actif, lecteur, ligne de temps, classement)
+   ========================================================================== */
+
+/* Indicateur de tour : fond vert pendant son propre tour */
+body.my-turn { background: radial-gradient(circle at 20% 0%, #1fa75a, #0d4a28 65%); background-attachment: fixed; }
+body.my-turn .panel { background: #14301f; }
+body.my-turn .chip, body.my-turn .card { background-color: #1d4a2e; }
+
+/* Barre du haut (si affichée) */
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.topbar .brand { display: flex; align-items: center; gap: 8px; }
+.logo-top { width: 44px; height: 44px; display: block; }
+
+/* Statut du tour et boutons d'action */
+.status { font-size: 1rem; font-weight: 700; margin: 0 0 8px; }
+.countdown { color: var(--accent2); }
+.actions { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.actions .muted, .actions .small { flex: none; }
+.act-main, .act-host { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.act-main button { flex: 1 1 auto; min-width: 0; padding: 9px 8px; font-size: .85rem; white-space: nowrap; }
+.act-host { font-size: .85rem; }
+.act-host button { flex: 1 1 100%; width: 100%; white-space: nowrap; }
+
+/* Lecteur audio mystère (disque + barre de progression) */
+.mystery { display: flex; align-items: center; gap: 10px; }
+.disc {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: conic-gradient(var(--accent) var(--p, 0%), var(--panel2) 0);
+  position: relative;
+}
+.disc::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  background: var(--panel) url(../img/logo.svg) center / 118% no-repeat;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.bar { height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+/* En-tête de la ligne de temps du joueur actif */
+.tl-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.05rem;
+  color: var(--text);
+  margin: 10px 0 2px;
+  padding: 6px 10px;
+  background: #ffffff14;
+  border-left: 4px solid var(--accent2);
+  border-radius: 8px;
+}
+.tl-title .avatar { width: 30px; height: 30px; }
+.tl-title b { color: var(--accent2); font-size: 1.25rem; font-weight: 800; }
+.tl-title .you { color: var(--muted); font-size: .8rem; font-weight: 600; }
+
+/* Ligne de temps horizontale, cartes et emplacements */
+.timeline {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  gap: 6px;
+  align-items: stretch;
+  margin-top: 8px;
+  padding-bottom: 6px;
+}
+.timeline > * { flex: none; scroll-snap-align: center; }
+
+.card {
+  width: 124px;
+  background: linear-gradient(160deg, #3b2c63, #271d44);
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--panel2); }
+.card .year { font-size: 1.7rem; font-weight: 800; color: var(--accent2); line-height: 1; }
+.card .t { font-size: .78rem; font-weight: 700; line-height: 1.15; }
+.card .a { font-size: .72rem; color: var(--muted); line-height: 1.1; }
+.card.big { width: 170px; }
+.card.ok { outline: 3px solid var(--ok); }
+.card.bad { outline: 3px solid var(--bad); }
+
+.timeline.mini .card { width: 92px; padding: 5px; }
+.timeline.mini .card .year { font-size: 1.2rem; }
+.timeline.mini .card .t, .timeline.mini .card .a { display: none; }
+
+/* Emplacements de placement / pari HITSTER */
+.slot {
+  width: 44px;
+  min-height: 60px;
+  border-radius: 10px;
+  border: 2px dashed #ffffff22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: .7rem;
+  text-align: center;
+  color: var(--muted);
+  padding: 2px;
+}
+.slot.pick { border-color: var(--accent); color: var(--accent); cursor: pointer; font-size: 1.4rem; background: #ff3d8118; }
+.slot.pick:hover { background: #ff3d8144; }
+.slot.mine { border: 2px solid var(--accent2); color: var(--accent2); background: #ffc83d18; }
+.slot.hit { border: 2px solid var(--bad); color: var(--bad); background: #ff5c5c18; }
+.slot.hitbtn { border-color: var(--bad); color: var(--bad); cursor: pointer; background: #ff5c5c10; font-weight: 800; }
+.slot.hitbtn:hover { background: #ff5c5c33; }
+.slot.wide { width: 70px; }
+
+/* Révélation de la carte dans le panneau de jeu */
+.reveal { display: flex; flex-wrap: nowrap; gap: 12px; align-items: flex-start; }
+.reveal-cover {
+  width: 96px;
+  max-width: 42vw;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px #0008;
+  background: var(--panel2);
+  animation: pop .45s ease-out;
+}
+.reveal-info { flex: 1; min-width: 0; }
+.reveal-year { font-size: 2.2rem; font-weight: 800; color: var(--accent2); line-height: 1; }
+.reveal-title { font-size: 1.05rem; font-weight: 800; margin-top: 2px; }
+.reveal-artist { color: var(--muted); font-size: .9rem; font-weight: 600; }
+@keyframes pop { from { transform: scale(.7) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.result { padding: 6px 10px; border-radius: 10px; font-weight: 700; margin: 6px 0 0; font-size: .85rem; }
+.result.good { background: #3ddc9726; color: var(--ok); }
+.result.badr { background: #ff5c5c26; color: var(--bad); }
+
+/* Classement dépliable et animations de rang / d'arrivée */
+.scoreboard { margin-top: 12px; }
+.scoreboard h2 { margin-bottom: 8px; }
+.score-item + .score-item { margin-top: 4px; }
+.score-item .timeline { margin: 6px 0 10px; }
+.score-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.score-row.active { border-color: var(--accent); background: var(--panel2); }
+.score-row.off { opacity: .45; }
+.score-row .rank { width: 1.6em; text-align: center; font-weight: 800; color: var(--muted); }
+.score-row .pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.score-row .pts { font-weight: 700; min-width: 4.2em; text-align: right; }
+.score-row .chev { color: var(--muted); width: 1em; text-align: center; }
+.score-row .avatar { width: 30px; height: 30px; font-size: .95rem; }
+.score-row .avatar::after { width: 9px; height: 9px; right: -2px; bottom: -2px; }
+
+.score-item.rise .score-row { animation: rise 1.8s ease-out; }
+.score-item.rise .rank::after { content: '▲'; position: absolute; left: -2px; top: -6px; font-size: .7rem; color: var(--ok); }
+@keyframes rise { 0%, 40% { background: #3ddc9740; box-shadow: 0 0 14px #3ddc9780; } 100% { box-shadow: none; } }
+
+.score-item.joined .score-row { animation: joined 3.2s ease-out; }
+@keyframes joined { 0%, 55% { background: #ffd24a40; box-shadow: 0 0 18px #ffd24aa0; } 100% { box-shadow: none; } }
+.newbadge { color: var(--gold, #ffd24a); font-size: .75rem; font-weight: 700; animation: newbadge 6s ease-out forwards; }
+@keyframes newbadge { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Barre fixe en bas de l'écran de jeu */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: #14101fee;
+  backdrop-filter: blur(6px);
+  border-top: 1px solid #ffffff1a;
+}
+.bar-row { display: flex; align-items: center; gap: 10px; max-width: 1100px; margin: 0 auto; width: 100%; }
+.room-pill {
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.bar-leave { flex: 1; padding: 10px; background: #c9293b; color: #fff; font-weight: 700; }
+.bar-leave:hover { background: #e03348; }
+.bar-sound { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 1.25rem; }
+body:has(.bottom-bar) #app { padding-bottom: 90px; }
+
+/* Fin de partie et panneau repliable */
+.winner { font-size: 2rem; text-align: center; padding: 20px; }
+.others summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+.others .tabs { margin-top: 8px; }
+
+@media (max-width: 600px) {
+  .card { width: 100px; }
+  .card.big { width: 130px; }
+}
