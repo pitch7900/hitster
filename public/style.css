@@ -145,6 +145,9 @@ button.small { padding: 6px 10px; font-size: .85rem; }
 .lobby-head .logo { display: block; margin: 0 auto 6px; width: 120px; height: 120px; border-radius: 16px; }
 .lobby-head h1 { font-size: 1.6rem; margin: 0 0 4px; }
 .lobby-head .code { font-size: 2.6rem; line-height: 1.1; margin-bottom: 8px; }
+.lobby-head .invite-box { margin-top: 4px; }
+.lobby-head .invite-btn { width: 100%; padding: 14px 18px; font-size: 1.05rem; }
+.lobby-head .invite-help { margin: 8px 2px 0; font-size: .85rem; line-height: 1.35; color: var(--muted); }
 .lobby .players { gap: 6px; }
 .lobby h2 .count { font-weight: 600; font-size: .9rem; color: var(--muted); margin-left: 6px; }
 .lobby-pl .pl-status { line-height: 1.3; }

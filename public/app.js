@@ -273,7 +273,8 @@ function renderLobby() {
     <div class="lobby">
     <div class="panel center lobby-head"><img class="logo" src="img/logo.svg" alt="Hitster" width="120" height="120"><h1 class="sr-only">Hitster</h1>
       <div class="muted">Code de la partie</div><div class="code">${S.code}</div>
-      ${S.guest ? '' : `<button class="ghost small" data-act="copyLink" data-link="${esc(link)}">🔗 Copier le lien d’invitation</button>`}</div>
+      ${S.guest ? '' : `<div class="invite-box"><button class="gold invite-btn" data-act="copyLink" data-link="${esc(link)}">🔗 Inviter des amis : copier le lien</button>
+        <p class="invite-help">Pas besoin du code ni d’un compte : envoyez ce lien à qui vous voulez (WhatsApp, SMS…), la personne n’a qu’à l’ouvrir, choisir un pseudo et elle rejoint la partie, même une fois celle-ci commencée.</p></div>`}</div>
     <div class="panel"><h2>Joueurs <span class="count">${S.players.length} / ${S.rules.maxPlayers}</span></h2>
       <ul class="lobby-players">${S.players.map(lobbyPlayerHtml).join('')}</ul></div>
     ${playlistPanel(isHost)}
