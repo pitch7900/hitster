@@ -233,6 +233,15 @@ Le site est derrière le SSO Traefik (`global-auth`), mais on peut inviter des *
 - **Lien d'invitation ouvert par un utilisateur déjà connecté** : la page `/join/…` est servie sans SSO, donc `detectAuth()` sonde `/auth/me.json` (`redirect: 'manual'`) ; si la session est valide, le client se connecte sur `/ws` (identité complète : photo, hôte possible, parties en cours) et rejoint la salle du lien avec `join` ; sinon il reste invité sur `/ws-guest`.
 - **Parties en cours** : `hitsterGames` mémorise les parties démarrées où ce navigateur a un joueur. « Quitter la partie » en cours de jeu ne retire pas le joueur côté serveur ; à l'accueil, un `resume` liste les parties encore existantes et un panneau « Parties en cours » propose « Reprendre » (→ `rejoin`) et, quand aucun utilisateur authentifié n'est en ligne dans la salle, « Fermer la salle » (→ `closeRoom`, après confirmation dans une modale). Retirée de la liste quand la salle disparaît, est terminée ou quittée depuis le lobby.
 - Mise en page mobile d'abord (une colonne, lignes de temps défilantes, panneau « autres lignes de temps » repliable).
+- **Styles** (`public/css/`, il n'y a plus de `style.css` unique) : six feuilles, chargées dans cet ordre par autant de `<link>` dans `index.html` (l'ordre compte : les suivantes s'appuient sur les précédentes) :
+  - `base.css` : variables de thème (`:root` : `--bg`, `--panel`, `--panel2`, `--text`, `--muted`, `--accent`, `--accent2`, `--ok`, `--bad`, `--radius`), réinitialisation, fond commun, utilitaires.
+  - `components.css` : briques réutilisables (panneaux, champs, boutons `ghost`/`gold`/`small`, avatars, pastilles, `#toast` et sa variante verte `#toast.ok`).
+  - `home.css` : accueil, page d'invitation, panneau « Parties en cours ».
+  - `lobby.css` : salon d'attente (style néon/vinyle, encart d'invitation `.invite-btn`/`.invite-help`, liste des joueurs, playlist, dock fixe en bas).
+  - `game.css` : partie en cours (fond vert `body.my-turn`, lecteur, lignes de temps, classement, barre fixe du bas).
+  - `modals.css` : modales (artiste, résultat, règles, confirmation) et décompte.
+  - Règles : **mobile d'abord** (la mise en page de base est celle du téléphone ; `@media (max-width: 600px)` n'ajuste que des détails) ; `viewport-fit=cover` dans `index.html` et `env(safe-area-inset-bottom)` sur les barres fixes (encoche, barre d'accueil iOS) ; `theme-color` à `#14101f` (fond du thème). Toute nouvelle couleur passe par une variable de `base.css`.
+  - Ajouter une feuille : la déclarer dans `index.html` **et** vérifier que son chemin reste couvert par `PathPrefix(`/css/`)` du routeur invité Traefik, sinon les invités n'ont aucun style.
 
 ## Playlists
 
