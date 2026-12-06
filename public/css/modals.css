@@ -2,7 +2,7 @@
    MODALS : Fenêtres modales (artiste, résultat, règles, confirmation) & décompte
    ========================================================================== */
 
-/* Fond et boîte de modale générique */
+/* Fond et boîte de modale générique (verre sombre cohérent avec le lobby/jeu) */
 .modal {
   position: fixed;
   inset: 0;
@@ -10,33 +10,38 @@
   display: grid;
   place-items: center;
   padding: 14px;
-  background: #0009;
-  backdrop-filter: blur(3px);
+  background: rgba(8, 5, 16, .72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   animation: fade .2s ease-out;
 }
 .modal-box {
-  background: var(--panel);
-  border-radius: 18px;
-  padding: 20px;
-  width: min(560px, 100%);
-  max-height: 92vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #271d42, #18122b);
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 22px;
+  padding: 20px 18px 18px;
+  width: min(520px, 100%);
+  max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 16px 50px #000a;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .08);
   text-align: center;
 }
-.modal-box h2 { color: var(--text); font-size: 1.4rem; margin-bottom: 4px; }
+.modal-box h2 { color: var(--text); font-size: 1.3rem; font-weight: 800; margin: 0 0 4px; }
 .modal-bg { align-items: center; padding: 14px; }
 .modal-x {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 12px;
+  right: 12px;
   width: 34px;
   height: 34px;
   padding: 0;
   border-radius: 50%;
-  background: var(--panel2);
+  background: rgba(255, 255, 255, .09);
+  border: 1px solid rgba(255, 255, 255, .14);
   color: var(--text);
-  font-size: 1rem;
+  font-size: .95rem;
 }
 
 /* Superposition plein écran et décompte de démarrage */
@@ -46,8 +51,9 @@
   z-index: 30;
   display: grid;
   place-items: center;
-  background: #000c;
-  backdrop-filter: blur(4px);
+  background: rgba(8, 5, 16, .82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   animation: fade .2s ease-out;
 }
 .overlay-box { text-align: center; font-size: 1.2rem; font-weight: 700; }
@@ -66,45 +72,90 @@
   100% { transform: scale(.92); opacity: .9; }
 }
 
-/* Modale « Quel est l'artiste ? » (grille 2 colonnes avec photos) */
-.artist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+/* Modale « Quel est l'artiste ? » (grille 2 colonnes avec photos rondes) */
+.artist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 14px 0 2px; }
 .artist-choice {
-  background: var(--panel2);
+  background: rgba(255, 255, 255, .055);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   padding: 12px 8px;
   min-height: 0;
-  font-size: 1rem;
+  border-radius: 16px;
+  font-size: .95rem;
   line-height: 1.2;
-  border: 2px solid transparent;
+  border: 1.5px solid rgba(255, 255, 255, .1);
+  transition: transform .12s, border-color .15s, background .15s;
 }
-.artist-choice:hover { border-color: var(--accent2); background: #3a2d5c; }
-.artist-choice:active { transform: scale(.97); }
+.artist-choice:hover { border-color: var(--accent2); background: rgba(255, 200, 61, .12); filter: none; }
+.artist-choice:active { transform: scale(.96); }
 .artist-photo {
   position: relative;
-  width: 84px;
-  height: 84px;
+  width: 78px;
+  height: 78px;
   border-radius: 50%;
   overflow: hidden;
   flex: none;
-  background: var(--panel);
-  border: 2px solid #ffffff22;
+  background: rgba(15, 11, 28, .85);
+  border: 2px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
   display: grid;
   place-items: center;
 }
-.artist-photo::before { content: attr(data-initial); font-size: 2rem; font-weight: 800; color: var(--muted); }
+.artist-photo::before { content: attr(data-initial); font-size: 1.9rem; font-weight: 800; color: var(--muted); }
 .artist-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.artist-name { font-weight: 700; font-size: .95rem; line-height: 1.2; overflow-wrap: anywhere; }
+.artist-name { font-weight: 700; font-size: .9rem; line-height: 1.2; overflow-wrap: anywhere; }
 
 /* Modale de résultat de fin de tour */
-.reveal-modal .reveal-cover { width: 120px; height: 120px; border-radius: 12px; object-fit: cover; margin: 0 auto 8px; display: block; }
-.reveal-modal .reveal-year { font-size: 2.4rem; font-weight: 800; color: var(--gold, #ffd24a); line-height: 1.1; }
-.reveal-modal .reveal-title { font-weight: 700; font-size: 1.15rem; }
-.reveal-modal .reveal-artist { color: var(--muted); margin-bottom: 12px; }
-.reveal-results { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; text-align: left; }
+.reveal-modal::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff3d81, #ffc83d 50%, #009ee3);
+}
+.reveal-modal.is-good::before { background: linear-gradient(90deg, #3ddc97, #ffc83d 50%, #3ddc97); }
+.reveal-modal.is-bad::before { background: linear-gradient(90deg, #ff5c5c, #ff9a3d 50%, #ff5c5c); }
+.reveal-modal .reveal-cover {
+  width: 128px;
+  height: 128px;
+  border-radius: 16px;
+  object-fit: cover;
+  margin: 4px auto 10px;
+  display: block;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .55);
+  border: 1px solid rgba(255, 255, 255, .16);
+}
+.reveal-modal .reveal-year {
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: var(--accent2);
+  line-height: 1.05;
+  text-shadow: 0 0 20px rgba(255, 200, 61, .45);
+}
+.reveal-modal .reveal-title { font-weight: 800; font-size: 1.15rem; margin-top: 2px; }
+.reveal-modal .reveal-artist { color: var(--muted); font-size: .95rem; font-weight: 600; margin-bottom: 14px; }
+.reveal-results { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; text-align: left; }
 .reveal-results .result { margin: 0; }
+.reveal-foot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.reveal-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .1);
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.reveal-timer b { color: var(--accent2); }
+.reveal-dismiss { font-size: .72rem; color: var(--muted); opacity: .7; }
 
 /* Modales « Règles du jeu » et « Confirmation de fermeture » */
 .rules-modal {

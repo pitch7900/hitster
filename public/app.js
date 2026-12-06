@@ -128,12 +128,35 @@ function audioSync() {
     if (playHere) audio.play().catch(() => toast('Cliquez sur « Son » pour autoriser la lecture.'));
   }
 }
-audio.addEventListener('timeupdate', () => {
-  const p = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-  const bar = document.getElementById('prog'), disc = document.getElementById('disc');
+/**
+ * Formate une durée en secondes au format « m:ss » pour le lecteur audio.
+ * @param {number} s - Nombre de secondes (peut être NaN ou nul).
+ * @returns {string} Chaîne formatée, ex. « 0:14 ».
+ */
+function fmtSec(s) {
+  const n = Math.max(0, Math.floor(Number.isFinite(s) ? s : 0));
+  return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+}
+
+/**
+ * Synchronise l'état visuel du lecteur audio (barre de progression, disque vinyle, compteur de temps).
+ */
+function updateAudioUi() {
+  const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
+  const cur = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+  const p = Math.min(100, (cur / dur) * 100);
+  const bar = document.getElementById('prog'), disc = document.getElementById('disc'), tm = document.getElementById('audio-time');
   if (bar) bar.style.width = p + '%';
-  if (disc) disc.style.setProperty('--p', p + '%');
-});
+  if (disc) {
+    disc.style.setProperty('--p', p + '%');
+    disc.classList.toggle('playing', playHere && !audio.paused && !audio.ended);
+  }
+  if (tm) tm.textContent = `${fmtSec(cur)} / ${fmtSec(dur)}`;
+}
+audio.addEventListener('timeupdate', updateAudioUi);
+audio.addEventListener('play', updateAudioUi);
+audio.addEventListener('pause', updateAudioUi);
+audio.addEventListener('ended', updateAudioUi);
 function toggleSound() {
   playHere = !playHere;
   if (playHere) { if (audio.src) audio.play().catch(() => { }); } else audio.pause();
@@ -442,6 +465,12 @@ function rulesModal() {
   </div></div>`;
 }
 
+/**
+ * Génère le HTML de la ligne de temps d'un joueur (emplacements + cartes triées par année).
+ * @param {object} owner - Joueur propriétaire de la ligne de temps.
+ * @param {object} [opts={}] - Options d'affichage : `board` (ligne active interactive), `mini` (version compacte du classement).
+ * @returns {string} Fragment HTML de la ligne de temps.
+ */
 function timelineHtml(owner, opts = {}) {
   const tl = owner.timeline, cur = S.current;
   const isActiveBoard = opts.board;
@@ -451,41 +480,76 @@ function timelineHtml(owner, opts = {}) {
     if (i < tl.length) {
       const c = tl[i];
       const hl = cur && cur.card && cur.card.id === c.id && S.phase === 'reveal' ? (cur.result.type === 'lost' ? '' : 'ok') : '';
-      h += `<div class="card ${hl}"><img src="${esc(c.cover || '')}" alt=""><div class="year">${c.year}</div><div class="t">${esc(c.title)}</div><div class="a">${esc(c.artist)}</div></div>`;
+      h += `<div class="card ${hl}"><img src="${esc(c.cover || '')}" alt="" loading="lazy"><div class="year">${c.year}</div><div class="t">${esc(c.title)}</div><div class="a">${esc(c.artist)}</div></div>`;
     }
   }
   return `<div class="timeline ${opts.mini ? 'mini' : ''}">${h}</div>`;
 }
 
+/**
+ * Génère un emplacement entre deux cartes de la ligne de temps selon la phase du tour.
+ * @param {number} i - Indice de l'emplacement (0..timeline.length).
+ * @param {object} owner - Joueur propriétaire de la ligne de temps.
+ * @param {boolean} board - Vrai si c'est la ligne de temps active du tour en cours.
+ * @returns {string} Fragment HTML de l'emplacement.
+ */
 function slotHtml(i, owner, board) {
-  if (!board) return '<div class="slot"></div>';
+  if (!board) return '<div class="slot inert" aria-hidden="true"></div>';
   const cur = S.current, imActive = S.turnId === S.you;
   if (S.phase === 'placing') {
-    return imActive ? `<div class="slot pick" data-act="place" data-slot="${i}">＋</div>` : '<div class="slot"></div>';
+    return imActive
+      ? `<button class="slot pick" data-act="place" data-slot="${i}" aria-label="Placer la carte ici"><span class="slot-plus-ring">＋</span><span class="slot-lbl">Placer</span></button>`
+      : '<div class="slot inert" aria-hidden="true"></div>';
   }
   if (S.phase === 'challenge') {
     const hit = cur.challenges.find((c) => c.slot === i);
-    if (cur.slot === i) return `<div class="slot mine wide" data-focus="${i}">🎯<br>${esc(owner.name)}</div>`;
-    if (hit) return `<div class="slot hit wide" data-focus="${i}">🔥 ${esc(byId(hit.playerId).name)}</div>`;
+    if (cur.slot === i) return `<div class="slot mine wide" data-focus="${i}"><span class="slot-ico">🎯</span><span class="slot-who">${esc(owner.name)}</span></div>`;
+    if (hit) return `<div class="slot hit wide" data-focus="${i}"><span class="slot-ico">🔥</span><span class="slot-who">${esc(byId(hit.playerId).name)}</span></div>`;
     const can = !imActive && me().tokens >= 1 && !cur.challenges.some((c) => c.playerId === S.you) && !cur.passes.includes(S.you);
-    return can ? `<div class="slot hitbtn wide" data-act="hitster" data-slot="${i}">HITSTER!</div>` : '<div class="slot"></div>';
+    return can
+      ? `<button class="slot hitbtn wide" data-act="hitster" data-slot="${i}"><span class="slot-ico">🔥</span><span class="slot-hit-txt">HITSTER</span><span class="slot-cost">−1 🪙</span></button>`
+      : '<div class="slot inert" aria-hidden="true"></div>';
   }
-  return '<div class="slot"></div>';
+  return '<div class="slot inert" aria-hidden="true"></div>';
 }
 
+/**
+ * Génère la pilule de phase et l'éventuel badge de compte à rebours en haut de la carte de tour.
+ * @returns {string} Fragment HTML de l'en-tête de phase.
+ */
+function phaseHeaderHtml() {
+  const imActive = S.turnId === S.you, cur = S.current;
+  let badge = '', cls = '';
+  if (S.phase === 'placing') {
+    badge = imActive ? '🎧 À vous de jouer' : '🎧 Écoute en cours';
+    cls = imActive ? 'is-me' : 'is-listen';
+  } else if (S.phase === 'challenge') {
+    badge = imActive ? '🎤 Artiste & mises' : '🔥 Phase de mise';
+    cls = 'is-bet';
+  } else if (S.phase === 'reveal') {
+    badge = '✨ Révélation';
+    cls = 'is-reveal';
+  }
+  const timer = S.phase === 'challenge' && cur && cur.deadline ? '<span class="timer-pill" id="countdown">⏱</span>' : '';
+  return `<div class="turn-head"><span class="phase-pill ${cls}">${badge}</span>${timer}</div>`;
+}
+
+/**
+ * Génère le texte de statut principal ou le panneau de révélation du tour courant.
+ * @returns {string} Fragment HTML décrivant l'état du tour.
+ */
 function statusText() {
   const a = byId(S.turnId), imActive = S.turnId === S.you, cur = S.current;
-  if (S.phase === 'placing') return imActive ? 'C’est à vous de jouer' : `${esc(a.name)} écoute et place la carte…`;
+  if (S.phase === 'placing') return imActive ? 'Écoutez l’extrait et touchez un emplacement <b>＋</b> dans votre ligne de temps.' : `<b>${esc(a.name)}</b> écoute et place sa carte…`;
   if (S.phase === 'challenge') {
     const waiting = cur.pending.map((id) => esc(byId(id).name)).join(', ');
-    const count = cur.deadline ? ` <span class="countdown" id="countdown">⏱</span>` : '';
-    if (!cur.artistAnswered) return imActive ? `Carte placée. Choisissez l’artiste.${count}`
-      : `${esc(a.name)} a placé sa carte. Criez HITSTER (1 jeton) ou passez !${count}`;
-    const guessed = cur.myGuess ? ` 🎤 Votre réponse : <b>${esc(cur.myGuess)}</b>.` : '';
-    if (!cur.pending.length) return `Tout le monde a décidé : la carte se retourne…`;
-    if (imActive) return `Les autres peuvent encore miser.${count} En attente de : ${waiting}.${guessed}`;
-    if (cur.pending.includes(S.you)) return `Ailleurs, selon vous ? Criez HITSTER (1 jeton) ou passez !${count}`;
-    return `Vous avez décidé.${count} En attente de : ${waiting}.`;
+    if (!cur.artistAnswered) return imActive ? 'Carte placée ! Choisissez l’artiste pour gagner +1 🪙.'
+      : `<b>${esc(a.name)}</b> a placé sa carte. Criez <b>HITSTER</b> (1 🪙) ou passez !`;
+    const guessed = cur.myGuess ? ` <span class="guess-pill">🎤 ${esc(cur.myGuess)}</span>` : '';
+    if (!cur.pending.length) return 'Tout le monde a décidé : la carte se retourne…';
+    if (imActive) return `En attente des mises : <b>${waiting}</b>.${guessed}`;
+    if (cur.pending.includes(S.you)) return 'Ailleurs selon vous ? Touchez <b>HITSTER</b> (1 🪙) ou passez !';
+    return `Décision enregistrée. En attente de : <b>${waiting}</b>.`;
   }
   if (S.phase === 'reveal') {
     const r = cur.result, c = cur.card;
@@ -512,18 +576,75 @@ function statusText() {
   return '';
 }
 
+/**
+ * Génère les boutons d'action contextuels du tour (passer sa mise, tour suivant, commandes de secours hôte).
+ * @returns {string} Fragment HTML des actions disponibles (vide s'il n'y en a aucune).
+ */
 function actionsHtml() {
   const imActive = S.turnId === S.you, isHost = S.hostId === S.you, btn = [], host = [];
-  if (S.phase === 'challenge' && !imActive && S.current.pending.includes(S.you)) btn.push('<button class="gold" data-act="passBet">Passer (ne pas miser)</button>');
-  if (isHost && ['placing', 'challenge'].includes(S.phase) && !imActive) host.push('<button class="ghost small" data-act="skipTurn">👑 Passer le tour du joueur</button>');
-  if (S.phase === 'challenge' && isHost) host.push('<button class="ghost small" data-act="reveal">👑 Forcer la révélation</button>');
+  if (S.phase === 'challenge' && !imActive && S.current.pending.includes(S.you)) btn.push('<button class="gold act-cta" data-act="passBet">Passer (ne pas miser)</button>');
+  if (isHost && ['placing', 'challenge'].includes(S.phase) && !imActive) host.push('<button class="pill-btn host-btn" data-act="skipTurn">👑 Passer le tour</button>');
+  if (S.phase === 'challenge' && isHost) host.push('<button class="pill-btn host-btn" data-act="reveal">👑 Forcer la révélation</button>');
   if (S.phase === 'reveal') {
-    if (imActive || isHost) btn.push('<button data-act="next">Tour suivant <span id="nextcount"></span></button>');
-    else btn.push('<span class="muted">Tour suivant <span id="nextcount"></span></span>');
+    if (imActive || isHost) btn.push('<button class="act-cta primary" data-act="next">Tour suivant <span id="nextcount"></span></button>');
+    else btn.push('<div class="next-wait">Tour suivant <span id="nextcount"></span></div>');
   }
-  return `<div class="act-main">${btn.join('')}</div>` + (host.length ? `<div class="act-host">${host.join('')}</div>` : '');
+  if (!btn.length && !host.length) return '';
+  return `<div class="actions">${btn.length ? `<div class="act-main">${btn.join('')}</div>` : ''}${host.length ? `<div class="act-host">${host.join('')}</div>` : ''}</div>`;
 }
 
+/**
+ * Génère le bloc du lecteur audio mystère (disque vinyle de progression + barre + temps).
+ * @returns {string} Fragment HTML du lecteur audio.
+ */
+function mysteryPlayerHtml() {
+  const playing = playHere && !audio.paused && !audio.ended;
+  return `<div class="mystery">
+    <button class="disc ${playing ? 'playing' : ''}" id="disc" data-act="replay" title="Réécouter l’extrait depuis le début" aria-label="Réécouter l’extrait"></button>
+    <div class="mystery-meta">
+      <div class="mystery-top">
+        <span class="mystery-lbl">${playHere ? 'Extrait mystère · toucher le vinyle pour réécouter' : '🔇 Son coupé sur cet appareil'}</span>
+        <span class="mystery-time" id="audio-time">0:00 / 0:30</span>
+      </div>
+      <div class="bar"><i id="prog"></i></div>
+    </div>
+  </div>`;
+}
+
+/**
+ * Génère une ligne du classement des joueurs (médaille, avatar, progression, jetons, cartes et timeline dépliable).
+ * @param {object} p - Objet joueur issu de l'état.
+ * @param {number} i - Rang 0-indexé dans le classement affiché.
+ * @returns {string} Fragment HTML de l'entrée du classement.
+ */
+function scoreItemHtml(p, i) {
+  const open = openTl.has(p.id);
+  const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1);
+  const pct = Math.min(100, Math.round((p.timeline.length / S.rules.win) * 100));
+  return `<div class="score-item ${freshIds.has(p.id) ? 'joined' : ''} ${open ? 'is-open' : ''}" data-id="${p.id}" data-rank="${i}">
+    <div class="score-row ${p.id === S.turnId ? 'active' : ''} ${p.id === S.you ? 'is-me' : ''} ${p.connected ? '' : 'off'}" data-act="toggleTl" data-id="${p.id}" role="button" aria-expanded="${open}" title="Voir la ligne de temps">
+      <span class="rank ${i < 3 ? 'top' : ''}">${medal}</span>
+      ${avatarHtml(p)}
+      <div class="score-main">
+        <div class="pname">
+          <b>${esc(p.name)}</b>${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${freshIds.has(p.id) ? ' <span class="newbadge">🆕</span>' : ''} ${chipStatus(p)}
+        </div>
+        <div class="score-prog" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      </div>
+      <div class="score-stats">
+        <span class="stat-pill tok">🪙 ${p.tokens}</span>
+        <span class="stat-pill cards">🃏 ${p.timeline.length}/${S.rules.win}</span>
+      </div>
+      <span class="chev">${open ? '▾' : '▸'}</span>
+    </div>
+    ${open ? `<div class="score-drawer">${timelineHtml(p, { mini: true })}</div>` : ''}
+  </div>`;
+}
+
+/**
+ * Rendu complet de l'écran de jeu actif : carte du tour (statut, lecteur, actions, ligne de temps),
+ * classement animé dépliable, barre basse ergonomique et modales de tour.
+ */
 function renderGame() {
   const m = me(), active = byId(S.turnId);
   if (S.phase === 'over') return renderOver();
@@ -532,21 +653,48 @@ function renderGame() {
   const rm = revealModal(); // fenêtre de résultat (vide si fermée ou hors révélation)
   const oldBoard = snapshotBoard(); // positions du classement avant la réécriture, pour animer les changements de rang
   $app.innerHTML = `
-    <div class="panel">
-      <div class="status">${statusText()}</div>
-      ${mystery ? `<div class="mystery"><div class="disc" id="disc"></div>
-        <div class="grow"><div class="bar"><i id="prog"></i></div></div></div>` : ''}
-      <div class="actions">${actionsHtml()}</div>
-      <h2 class="tl-title">${avatarHtml(active)}<b>${esc(active.name)}</b>${active.id === S.you ? ' <span class="you">(vous)</span>' : ''}</h2>
-      ${timelineHtml(active, { board: true })}
+    <div class="game">
+      <section class="game-card game-stage">
+        ${phaseHeaderHtml()}
+        <div class="status">${statusText()}</div>
+        ${mystery ? mysteryPlayerHtml() : ''}
+        ${actionsHtml()}
+        <div class="tl-head">
+          <div class="tl-who">
+            ${avatarHtml(active)}
+            <div class="tl-who-txt">
+              <div class="tl-who-name"><b>${esc(active.name)}</b>${active.id === S.you ? ' <span class="you">(vous)</span>' : ''}</div>
+              <div class="tl-who-sub">Ligne de temps${active.timeline.length >= 3 ? ' · glisser ◀ ▶' : ''}</div>
+            </div>
+          </div>
+          <div class="tl-badges">
+            <span class="stat-pill tok">🪙 ${active.tokens}</span>
+            <span class="stat-pill cards">🃏 ${active.timeline.length}/${S.rules.win}</span>
+          </div>
+        </div>
+        ${timelineHtml(active, { board: true })}
+      </section>
+
+      <section class="game-card scoreboard">
+        <div class="card-head">
+          <h2>🏆 Classement</h2>
+          <span class="goal-pill">Objectif ${S.rules.win} cartes</span>
+        </div>
+        <div class="score-list">${boardOrder(!!rm).map(scoreItemHtml).join('')}</div>
+      </section>
     </div>
-    <div class="panel scoreboard"><h2>🏆 Classement</h2>${boardOrder(!!rm)
-      .map((p, i) => `<div class="score-item ${freshIds.has(p.id) ? 'joined' : ''}" data-id="${p.id}" data-rank="${i}"><div class="score-row ${p.id === S.turnId ? 'active' : ''} ${p.connected ? '' : 'off'}" data-act="toggleTl" data-id="${p.id}" role="button" aria-expanded="${openTl.has(p.id)}" title="Voir la ligne de temps"><span class="rank">${i + 1}</span>${avatarHtml(p)}<span class="pname"><b>${esc(p.name)}</b>${freshIds.has(p.id) ? ' <span class="newbadge">🆕 vient d’arriver</span>' : ''}${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${chipStatus(p)}</span><span>🪙 ${p.tokens}</span><span class="pts">🃏 ${p.timeline.length}/${S.rules.win}</span><span class="chev">${openTl.has(p.id) ? '▾' : '▸'}</span></div>${openTl.has(p.id) ? timelineHtml(p, { mini: true }) : ''}</div>`).join('')}</div>
+
     <div class="bottom-bar">
       <div class="bar-row">
-        <span class="room-pill">Salle ${S.code}</span>
-        <button class="bar-leave" data-act="leave">Quitter la partie</button>
-        <button class="ghost bar-sound" data-act="sound" title="${playHere ? 'Son activé ici' : 'Activer le son ici'}">${playHere ? '🔊' : '🔇'}</button>
+        <button class="pill-btn bar-leave-pill" data-act="leave" aria-label="Quitter la partie">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Quitter</span>
+        </button>
+        <div class="bar-center">
+          <span class="room-pill">${esc(S.code)}</span>
+          ${m ? `<span class="me-pill" title="Vos cartes et jetons">🃏 ${m.timeline.length}/${S.rules.win} · 🪙 ${m.tokens}</span>` : ''}
+        </div>
+        <button class="bar-sound ${playHere ? 'is-on' : ''}" data-act="sound" title="${playHere ? 'Couper le son ici' : 'Activer le son ici'}" aria-label="${playHere ? 'Couper le son' : 'Activer le son'}">${playHere ? '🔊' : '🔇'}</button>
       </div>
     </div>
     ${artistModal()}${rm}`;
@@ -558,10 +706,7 @@ function renderGame() {
     hit.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
   focusBets();
-  const p = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-  const bar = document.getElementById('prog'), disc = document.getElementById('disc');
-  if (bar) bar.style.width = p + '%';
-  if (disc) disc.style.setProperty('--p', p + '%');
+  updateAudioUi();
 }
 
 // Ordre affiché du classement. Pendant la fenêtre de résultat on garde l'ancien ordre (les chiffres, eux, sont à jour) :
@@ -664,13 +809,17 @@ function artistModal() {
     </div></div>`;
 }
 
-// Fenêtre de fin de tour, pour tout le monde : qui a gagné la carte, les mises perdues, l'artiste. Elle reste ouverte pendant le délai avant le tour suivant.
+/**
+ * Génère la fenêtre modale de fin de tour (résultat du placement, paris perdus, artiste et compte à rebours).
+ * @returns {string} Fragment HTML de la modale de révélation, ou chaîne vide si fermée/hors phase reveal.
+ */
 function revealModal() {
   const cur = S.current;
   if (S.phase !== 'reveal' || !cur || !cur.result || revealClosed === cur.seq) return '';
   const r = cur.result, c = cur.card, active = byId(S.turnId), you = (p) => (p.id === S.you ? ' (vous)' : '');
   const who = (p) => `<span class="who">${avatarHtml(p)}<b>${esc(p.name)}</b></span>`;
   const line = (cls, html) => `<div class="result ${cls}">${html}</div>`;
+  const tone = r.type === 'lost' ? 'is-bad' : 'is-good';
   let h = '';
   if (r.type === 'kept') h += line('good', `✅ ${who(active)}${you(active)} a bien placé la carte et la garde.`);
   else if (r.type === 'stolen') { const t = byId(r.by); h += line('good', `🔥 ${who(t)}${you(t)} vole la carte avec HITSTER !`); }
@@ -686,24 +835,65 @@ function revealModal() {
     if (g.correct) h += line('good', `🎤 ${who(active)}${you(active)} a trouvé l’artiste !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}`);
     else h += line('badr', `🎤 ${who(active)}${you(active)} a répondu « ${esc(g.guess)} » : raté.`);
   } else if (!r.timeout) h += line('muted', `🎤 L’artiste n’a pas été choisi.`);
-  return `<div class="modal modal-bg" data-act="closeReveal"><div class="modal-box reveal-modal" role="dialog" aria-modal="true">
+  return `<div class="modal modal-bg" data-act="closeReveal"><div class="modal-box reveal-modal ${tone}" role="dialog" aria-modal="true">
     ${c.cover ? `<img class="reveal-cover" src="${esc(c.cover)}" alt="">` : ''}
     <div class="reveal-year">${c.year}</div>
     <div class="reveal-title">${esc(c.title)}</div>
     <div class="reveal-artist">${esc(c.artist)}</div>
     <div class="reveal-results">${h}</div>
-    <div class="muted">Tour suivant dans <span id="modalcount"></span></div>
+    <div class="reveal-foot"><span class="reveal-timer">Tour suivant dans <b id="modalcount"></b></span><span class="reveal-dismiss">Toucher autour pour fermer</span></div>
   </div></div>`;
 }
 
+/**
+ * Rendu de l'écran de fin de partie : bannière podium du vainqueur, classement complet avec avatars,
+ * ligne de temps gagnante et dock d'action fixe en bas.
+ */
 function renderOver() {
   const w = byId(S.winnerId);
-  const sorted = [...S.players].sort((a, b) => b.timeline.length - a.timeline.length);
+  const sorted = [...S.players].sort((a, b) => b.timeline.length - a.timeline.length || b.tokens - a.tokens);
+  const isHost = S.hostId === S.you;
   $app.innerHTML = `
-    <div class="panel winner">🏆 <b>${esc(w ? w.name : '—')}</b> remporte la partie !</div>
-    <div class="panel"><h2>Classement</h2>${sorted.map((p, i) => `<div>${i + 1}. <b>${esc(p.name)}</b> – ${p.timeline.length} cartes</div>`).join('')}</div>
-    ${w ? `<div class="panel"><h2>Ligne de temps gagnante</h2>${timelineHtml(w, { mini: true })}</div>` : ''}
-    <div class="row">${S.hostId === S.you ? '<button data-act="restart">Nouvelle partie</button>' : ''}<button class="ghost" data-act="leave">Quitter</button></div>`;
+    <div class="game over-view">
+      <section class="game-card winner-hero">
+        <div class="winner-trophy" aria-hidden="true">🏆</div>
+        ${w ? `<div class="winner-av">${avatarHtml(w)}</div>` : ''}
+        <div class="winner-kicker">Victoire !</div>
+        <div class="winner-name">${esc(w ? w.name : '—')}</div>
+        <p class="winner-sub">remporte la partie avec <b>${w ? w.timeline.length : 0} cartes</b></p>
+      </section>
+
+      <section class="game-card">
+        <div class="card-head">
+          <h2>Classement final</h2>
+          <span class="goal-pill">${sorted.length} joueur${sorted.length > 1 ? 's' : ''}</span>
+        </div>
+        <div class="over-list">
+          ${sorted.map((p, i) => `<div class="over-row ${p.id === S.winnerId ? 'is-win' : ''}">
+            <span class="rank ${i < 3 ? 'top' : ''}">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</span>
+            ${avatarHtml(p)}
+            <span class="pname"><b>${esc(p.name)}</b>${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}</span>
+            <span class="stat-pill tok">🪙 ${p.tokens}</span>
+            <span class="stat-pill cards">🃏 ${p.timeline.length}</span>
+          </div>`).join('')}
+        </div>
+      </section>
+
+      ${w ? `<section class="game-card">
+        <div class="card-head">
+          <h2>Ligne de temps gagnante</h2>
+          <span class="goal-pill">${w.timeline.length} titres</span>
+        </div>
+        ${timelineHtml(w, { mini: true })}
+      </section>` : ''}
+    </div>
+
+    <div class="lobby-dock">
+      <div class="lobby-dock-inner over-dock-row">
+        <button class="pill-btn bar-leave-pill" data-act="leave">Quitter</button>
+        ${isHost ? '<button class="lobby-start-btn" data-act="restart"><span class="play-tri" aria-hidden="true">▶</span><span>Nouvelle partie</span></button>' : '<div class="lobby-wait-pill grow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>En attente d’une nouvelle partie…</span></div>'}
+      </div>
+    </div>`;
 }
 
 // ---------- Actions ----------
@@ -769,7 +959,7 @@ $app.addEventListener('click', (e) => {
       if (e.target !== el && el.classList.contains('modal-bg')) return; // clic dans la fenêtre : ne pas fermer
       rulesOpen = false; return render();
     case 'sound': return toggleSound();
-    case 'replay': audio.currentTime = 0; return audio.play().catch(() => toast('Activez le son d’abord.'));
+    case 'replay': if (!playHere) { playHere = true; render(); } audio.currentTime = 0; return audio.play().catch(() => toast('Activez le son d’abord.'));
     case 'toggleTl': // déplie / replie la ligne de temps d'un joueur dans le classement
       if (!openTl.delete(el.dataset.id)) openTl.add(el.dataset.id);
       return render();
