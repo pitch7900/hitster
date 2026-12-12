@@ -409,10 +409,6 @@ function renderLobby() {
       </section>
 
       ${playlistPanel(isHost)}
-
-      <button class="lobby-quick-rules" data-act="rules" aria-label="Ouvrir les règles du jeu">
-        Règles du jeu
-      </button>
     </div>
 
     <div class="lobby-dock">

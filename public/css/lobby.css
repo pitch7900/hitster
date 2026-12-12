@@ -274,26 +274,6 @@ body:has(.lobby-dock) #toast { bottom: calc(86px + env(safe-area-inset-bottom));
 .pl-editor-btns { display: flex; gap: 8px; }
 .pl-editor-btns button { flex: 1; padding: 9px 12px; font-size: .88rem; }
 
-/* Bandeau résumé rapide des règles */
-.lobby-quick-rules {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .04);
-  border: 1px solid rgba(255, 255, 255, .08);
-  color: var(--muted);
-  font-size: .8rem;
-  font-weight: 600;
-  transition: background .15s, border-color .15s, color .15s;
-}
-.lobby-quick-rules:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 61, 129, .35); color: var(--text); filter: none; }
-.lobby-quick-rules .dot { opacity: .45; }
-.lobby-quick-rules .chev { margin-left: auto; font-size: 1.15rem; line-height: 1; opacity: .75; }
-
 /* Dock fixe en bas de l'écran (action principale sous le pouce) */
 .lobby-dock {
   position: fixed;
