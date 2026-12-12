@@ -3524,6 +3524,45 @@
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8bdd6fd626011c38332b1e152d6920c4/250x250-000000-80-0-0.jpg",
    "show": "Gladiator",
    "link": "https://www.deezer.com/track/3055961"
+  },
+  {
+   "id": 4363308071,
+   "artist": "London Music Works",
+   "title": "Main Theme",
+   "album": "GENERIQUE TV",
+   "durationSec": 104,
+   "year": 1984,
+   "yearSource": "manual",
+   "artistId": 451479,
+   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/87ad888ca150404ef567260eb3f7f387/250x250-000000-80-0-0.jpg",
+   "show": "Police Academy",
+   "link": "https://www.deezer.com/track/4363308071"
+  },
+  {
+   "id": 4363308171,
+   "artist": "Danny Elfman",
+   "title": "Main Titles",
+   "album": "GENERIQUE TV",
+   "durationSec": 147,
+   "year": 1988,
+   "yearSource": "manual",
+   "artistId": 760,
+   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4467396e65a48980b57d1ae0d049cee9/250x250-000000-80-0-0.jpg",
+   "show": "Beetlejuice",
+   "link": "https://www.deezer.com/track/4363308171"
+  },
+  {
+   "id": 4363308221,
+   "artist": "The Immortals",
+   "title": "Techno Syndrome (Mortal Kombat)",
+   "album": "GENERIQUE TV",
+   "durationSec": 202,
+   "year": 1995,
+   "yearSource": "manual",
+   "artistId": 10484,
+   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3a93527b09a539e9b78a190dc26aeff2/250x250-000000-80-0-0.jpg",
+   "show": "Mortal Kombat",
+   "link": "https://www.deezer.com/track/4363308221"
   }
  ]
 }
