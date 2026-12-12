@@ -44,8 +44,9 @@ app.get('/cover/:id.jpg', (req, res) => {
 });
 // Affiches des dessins animés (playlists à question « show ») : sous /cover/ pour rester accessibles aux invités (routeur Traefik hitster-guest).
 // Comme les pochettes, leur URL n'est donnée aux clients qu'avec la carte révélée.
-app.get('/cover/show/:slug.jpg', (req, res) => {
-  const f = showCoverFile(req.params.slug);
+// Un dossier d'affiches par playlist : /cover/show/<playlist>/<slug>.jpg ↔ playlists/covers/<playlist>/<slug>.jpg
+app.get('/cover/show/:set/:slug.jpg', (req, res) => {
+  const f = showCoverFile(req.params.set, req.params.slug);
   if (!f) return res.sendStatus(404);
   res.set('Cache-Control', 'public, max-age=86400');
   res.type('image/jpeg');
@@ -259,7 +260,7 @@ async function drawCard(room) {
       if (c) {
         room.drawn.add(String(t.deezerId));
         c.preview = c.localAudio ? `/audio/${audioToken(c.id)}.mp3` : c.preview;
-        if (room.quiz === 'show' && c.show && showCoverFile(showSlug(c.show))) c.cover = `/cover/show/${showSlug(c.show)}.jpg`; // affiche du dessin animé à la place de la pochette d'album
+        if (room.quiz === 'show' && c.show && showCoverUrl(room, c.show)) c.cover = showCoverUrl(room, c.show); // affiche du dessin animé à la place de la pochette d'album
         warm(room);
         return c;
       }
@@ -279,12 +280,16 @@ function warm(room) {
   })().finally(() => { room.warming = false; });
 }
 
+// URL de l'affiche d'un dessin animé dans le dossier de la playlist active (room.coverSet), null si absente
+const showCoverUrl = (room, show) => (room.coverSet && showCoverFile(room.coverSet, showSlug(show)) ? `/cover/show/${room.coverSet}/${showSlug(show)}.jpg` : null);
+
 async function loadPlaylist(room, input) {
   room.playlist = { status: 'loading' };
   broadcast(room);
   try {
     const src = await loadSource(input);
     room.tracks = src.tracks;
+    room.coverSet = input.replace(/^file:/, '').replace(/\.json$/, ''); // dossier d'affiches : playlists/covers/<nom de la playlist>/
     // quiz : 'artist' (défaut) ou 'show' (le joueur doit trouver le dessin animé / film, champ "show" des titres)
     room.quiz = src.quiz === 'show' && src.tracks.every((t) => t.show) ? 'show' : 'artist';
     room.playlist = { status: 'ready', title: src.title, count: src.tracks.length, source: input.slice(0, 200), quiz: room.quiz };
@@ -404,7 +409,7 @@ function artistChoices(room, card) {
 
 // Photos des artistes proposés (même ordre que les noms) ; null si la playlist n'en fournit pas
 function artistPictures(room, names) {
-  if (room.quiz === 'show') return names.map((n) => (showCoverFile(showSlug(n)) ? `/cover/show/${showSlug(n)}.jpg` : null)); // affiches des dessins animés proposés
+  if (room.quiz === 'show') return names.map((n) => showCoverUrl(room, n)); // affiches des dessins animés proposés
   const pics = new Map();
   for (const t of room.tracks) if (t.artistPicture && !pics.has(norm(t.artist))) pics.set(norm(t.artist), t);
   return names.map((n) => {

@@ -1,6 +1,6 @@
 'use strict';
 // Télécharge l'affiche de chaque dessin animé / film (champ "show") d'une playlist depuis Wikipédia (image principale de l'article)
-// et la range dans playlists/covers/<slug>.jpg. Reprenable : les affiches déjà présentes sont conservées (--force pour refaire).
+// et la range dans playlists/covers/<playlist>/<slug>.jpg. Reprenable : les affiches déjà présentes sont conservées (--force pour refaire).
 // Usage : node scripts/fetch-show-covers.js [fichier.json] [--force]
 // Les articles sont trouvés par recherche ; si un titre est mal reconnu, ajouter son titre exact dans PAGES ci-dessous.
 const fs = require('fs');
@@ -10,7 +10,7 @@ const { norm } = require('../lib/sources');
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const file = path.join(__dirname, '..', 'playlists', args.find((a) => !a.startsWith('--')) || 'dessins-animes.json');
-const outDir = path.join(__dirname, '..', 'playlists', 'covers');
+const outDir = path.join(__dirname, '..', 'playlists', 'covers', path.basename(file, '.json')); // un dossier par playlist
 const UA = { 'User-Agent': 'HitsterWeb/1.0 (projet personnel; affiches des dessins animes)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
