@@ -113,6 +113,7 @@ async function fill(t, hit) {
   const stats = { ok: 0, no_preview: 0, not_found: 0, error: 0, skipped: 0 };
   const problems = [];
   for (const [i, t] of data.tracks.entries()) {
+    if (t.previewUrl || t.source === 'itunes') { stats.skipped++; continue; } // titre externe (ex. iTunes) : ne pas écraser
     if (t.deezerStatus === 'ok' && !force) { stats.skipped++; continue; }
     try {
       if (t.id && !force) {

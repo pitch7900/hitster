@@ -4,7 +4,7 @@
 //   node scripts/itunes-track.js search "terme de recherche"          liste les candidats (id, artiste, titre, album, année, durée)
 //   node scripts/itunes-track.js add <idiTunes> --year 1978 [--show "Maya l'abeille"] [--file dessins-animes.json] [--artist "…"] [--title "…"]
 // L'année est TOUJOURS donnée à la main (iTunes donne la date de l'album, souvent une réédition).
-// Dans le JSON, le titre porte previewUrl (mp3) et cover (URL) ; son id = 1e13 + idiTunes (aucun risque de collision avec un id Deezer).
+// Dans le JSON, le titre porte previewUrl (extrait audio), link (lien Apple Music/iTunes permanent si disponible) et cover (URL) ; son id = 1e13 + idiTunes (aucun risque de collision avec un id Deezer).
 const fs = require('fs');
 const path = require('path');
 
@@ -50,6 +50,7 @@ const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2
     const entry = {
       id: gid, artist: artist || r.artistName, title: title || r.trackName, album: r.collectionName, durationSec: Math.round(r.trackTimeMillis / 1000),
       year, yearSource: 'manual', source: 'itunes', ...(show ? { show } : {}),
+      ...(r.trackViewUrl ? { link: r.trackViewUrl } : {}),
       previewUrl: r.previewUrl, cover: (r.artworkUrl100 || '').replace('100x100bb', '600x600bb'),
     };
     data.tracks.push(entry);

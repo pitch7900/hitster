@@ -1,6 +1,7 @@
 'use strict';
 // Génère playlists/hitster.json depuis la playlist Deezer officielle (uniquement les titres avec extrait de 30 s).
 // Usage : node scripts/build-playlist.js [id-ou-lien-playlist-deezer]
+// Chaque titre reçoit un lien permanent "link" (https://www.deezer.com/track/<id>) pour faciliter la vérification/écoute.
 // Les années sont celles de Deezer (date d'album la plus ancienne trouvée) : à relire.
 // Pour corriger un titre, modifier "year" et mettre "yearSource": "manual" : il ne sera plus écrasé.
 const fs = require('fs');
@@ -27,7 +28,10 @@ const file = path.join(__dirname, '..', 'playlists', 'hitster.json');
       year = [yearOf(d.release_date), early].filter(Boolean).sort((a, b) => a - b)[0];
     }
     if (!year) { console.log('sans année, ignoré :', t.artist, '-', t.title); continue; }
-    tracks.push({ id: t.deezerId, artist: t.artist, title: t.title, album: t.album, durationSec: t.dur, year, yearSource: source });
+    tracks.push({
+      id: t.deezerId, artist: t.artist, title: t.title, album: t.album, durationSec: t.dur, year, yearSource: source,
+      link: `https://www.deezer.com/track/${t.deezerId}`,
+    });
     if ((i + 1) % 20 === 0) console.log(`${i + 1}/${pl.tracks.length}`);
   }
   const out = { name: pl.title, tracks };
