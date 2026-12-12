@@ -13,7 +13,9 @@
    "artistId": 2207,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/70578ebe09cff8ded79c358e69ce13a7/250x250-000000-80-0-0.jpg",
    "show": "Le Magicien d’Oz",
-   "link": "https://www.deezer.com/track/523060"
+   "link": "https://www.deezer.com/track/523060",
+   "rank": 431322,
+   "difficulty": 3
   },
   {
    "id": 3991703,
@@ -26,7 +28,9 @@
    "artistId": 2087,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3c12e07b8c3d13de0134116037cc12c1/250x250-000000-80-0-0.jpg",
    "show": "Chantons sous la pluie",
-   "link": "https://www.deezer.com/track/3991703"
+   "link": "https://www.deezer.com/track/3991703",
+   "rank": 420326,
+   "difficulty": 3
   },
   {
    "id": 2044086857,
@@ -39,7 +43,9 @@
    "artistId": 84873,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a47079d7a2154c2752a690ad9b704908/250x250-000000-80-0-0.jpg",
    "show": "Le Pont de la rivière Kwaï",
-   "link": "https://www.deezer.com/track/2044086857"
+   "link": "https://www.deezer.com/track/2044086857",
+   "rank": 195078,
+   "difficulty": 3
   },
   {
    "id": 117846710,
@@ -52,7 +58,9 @@
    "artistId": 2504,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/96f9787bf2b99401b08c132042c73399/250x250-000000-80-0-0.jpg",
    "show": "Psychose",
-   "link": "https://www.deezer.com/track/117846710"
+   "link": "https://www.deezer.com/track/117846710",
+   "rank": 39441,
+   "difficulty": 3
   },
   {
    "id": 64746388,
@@ -65,7 +73,9 @@
    "artistId": 4451019,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
    "show": "West Side Story",
-   "link": "https://www.deezer.com/track/64746388"
+   "link": "https://www.deezer.com/track/64746388",
+   "rank": 25155,
+   "difficulty": 3
   },
   {
    "id": 1037326,
@@ -78,7 +88,9 @@
    "artistId": 2466,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9bef55f8c3711591cbfcdd148a94a11a/250x250-000000-80-0-0.jpg",
    "show": "James Bond 007 contre Dr No",
-   "link": "https://www.deezer.com/track/1037326"
+   "link": "https://www.deezer.com/track/1037326",
+   "rank": 529216,
+   "difficulty": 2
   },
   {
    "id": 2095901837,
@@ -91,7 +103,9 @@
    "artistId": 2901,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bb2270a73775817e418a1fb8e90bb56/250x250-000000-80-0-0.jpg",
    "show": "Lawrence d’Arabie",
-   "link": "https://www.deezer.com/track/2095901837"
+   "link": "https://www.deezer.com/track/2095901837",
+   "rank": 205236,
+   "difficulty": 3
   },
   {
    "id": 123808748,
@@ -104,7 +118,9 @@
    "artistId": 14129,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ac3a77c71955cb63d55a0a7c5344ed4d/250x250-000000-80-0-0.jpg",
    "show": "La Grande Évasion",
-   "link": "https://www.deezer.com/track/123808748"
+   "link": "https://www.deezer.com/track/123808748",
+   "rank": 73588,
+   "difficulty": 3
   },
   {
    "id": 3093484,
@@ -117,7 +133,9 @@
    "artistId": 3600,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cde4214081079c82182939dd5f902b5f/250x250-000000-80-0-0.jpg",
    "show": "Goldfinger",
-   "link": "https://www.deezer.com/track/3093484"
+   "link": "https://www.deezer.com/track/3093484",
+   "rank": 526085,
+   "difficulty": 2
   },
   {
    "id": 3150771261,
@@ -130,7 +148,9 @@
    "artistId": 8347,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/59616cc0edf22e92971bd7036248b524/250x250-000000-80-0-0.jpg",
    "show": "Les Parapluies de Cherbourg",
-   "link": "https://www.deezer.com/track/3150771261"
+   "link": "https://www.deezer.com/track/3150771261",
+   "rank": 345378,
+   "difficulty": 3
   },
   {
    "id": 2256122897,
@@ -143,7 +163,9 @@
    "artistId": 84858,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9770743bff566419f9e3f8f005100294/250x250-000000-80-0-0.jpg",
    "show": "Le Gendarme de Saint-Tropez",
-   "link": "https://www.deezer.com/track/2256122897"
+   "link": "https://www.deezer.com/track/2256122897",
+   "rank": 389037,
+   "difficulty": 3
   },
   {
    "id": 1217249432,
@@ -156,7 +178,9 @@
    "artistId": 244056432,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e9929102165cade021c93acf35635503/250x250-000000-80-0-0.jpg",
    "show": "La Mélodie du bonheur",
-   "link": "https://www.deezer.com/track/1217249432"
+   "link": "https://www.deezer.com/track/1217249432",
+   "rank": 262500,
+   "difficulty": 3
   },
   {
    "id": 3089031,
@@ -169,7 +193,9 @@
    "artistId": 1536,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5c185197d4a6b59d44fa048dec47be24/250x250-000000-80-0-0.jpg",
    "show": "Le Bon, la Brute et le Truand",
-   "link": "https://www.deezer.com/track/3089031"
+   "link": "https://www.deezer.com/track/3089031",
+   "rank": 712553,
+   "difficulty": 2
   },
   {
    "id": 3089012,
@@ -182,7 +208,9 @@
    "artistId": 1536,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5c185197d4a6b59d44fa048dec47be24/250x250-000000-80-0-0.jpg",
    "show": "Le Bon, la Brute et le Truand",
-   "link": "https://www.deezer.com/track/3089012"
+   "link": "https://www.deezer.com/track/3089012",
+   "rank": 630669,
+   "difficulty": 2
   },
   {
    "id": 3087846191,
@@ -195,7 +223,9 @@
    "artistId": 1230971,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5c3cdda934f85dd5d2ad20e65937017f/250x250-000000-80-0-0.jpg",
    "show": "La Grande Vadrouille",
-   "link": "https://www.deezer.com/track/3087846191"
+   "link": "https://www.deezer.com/track/3087846191",
+   "rank": 153956,
+   "difficulty": 3
   },
   {
    "id": 16148946,
@@ -208,7 +238,9 @@
    "artistId": 2707,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8af19eff0f0bc52edd24e0d19b6e0764/250x250-000000-80-0-0.jpg",
    "show": "Le Lauréat",
-   "link": "https://www.deezer.com/track/16148946"
+   "link": "https://www.deezer.com/track/16148946",
+   "rank": 798331,
+   "difficulty": 1
   },
   {
    "id": 3581949451,
@@ -221,7 +253,9 @@
    "artistId": 8347,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/59616cc0edf22e92971bd7036248b524/250x250-000000-80-0-0.jpg",
    "show": "Les Demoiselles de Rochefort",
-   "link": "https://www.deezer.com/track/3581949451"
+   "link": "https://www.deezer.com/track/3581949451",
+   "rank": 187550,
+   "difficulty": 3
   },
   {
    "id": 4810973,
@@ -234,7 +268,9 @@
    "artistId": 126180,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c145a8661e552d341f4acadad9350f06/250x250-000000-80-0-0.jpg",
    "show": "2001, l’Odyssée de l’espace",
-   "link": "https://www.deezer.com/track/4810973"
+   "link": "https://www.deezer.com/track/4810973",
+   "rank": 215740,
+   "difficulty": 3
   },
   {
    "id": 2285387,
@@ -247,7 +283,9 @@
    "artistId": 1536,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5c185197d4a6b59d44fa048dec47be24/250x250-000000-80-0-0.jpg",
    "show": "Il était une fois dans l’Ouest",
-   "link": "https://www.deezer.com/track/2285387"
+   "link": "https://www.deezer.com/track/2285387",
+   "rank": 397948,
+   "difficulty": 3
   },
   {
    "id": 76541459,
@@ -260,7 +298,9 @@
    "artistId": 1536,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5c185197d4a6b59d44fa048dec47be24/250x250-000000-80-0-0.jpg",
    "show": "Il était une fois dans l’Ouest",
-   "link": "https://www.deezer.com/track/76541459"
+   "link": "https://www.deezer.com/track/76541459",
+   "rank": 316729,
+   "difficulty": 3
   },
   {
    "id": 540202122,
@@ -273,7 +313,9 @@
    "artistId": 1172,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9fd3e94857f8ce52f44d1facadfd3709/250x250-000000-80-0-0.jpg",
    "show": "Easy Rider",
-   "link": "https://www.deezer.com/track/540202122"
+   "link": "https://www.deezer.com/track/540202122",
+   "rank": 806693,
+   "difficulty": 1
   },
   {
    "id": 3040782,
@@ -286,7 +328,9 @@
    "artistId": 5741,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a5dc829087ea79aa0d4e44e7da49c4c1/250x250-000000-80-0-0.jpg",
    "show": "Le Parrain",
-   "link": "https://www.deezer.com/track/3040782"
+   "link": "https://www.deezer.com/track/3040782",
+   "rank": 546920,
+   "difficulty": 2
   },
   {
    "id": 421023392,
@@ -299,7 +343,9 @@
    "artistId": 17238,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/34ccb359d7955bc448f866b92a38541f/250x250-000000-80-0-0.jpg",
    "show": "Le Grand Blond avec une chaussure noire",
-   "link": "https://www.deezer.com/track/421023392"
+   "link": "https://www.deezer.com/track/421023392",
+   "rank": 184058,
+   "difficulty": 3
   },
   {
    "id": 93378072,
@@ -312,7 +358,9 @@
    "artistId": 17238,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/34ccb359d7955bc448f866b92a38541f/250x250-000000-80-0-0.jpg",
    "show": "Les Aventures de Rabbi Jacob",
-   "link": "https://www.deezer.com/track/93378072"
+   "link": "https://www.deezer.com/track/93378072",
+   "rank": 157694,
+   "difficulty": 3
   },
   {
    "id": 99930576,
@@ -325,7 +373,9 @@
    "artistId": 990,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0889c87220a3f7ef5676e9584bc44c93/250x250-000000-80-0-0.jpg",
    "show": "L’Exorciste",
-   "link": "https://www.deezer.com/track/99930576"
+   "link": "https://www.deezer.com/track/99930576",
+   "rank": 459671,
+   "difficulty": 3
   },
   {
    "id": 93631710,
@@ -338,7 +388,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Les Dents de la mer",
-   "link": "https://www.deezer.com/track/93631710"
+   "link": "https://www.deezer.com/track/93631710",
+   "rank": 195108,
+   "difficulty": 3
   },
   {
    "id": 99127208,
@@ -351,7 +403,9 @@
    "artistId": 4645,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3136e60a97ec169b74ad2d0d7be137fa/250x250-000000-80-0-0.jpg",
    "show": "Rocky",
-   "link": "https://www.deezer.com/track/99127208"
+   "link": "https://www.deezer.com/track/99127208",
+   "rank": 619661,
+   "difficulty": 2
   },
   {
    "id": 119874636,
@@ -364,7 +418,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Star Wars : Un nouvel espoir",
-   "link": "https://www.deezer.com/track/119874636"
+   "link": "https://www.deezer.com/track/119874636",
+   "rank": 98944,
+   "difficulty": 3
   },
   {
    "id": 406815322,
@@ -377,7 +433,9 @@
    "artistId": 1450,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/561402d0ce91b933f86b61ce9050c913/250x250-000000-80-0-0.jpg",
    "show": "La Fièvre du samedi soir",
-   "link": "https://www.deezer.com/track/406815322"
+   "link": "https://www.deezer.com/track/406815322",
+   "rank": 622395,
+   "difficulty": 2
   },
   {
    "id": 13174892,
@@ -390,7 +448,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Rencontres du troisième type",
-   "link": "https://www.deezer.com/track/13174892"
+   "link": "https://www.deezer.com/track/13174892",
+   "rank": 65654,
+   "difficulty": 3
   },
   {
    "id": 781563062,
@@ -403,7 +463,9 @@
    "artistId": 7906,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8313748ab075210083c7936068ba2d8b/250x250-000000-80-0-0.jpg",
    "show": "Grease",
-   "link": "https://www.deezer.com/track/781563062"
+   "link": "https://www.deezer.com/track/781563062",
+   "rank": 858785,
+   "difficulty": 1
   },
   {
    "id": 781563042,
@@ -416,7 +478,9 @@
    "artistId": 7906,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8313748ab075210083c7936068ba2d8b/250x250-000000-80-0-0.jpg",
    "show": "Grease",
-   "link": "https://www.deezer.com/track/781563042"
+   "link": "https://www.deezer.com/track/781563042",
+   "rank": 763842,
+   "difficulty": 1
   },
   {
    "id": 3579839,
@@ -429,7 +493,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Superman",
-   "link": "https://www.deezer.com/track/3579839"
+   "link": "https://www.deezer.com/track/3579839",
+   "rank": 302266,
+   "difficulty": 3
   },
   {
    "id": 755157732,
@@ -442,7 +508,9 @@
    "artistId": 6427,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b522f13c604d37ac10a2f8200e021e3c/250x250-000000-80-0-0.jpg",
    "show": "Halloween",
-   "link": "https://www.deezer.com/track/755157732"
+   "link": "https://www.deezer.com/track/755157732",
+   "rank": 144351,
+   "difficulty": 3
   },
   {
    "id": 866231842,
@@ -455,7 +523,9 @@
    "artistId": 88917,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/95b5058422716c1dd27ef66f4c8f68b4/250x250-000000-80-0-0.jpg",
    "show": "Les Bronzés font du ski",
-   "link": "https://www.deezer.com/track/866231842"
+   "link": "https://www.deezer.com/track/866231842",
+   "rank": 567524,
+   "difficulty": 2
   },
   {
    "id": 3614134,
@@ -468,7 +538,9 @@
    "artistId": 847,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/94d0bdcebb2840d36ccf63e9edde540a/250x250-000000-80-0-0.jpg",
    "show": "Apocalypse Now",
-   "link": "https://www.deezer.com/track/3614134"
+   "link": "https://www.deezer.com/track/3614134",
+   "rank": 694290,
+   "difficulty": 2
   },
   {
    "id": 493883202,
@@ -481,7 +553,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Star Wars : L’Empire contre-attaque",
-   "link": "https://www.deezer.com/track/493883202"
+   "link": "https://www.deezer.com/track/493883202",
+   "rank": 598645,
+   "difficulty": 2
   },
   {
    "id": 93114370,
@@ -494,7 +568,9 @@
    "artistId": 7012,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7ceeef673f8f95e7ed3ad350397f32d4/250x250-000000-80-0-0.jpg",
    "show": "La Boum",
-   "link": "https://www.deezer.com/track/93114370"
+   "link": "https://www.deezer.com/track/93114370",
+   "rank": 751155,
+   "difficulty": 1
   },
   {
    "id": 13100386,
@@ -507,7 +583,9 @@
    "artistId": 2708,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d756baef3c4fa016fc2a634e0522e8c1/250x250-000000-80-0-0.jpg",
    "show": "The Blues Brothers",
-   "link": "https://www.deezer.com/track/13100386"
+   "link": "https://www.deezer.com/track/13100386",
+   "rank": 716233,
+   "difficulty": 1
   },
   {
    "id": 647797132,
@@ -520,7 +598,9 @@
    "artistId": 3196,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3196804d85b70168b8c3502eaa078da4/250x250-000000-80-0-0.jpg",
    "show": "Fame",
-   "link": "https://www.deezer.com/track/647797132"
+   "link": "https://www.deezer.com/track/647797132",
+   "rank": 678699,
+   "difficulty": 2
   },
   {
    "id": 518473892,
@@ -533,7 +613,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Les Aventuriers de l’arche perdue",
-   "link": "https://www.deezer.com/track/518473892"
+   "link": "https://www.deezer.com/track/518473892",
+   "rank": 519157,
+   "difficulty": 2
   },
   {
    "id": 41319291,
@@ -546,7 +628,9 @@
    "artistId": 2639,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e06dfb492eb566e0301ccef38938c48d/250x250-000000-80-0-0.jpg",
    "show": "Les Chariots de feu",
-   "link": "https://www.deezer.com/track/41319291"
+   "link": "https://www.deezer.com/track/41319291",
+   "rank": 566142,
+   "difficulty": 2
   },
   {
    "id": 76541473,
@@ -559,7 +643,9 @@
    "artistId": 1536,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5c185197d4a6b59d44fa048dec47be24/250x250-000000-80-0-0.jpg",
    "show": "Le Professionnel",
-   "link": "https://www.deezer.com/track/76541473"
+   "link": "https://www.deezer.com/track/76541473",
+   "rank": 409348,
+   "difficulty": 3
   },
   {
    "id": 5867641,
@@ -572,7 +658,9 @@
    "artistId": 84858,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9770743bff566419f9e3f8f005100294/250x250-000000-80-0-0.jpg",
    "show": "La Soupe aux choux",
-   "link": "https://www.deezer.com/track/5867641"
+   "link": "https://www.deezer.com/track/5867641",
+   "rank": 559797,
+   "difficulty": 2
   },
   {
    "id": 93114828,
@@ -585,7 +673,9 @@
    "artistId": 17238,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/34ccb359d7955bc448f866b92a38541f/250x250-000000-80-0-0.jpg",
    "show": "La Chèvre",
-   "link": "https://www.deezer.com/track/93114828"
+   "link": "https://www.deezer.com/track/93114828",
+   "rank": 518242,
+   "difficulty": 2
   },
   {
    "id": 4222884512,
@@ -598,7 +688,9 @@
    "artistId": 168632,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1260828bec4d54e75276dd5e01178569/250x250-000000-80-0-0.jpg",
    "show": "E.T., l’extra-terrestre",
-   "link": "https://www.deezer.com/track/4222884512"
+   "link": "https://www.deezer.com/track/4222884512",
+   "rank": 197303,
+   "difficulty": 3
   },
   {
    "id": 576431,
@@ -611,7 +703,9 @@
    "artistId": 39,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/120fb04f94eca09d46b10bc661eb3044/250x250-000000-80-0-0.jpg",
    "show": "Rocky III",
-   "link": "https://www.deezer.com/track/576431"
+   "link": "https://www.deezer.com/track/576431",
+   "rank": 886061,
+   "difficulty": 1
   },
   {
    "id": 691115,
@@ -624,7 +718,9 @@
    "artistId": 2639,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e06dfb492eb566e0301ccef38938c48d/250x250-000000-80-0-0.jpg",
    "show": "Blade Runner",
-   "link": "https://www.deezer.com/track/691115"
+   "link": "https://www.deezer.com/track/691115",
+   "rank": 493102,
+   "difficulty": 3
   },
   {
    "id": 62419007,
@@ -637,7 +733,9 @@
    "artistId": 3196,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3196804d85b70168b8c3502eaa078da4/250x250-000000-80-0-0.jpg",
    "show": "Flashdance",
-   "link": "https://www.deezer.com/track/62419007"
+   "link": "https://www.deezer.com/track/62419007",
+   "rank": 850884,
+   "difficulty": 1
   },
   {
    "id": 540168502,
@@ -650,7 +748,9 @@
    "artistId": 5825,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f9b54fb40bff8bc468725dd28ad4ea34/250x250-000000-80-0-0.jpg",
    "show": "Flashdance",
-   "link": "https://www.deezer.com/track/540168502"
+   "link": "https://www.deezer.com/track/540168502",
+   "rank": 863564,
+   "difficulty": 1
   },
   {
    "id": 1121658,
@@ -663,7 +763,9 @@
    "artistId": 13112,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f3c9cf2439cae8edf9fcbf45680166a8/250x250-000000-80-0-0.jpg",
    "show": "Scarface",
-   "link": "https://www.deezer.com/track/1121658"
+   "link": "https://www.deezer.com/track/1121658",
+   "rank": 607687,
+   "difficulty": 2
   },
   {
    "id": 969252,
@@ -676,7 +778,9 @@
    "artistId": 3553,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/323374149869a88154df83ec01412095/250x250-000000-80-0-0.jpg",
    "show": "S.O.S. Fantômes",
-   "link": "https://www.deezer.com/track/969252"
+   "link": "https://www.deezer.com/track/969252",
+   "rank": 690510,
+   "difficulty": 2
   },
   {
    "id": 80538212,
@@ -689,7 +793,9 @@
    "artistId": 8631,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6858b4c8274825fa0b95a6e420ff975d/250x250-000000-80-0-0.jpg",
    "show": "Le Flic de Beverly Hills",
-   "link": "https://www.deezer.com/track/80538212"
+   "link": "https://www.deezer.com/track/80538212",
+   "rank": 570285,
+   "difficulty": 2
   },
   {
    "id": 134012978,
@@ -702,7 +808,9 @@
    "artistId": 3855,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c943ad1a03efaa540c00f1cc8f3d00b2/250x250-000000-80-0-0.jpg",
    "show": "Footloose",
-   "link": "https://www.deezer.com/track/134012978"
+   "link": "https://www.deezer.com/track/134012978",
+   "rank": 868809,
+   "difficulty": 1
   },
   {
    "id": 374283061,
@@ -715,7 +823,9 @@
    "artistId": 1878,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/85eec086152fb01d873ccdb0810e2660/250x250-000000-80-0-0.jpg",
    "show": "Purple Rain",
-   "link": "https://www.deezer.com/track/374283061"
+   "link": "https://www.deezer.com/track/374283061",
+   "rank": 959429,
+   "difficulty": 1
   },
   {
    "id": 3518231,
@@ -728,7 +838,9 @@
    "artistId": 3673,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2bbfe301377aac327584a43c6326f48f/250x250-000000-80-0-0.jpg",
    "show": "L’Histoire sans fin",
-   "link": "https://www.deezer.com/track/3518231"
+   "link": "https://www.deezer.com/track/3518231",
+   "rank": 749963,
+   "difficulty": 1
   },
   {
    "id": 119871328,
@@ -741,7 +853,9 @@
    "artistId": 791,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97afd0f32d432cd5cebb2f35ea7f4111/250x250-000000-80-0-0.jpg",
    "show": "Retour vers le futur",
-   "link": "https://www.deezer.com/track/119871328"
+   "link": "https://www.deezer.com/track/119871328",
+   "rank": 401289,
+   "difficulty": 3
   },
   {
    "id": 3116046,
@@ -754,7 +868,9 @@
    "artistId": 248496042,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/841940c6a33078e46a419e90440705f5/250x250-000000-80-0-0.jpg",
    "show": "Retour vers le futur",
-   "link": "https://www.deezer.com/track/3116046"
+   "link": "https://www.deezer.com/track/3116046",
+   "rank": 799076,
+   "difficulty": 1
   },
   {
    "id": 3158150,
@@ -767,7 +883,9 @@
    "artistId": 2454,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3812923a39bce04d31754997bc98720e/250x250-000000-80-0-0.jpg",
    "show": "The Breakfast Club",
-   "link": "https://www.deezer.com/track/3158150"
+   "link": "https://www.deezer.com/track/3158150",
+   "rank": 806465,
+   "difficulty": 1
   },
   {
    "id": 7675055,
@@ -780,7 +898,9 @@
    "artistId": 171,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2f7a97ce7003fd69392a8db1ef136961/250x250-000000-80-0-0.jpg",
    "show": "Top Gun",
-   "link": "https://www.deezer.com/track/7675055"
+   "link": "https://www.deezer.com/track/7675055",
+   "rank": 833282,
+   "difficulty": 1
   },
   {
    "id": 7675051,
@@ -793,7 +913,9 @@
    "artistId": 3855,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c943ad1a03efaa540c00f1cc8f3d00b2/250x250-000000-80-0-0.jpg",
    "show": "Top Gun",
-   "link": "https://www.deezer.com/track/7675051"
+   "link": "https://www.deezer.com/track/7675051",
+   "rank": 731017,
+   "difficulty": 1
   },
   {
    "id": 136710424,
@@ -806,7 +928,9 @@
    "artistId": 227,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c56881b35334a76a4d764f6375a9b1ff/250x250-000000-80-0-0.jpg",
    "show": "Stand by Me",
-   "link": "https://www.deezer.com/track/136710424"
+   "link": "https://www.deezer.com/track/136710424",
+   "rank": 897978,
+   "difficulty": 1
   },
   {
    "id": 3360270,
@@ -819,7 +943,9 @@
    "artistId": 1536,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5c185197d4a6b59d44fa048dec47be24/250x250-000000-80-0-0.jpg",
    "show": "Mission",
-   "link": "https://www.deezer.com/track/3360270"
+   "link": "https://www.deezer.com/track/3360270",
+   "rank": 575621,
+   "difficulty": 2
   },
   {
    "id": 2847445,
@@ -832,7 +958,9 @@
    "artistId": 5708,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/feaa05a6d3016abb09a68f62c07eaecd/250x250-000000-80-0-0.jpg",
    "show": "Dirty Dancing",
-   "link": "https://www.deezer.com/track/2847445"
+   "link": "https://www.deezer.com/track/2847445",
+   "rank": 486250,
+   "difficulty": 3
   },
   {
    "id": 1103968,
@@ -845,7 +973,9 @@
    "artistId": 2883,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6e852a34822cb3b1b64e36db3f7086b4/250x250-000000-80-0-0.jpg",
    "show": "Bagdad Café",
-   "link": "https://www.deezer.com/track/1103968"
+   "link": "https://www.deezer.com/track/1103968",
+   "rank": 671040,
+   "difficulty": 2
   },
   {
    "id": 709829842,
@@ -858,7 +988,9 @@
    "artistId": 786,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f6bb10fff94d3e4530057b16129c95ac/250x250-000000-80-0-0.jpg",
    "show": "Le Grand Bleu",
-   "link": "https://www.deezer.com/track/709829842"
+   "link": "https://www.deezer.com/track/709829842",
+   "rank": 397678,
+   "difficulty": 3
   },
   {
    "id": 75643395,
@@ -871,7 +1003,9 @@
    "artistId": 1536,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5c185197d4a6b59d44fa048dec47be24/250x250-000000-80-0-0.jpg",
    "show": "Cinéma Paradiso",
-   "link": "https://www.deezer.com/track/75643395"
+   "link": "https://www.deezer.com/track/75643395",
+   "rank": 415796,
+   "difficulty": 3
   },
   {
    "id": 722927,
@@ -884,7 +1018,9 @@
    "artistId": 760,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4467396e65a48980b57d1ae0d049cee9/250x250-000000-80-0-0.jpg",
    "show": "Batman",
-   "link": "https://www.deezer.com/track/722927"
+   "link": "https://www.deezer.com/track/722927",
+   "rank": 462276,
+   "difficulty": 3
   },
   {
    "id": 78033230,
@@ -897,7 +1033,9 @@
    "artistId": 1892,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a05bdb2eed3a93309c518e7c89e362d0/250x250-000000-80-0-0.jpg",
    "show": "Pretty Woman",
-   "link": "https://www.deezer.com/track/78033230"
+   "link": "https://www.deezer.com/track/78033230",
+   "rank": 726083,
+   "difficulty": 1
   },
   {
    "id": 885544,
@@ -910,7 +1048,9 @@
    "artistId": 5852,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/33a1f7cffdd9990285e83bdb7b920495/250x250-000000-80-0-0.jpg",
    "show": "Ghost",
-   "link": "https://www.deezer.com/track/885544"
+   "link": "https://www.deezer.com/track/885544",
+   "rank": 754292,
+   "difficulty": 1
   },
   {
    "id": 110148762,
@@ -923,7 +1063,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Maman, j’ai raté l’avion !",
-   "link": "https://www.deezer.com/track/110148762"
+   "link": "https://www.deezer.com/track/110148762",
+   "rank": 696794,
+   "difficulty": 2
   },
   {
    "id": 1097358,
@@ -936,7 +1078,9 @@
    "artistId": 760,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4467396e65a48980b57d1ae0d049cee9/250x250-000000-80-0-0.jpg",
    "show": "Edward aux mains d’argent",
-   "link": "https://www.deezer.com/track/1097358"
+   "link": "https://www.deezer.com/track/1097358",
+   "rank": 582468,
+   "difficulty": 2
   },
   {
    "id": 142745594,
@@ -949,7 +1093,9 @@
    "artistId": 6140,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7d4c9c8bb3e6570a01daafd5682618d1/250x250-000000-80-0-0.jpg",
    "show": "Terminator 2 : Le Jugement dernier",
-   "link": "https://www.deezer.com/track/142745594"
+   "link": "https://www.deezer.com/track/142745594",
+   "rank": 451796,
+   "difficulty": 3
   },
   {
    "id": 7675403,
@@ -962,7 +1108,9 @@
    "artistId": 174,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7d7916383f536969db91430a2707d3c0/250x250-000000-80-0-0.jpg",
    "show": "Bodyguard",
-   "link": "https://www.deezer.com/track/7675403"
+   "link": "https://www.deezer.com/track/7675403",
+   "rank": 852352,
+   "difficulty": 1
   },
   {
    "id": 726810,
@@ -975,7 +1123,9 @@
    "artistId": 2639,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e06dfb492eb566e0301ccef38938c48d/250x250-000000-80-0-0.jpg",
    "show": "1492 : Christophe Colomb",
-   "link": "https://www.deezer.com/track/726810"
+   "link": "https://www.deezer.com/track/726810",
+   "rank": 782913,
+   "difficulty": 1
   },
   {
    "id": 61503281,
@@ -988,7 +1138,9 @@
    "artistId": 667,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d41d8cd98f00b204e9800998ecf8427e/250x250-000000-80-0-0.jpg",
    "show": "Le Dernier des Mohicans",
-   "link": "https://www.deezer.com/track/61503281"
+   "link": "https://www.deezer.com/track/61503281",
+   "rank": 545034,
+   "difficulty": 2
   },
   {
    "id": 1577612,
@@ -1001,7 +1153,9 @@
    "artistId": 4900,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a75b666e143c43fa5c7aff58a64e3033/250x250-000000-80-0-0.jpg",
    "show": "Reservoir Dogs",
-   "link": "https://www.deezer.com/track/1577612"
+   "link": "https://www.deezer.com/track/1577612",
+   "rank": 718680,
+   "difficulty": 1
   },
   {
    "id": 2296192,
@@ -1014,7 +1168,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Jurassic Park",
-   "link": "https://www.deezer.com/track/2296192"
+   "link": "https://www.deezer.com/track/2296192",
+   "rank": 635016,
+   "difficulty": 2
   },
   {
    "id": 6066638,
@@ -1027,7 +1183,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "La Liste de Schindler",
-   "link": "https://www.deezer.com/track/6066638"
+   "link": "https://www.deezer.com/track/6066638",
+   "rank": 615678,
+   "difficulty": 2
   },
   {
    "id": 3148811,
@@ -1040,7 +1198,9 @@
    "artistId": 2345,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4bf8455ecba1ddc92a4722a10bde0261/250x250-000000-80-0-0.jpg",
    "show": "Pulp Fiction",
-   "link": "https://www.deezer.com/track/3148811"
+   "link": "https://www.deezer.com/track/3148811",
+   "rank": 682677,
+   "difficulty": 2
   },
   {
    "id": 2689639,
@@ -1053,7 +1213,9 @@
    "artistId": 2833,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/640aee5b55b61120ea1bcaa1f2cfc216/250x250-000000-80-0-0.jpg",
    "show": "Pulp Fiction",
-   "link": "https://www.deezer.com/track/2689639"
+   "link": "https://www.deezer.com/track/2689639",
+   "rank": 644343,
+   "difficulty": 2
   },
   {
    "id": 17479922,
@@ -1066,7 +1228,9 @@
    "artistId": 791,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97afd0f32d432cd5cebb2f35ea7f4111/250x250-000000-80-0-0.jpg",
    "show": "Forrest Gump",
-   "link": "https://www.deezer.com/track/17479922"
+   "link": "https://www.deezer.com/track/17479922",
+   "rank": 548139,
+   "difficulty": 2
   },
   {
    "id": 530979521,
@@ -1079,7 +1243,9 @@
    "artistId": 368,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3fe55f971cd47cb0be73bbd71fe1be2f/250x250-000000-80-0-0.jpg",
    "show": "Léon",
-   "link": "https://www.deezer.com/track/530979521"
+   "link": "https://www.deezer.com/track/530979521",
+   "rank": 937726,
+   "difficulty": 1
   },
   {
    "id": 65442214,
@@ -1092,7 +1258,9 @@
    "artistId": 184,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9e5af1eb0e5389df202fe4ebd3c3fcaa/250x250-000000-80-0-0.jpg",
    "show": "Braveheart",
-   "link": "https://www.deezer.com/track/65442214"
+   "link": "https://www.deezer.com/track/65442214",
+   "rank": 563482,
+   "difficulty": 2
   },
   {
    "id": 876476,
@@ -1105,7 +1273,9 @@
    "artistId": 4694,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/734994339488a636936a6e994543c6b9/250x250-000000-80-0-0.jpg",
    "show": "Mission : Impossible",
-   "link": "https://www.deezer.com/track/876476"
+   "link": "https://www.deezer.com/track/876476",
+   "rank": 384697,
+   "difficulty": 3
   },
   {
    "id": 366455951,
@@ -1118,7 +1288,9 @@
    "artistId": 868,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6556dcaa03841f5cfa95cdefbd561cfe/250x250-000000-80-0-0.jpg",
    "show": "Trainspotting",
-   "link": "https://www.deezer.com/track/366455951"
+   "link": "https://www.deezer.com/track/366455951",
+   "rank": 705776,
+   "difficulty": 2
   },
   {
    "id": 82265248,
@@ -1131,7 +1303,9 @@
    "artistId": 276,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fffb479bc06970b3b9c8eb70f6fe40dd/250x250-000000-80-0-0.jpg",
    "show": "Trainspotting",
-   "link": "https://www.deezer.com/track/82265248"
+   "link": "https://www.deezer.com/track/82265248",
+   "rank": 766102,
+   "difficulty": 1
   },
   {
    "id": 14552280,
@@ -1144,7 +1318,9 @@
    "artistId": 198,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e3ae78e5c49ed42342513d5a248b9c4c/250x250-000000-80-0-0.jpg",
    "show": "Titanic",
-   "link": "https://www.deezer.com/track/14552280"
+   "link": "https://www.deezer.com/track/14552280",
+   "rank": 852618,
+   "difficulty": 1
   },
   {
    "id": 626417,
@@ -1157,7 +1333,9 @@
    "artistId": 745,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7754658e4932fec19e183aaba77b1b80/250x250-000000-80-0-0.jpg",
    "show": "Men in Black",
-   "link": "https://www.deezer.com/track/626417"
+   "link": "https://www.deezer.com/track/626417",
+   "rank": 692393,
+   "difficulty": 2
   },
   {
    "id": 707345202,
@@ -1170,7 +1348,9 @@
    "artistId": 786,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f6bb10fff94d3e4530057b16129c95ac/250x250-000000-80-0-0.jpg",
    "show": "Le Cinquième Élément",
-   "link": "https://www.deezer.com/track/707345202"
+   "link": "https://www.deezer.com/track/707345202",
+   "rank": 570775,
+   "difficulty": 2
   },
   {
    "id": 11554108,
@@ -1183,7 +1363,9 @@
    "artistId": 7415,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97e01758da4fde16f81b59c0b1241342/250x250-000000-80-0-0.jpg",
    "show": "La Vie est belle",
-   "link": "https://www.deezer.com/track/11554108"
+   "link": "https://www.deezer.com/track/11554108",
+   "rank": 431986,
+   "difficulty": 3
   },
   {
    "id": 624823,
@@ -1196,7 +1378,9 @@
    "artistId": 1005,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ccf17d65bed9b9809b556debb10fc3a3/250x250-000000-80-0-0.jpg",
    "show": "Armageddon",
-   "link": "https://www.deezer.com/track/624823"
+   "link": "https://www.deezer.com/track/624823",
+   "rank": 904734,
+   "difficulty": 1
   },
   {
    "id": 1152876,
@@ -1209,7 +1393,9 @@
    "artistId": 671,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c1d1e7f0defadb4566e59e8f19fcd45e/250x250-000000-80-0-0.jpg",
    "show": "Le Dîner de cons",
-   "link": "https://www.deezer.com/track/1152876"
+   "link": "https://www.deezer.com/track/1152876",
+   "rank": 632245,
+   "difficulty": 2
   },
   {
    "id": 3431049571,
@@ -1222,7 +1408,9 @@
    "artistId": 48,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b9c2f09d7fd9dc2fd0030048b897cdeb/250x250-000000-80-0-0.jpg",
    "show": "Taxi",
-   "link": "https://www.deezer.com/track/3431049571"
+   "link": "https://www.deezer.com/track/3431049571",
+   "rank": 242463,
+   "difficulty": 3
   },
   {
    "id": 15177271,
@@ -1235,7 +1423,9 @@
    "artistId": 113,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1550b258713b3a49cdde60de7757abf7/250x250-000000-80-0-0.jpg",
    "show": "Matrix",
-   "link": "https://www.deezer.com/track/15177271"
+   "link": "https://www.deezer.com/track/15177271",
+   "rank": 731592,
+   "difficulty": 1
   },
   {
    "id": 936899,
@@ -1248,7 +1438,9 @@
    "artistId": 652,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/521844a11b4e92f9ace7a6374c68ae7e/250x250-000000-80-0-0.jpg",
    "show": "Fight Club",
-   "link": "https://www.deezer.com/track/936899"
+   "link": "https://www.deezer.com/track/936899",
+   "rank": 935713,
+   "difficulty": 1
   },
   {
    "id": 493896712,
@@ -1261,7 +1453,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Star Wars : La Menace fantôme",
-   "link": "https://www.deezer.com/track/493896712"
+   "link": "https://www.deezer.com/track/493896712",
+   "rank": 608496,
+   "difficulty": 2
   },
   {
    "id": 949343362,
@@ -1274,7 +1468,9 @@
    "artistId": 76118,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8bdd6fd626011c38332b1e152d6920c4/250x250-000000-80-0-0.jpg",
    "show": "Gladiator",
-   "link": "https://www.deezer.com/track/949343362"
+   "link": "https://www.deezer.com/track/949343362",
+   "rank": 266560,
+   "difficulty": 3
   },
   {
    "id": 5416678,
@@ -1287,7 +1483,9 @@
    "artistId": 757,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fecdbea3e0c02ffdb0e1fe96bf899130/250x250-000000-80-0-0.jpg",
    "show": "Requiem for a Dream",
-   "link": "https://www.deezer.com/track/5416678"
+   "link": "https://www.deezer.com/track/5416678",
+   "rank": 620919,
+   "difficulty": 2
   },
   {
    "id": 66906841,
@@ -1300,7 +1498,9 @@
    "artistId": 79057,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6ec08f85438c7f41f7181ff1b413d3c3/250x250-000000-80-0-0.jpg",
    "show": "In the Mood for Love",
-   "link": "https://www.deezer.com/track/66906841"
+   "link": "https://www.deezer.com/track/66906841",
+   "rank": 629752,
+   "difficulty": 2
   },
   {
    "id": 549243582,
@@ -1313,7 +1513,9 @@
    "artistId": 655,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
    "show": "O’Brother",
-   "link": "https://www.deezer.com/track/549243582"
+   "link": "https://www.deezer.com/track/549243582",
+   "rank": 359205,
+   "difficulty": 3
   },
   {
    "id": 661779,
@@ -1326,7 +1528,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Harry Potter à l’école des sorciers",
-   "link": "https://www.deezer.com/track/661779"
+   "link": "https://www.deezer.com/track/661779",
+   "rank": 683555,
+   "difficulty": 2
   },
   {
    "id": 14628816,
@@ -1339,7 +1543,9 @@
    "artistId": 556,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b46a9342d1c66af7573f7ee787421b2f/250x250-000000-80-0-0.jpg",
    "show": "Le Seigneur des anneaux : La Communauté de l’anneau",
-   "link": "https://www.deezer.com/track/14628816"
+   "link": "https://www.deezer.com/track/14628816",
+   "rank": 609709,
+   "difficulty": 2
   },
   {
    "id": 1412033732,
@@ -1352,7 +1558,9 @@
    "artistId": 762,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5ea2f09e6a9c2c8dfc9800d0e4dc9e7c/250x250-000000-80-0-0.jpg",
    "show": "Le Fabuleux Destin d’Amélie Poulain",
-   "link": "https://www.deezer.com/track/1412033732"
+   "link": "https://www.deezer.com/track/1412033732",
+   "rank": 912686,
+   "difficulty": 1
   },
   {
    "id": 1412033722,
@@ -1365,7 +1573,9 @@
    "artistId": 762,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5ea2f09e6a9c2c8dfc9800d0e4dc9e7c/250x250-000000-80-0-0.jpg",
    "show": "Le Fabuleux Destin d’Amélie Poulain",
-   "link": "https://www.deezer.com/track/1412033722"
+   "link": "https://www.deezer.com/track/1412033722",
+   "rank": 754654,
+   "difficulty": 1
   },
   {
    "id": 2438245,
@@ -1378,7 +1588,9 @@
    "artistId": 116,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3ccd1f43e9ff3cfd2f7dda86419414e7/250x250-000000-80-0-0.jpg",
    "show": "Moulin Rouge!",
-   "link": "https://www.deezer.com/track/2438245"
+   "link": "https://www.deezer.com/track/2438245",
+   "rank": 782820,
+   "difficulty": 1
   },
   {
    "id": 83151634,
@@ -1391,7 +1603,9 @@
    "artistId": 1380,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/106d4ade4bcbb0d83afa810ebe0fb943/250x250-000000-80-0-0.jpg",
    "show": "Donnie Darko",
-   "link": "https://www.deezer.com/track/83151634"
+   "link": "https://www.deezer.com/track/83151634",
+   "rank": 794029,
+   "difficulty": 1
   },
   {
    "id": 1109731,
@@ -1404,7 +1618,9 @@
    "artistId": 13,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0f30bbd33a680030054af004d698d6ac/250x250-000000-80-0-0.jpg",
    "show": "8 Mile",
-   "link": "https://www.deezer.com/track/1109731"
+   "link": "https://www.deezer.com/track/1109731",
+   "rank": 980436,
+   "difficulty": 1
   },
   {
    "id": 1357589612,
@@ -1417,7 +1633,9 @@
    "artistId": 9491,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3de5be12ba0a775374e2139b467ef2ce/250x250-000000-80-0-0.jpg",
    "show": "Astérix et Obélix : Mission Cléopâtre",
-   "link": "https://www.deezer.com/track/1357589612"
+   "link": "https://www.deezer.com/track/1357589612",
+   "rank": 785555,
+   "difficulty": 1
   },
   {
    "id": 3117931,
@@ -1430,7 +1648,9 @@
    "artistId": 2791,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/223006c9f5e5d6de1cea6f965fd0c096/250x250-000000-80-0-0.jpg",
    "show": "Pirates des Caraïbes : La Malédiction du Black Pearl",
-   "link": "https://www.deezer.com/track/3117931"
+   "link": "https://www.deezer.com/track/3117931",
+   "rank": 727873,
+   "difficulty": 1
   },
   {
    "id": 1110233612,
@@ -1443,7 +1663,9 @@
    "artistId": 1032,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/deb7a7184dec3090ed1af205f692bb85/250x250-000000-80-0-0.jpg",
    "show": "Kill Bill : Volume 1",
-   "link": "https://www.deezer.com/track/1110233612"
+   "link": "https://www.deezer.com/track/1110233612",
+   "rank": 826138,
+   "difficulty": 1
   },
   {
    "id": 3093563,
@@ -1456,7 +1678,9 @@
    "artistId": 1545121,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/951cd2fc965225e9f37b0a67ad962e8e/250x250-000000-80-0-0.jpg",
    "show": "Kill Bill : Volume 1",
-   "link": "https://www.deezer.com/track/3093563"
+   "link": "https://www.deezer.com/track/3093563",
+   "rank": 574073,
+   "difficulty": 2
   },
   {
    "id": 2170355777,
@@ -1469,7 +1693,9 @@
    "artistId": 1075,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0327974b586377706e196200efe312a9/250x250-000000-80-0-0.jpg",
    "show": "Les Choristes",
-   "link": "https://www.deezer.com/track/2170355777"
+   "link": "https://www.deezer.com/track/2170355777",
+   "rank": 760930,
+   "difficulty": 1
   },
   {
    "id": 1578993,
@@ -1482,7 +1708,9 @@
    "artistId": 188312,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ed11e35314e2f1ce5e342822e74eab06/250x250-000000-80-0-0.jpg",
    "show": "Mamma Mia!",
-   "link": "https://www.deezer.com/track/1578993"
+   "link": "https://www.deezer.com/track/1578993",
+   "rank": 649986,
+   "difficulty": 2
   },
   {
    "id": 904628,
@@ -1495,7 +1723,9 @@
    "artistId": 1935,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bd0b9f7a3cf12e01bdcc26fa69673f7/250x250-000000-80-0-0.jpg",
    "show": "The Dark Knight : Le Chevalier noir",
-   "link": "https://www.deezer.com/track/904628"
+   "link": "https://www.deezer.com/track/904628",
+   "rank": 419909,
+   "difficulty": 3
   },
   {
    "id": 3183931071,
@@ -1508,7 +1738,9 @@
    "artistId": 491,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bd34315ef977a62a9e28c1ab19bb8ac4/250x250-000000-80-0-0.jpg",
    "show": "Slumdog Millionaire",
-   "link": "https://www.deezer.com/track/3183931071"
+   "link": "https://www.deezer.com/track/3183931071",
+   "rank": 23451,
+   "difficulty": 3
   },
   {
    "id": 2723257,
@@ -1521,7 +1753,9 @@
    "artistId": 10977,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/60dc1956a36a5e552384b4a32b0cbf9b/250x250-000000-80-0-0.jpg",
    "show": "Twilight, chapitre I : Fascination",
-   "link": "https://www.deezer.com/track/2723257"
+   "link": "https://www.deezer.com/track/2723257",
+   "rank": 742917,
+   "difficulty": 1
   },
   {
    "id": 4828165,
@@ -1534,7 +1768,9 @@
    "artistId": 13639,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ce47de4cfcba5dd8e0d092157716c426/250x250-000000-80-0-0.jpg",
    "show": "Avatar",
-   "link": "https://www.deezer.com/track/4828165"
+   "link": "https://www.deezer.com/track/4828165",
+   "rank": 504563,
+   "difficulty": 2
   },
   {
    "id": 6524423,
@@ -1547,7 +1783,9 @@
    "artistId": 1935,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bd0b9f7a3cf12e01bdcc26fa69673f7/250x250-000000-80-0-0.jpg",
    "show": "Inception",
-   "link": "https://www.deezer.com/track/6524423"
+   "link": "https://www.deezer.com/track/6524423",
+   "rank": 842142,
+   "difficulty": 1
   },
   {
    "id": 23712561,
@@ -1560,7 +1798,9 @@
    "artistId": 4331,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5aa391abaca4189309ca0087a2fed4e2/250x250-000000-80-0-0.jpg",
    "show": "Intouchables",
-   "link": "https://www.deezer.com/track/23712561"
+   "link": "https://www.deezer.com/track/23712561",
+   "rank": 852414,
+   "difficulty": 1
   },
   {
    "id": 64920072,
@@ -1573,7 +1813,9 @@
    "artistId": 13358,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/109f6a90627dbcf043def392d50b0c72/250x250-000000-80-0-0.jpg",
    "show": "Drive",
-   "link": "https://www.deezer.com/track/64920072"
+   "link": "https://www.deezer.com/track/64920072",
+   "rank": 902167,
+   "difficulty": 1
   },
   {
    "id": 82715364,
@@ -1586,7 +1828,9 @@
    "artistId": 75798,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e5fc443d2abc03b487234ba4de65a001/250x250-000000-80-0-0.jpg",
    "show": "Skyfall",
-   "link": "https://www.deezer.com/track/82715364"
+   "link": "https://www.deezer.com/track/82715364",
+   "rank": 954166,
+   "difficulty": 1
   },
   {
    "id": 17840804,
@@ -1599,7 +1843,9 @@
    "artistId": 791,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97afd0f32d432cd5cebb2f35ea7f4111/250x250-000000-80-0-0.jpg",
    "show": "Avengers",
-   "link": "https://www.deezer.com/track/17840804"
+   "link": "https://www.deezer.com/track/17840804",
+   "rank": 647096,
+   "difficulty": 2
   },
   {
    "id": 62953943,
@@ -1612,7 +1858,9 @@
    "artistId": 3163,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2416f5178b0bd9f018d1a514d42a2e82/250x250-000000-80-0-0.jpg",
    "show": "Django Unchained",
-   "link": "https://www.deezer.com/track/62953943"
+   "link": "https://www.deezer.com/track/62953943",
+   "rank": 583975,
+   "difficulty": 2
   },
   {
    "id": 1137370842,
@@ -1625,7 +1873,9 @@
    "artistId": 1935,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bd0b9f7a3cf12e01bdcc26fa69673f7/250x250-000000-80-0-0.jpg",
    "show": "Interstellar",
-   "link": "https://www.deezer.com/track/1137370842"
+   "link": "https://www.deezer.com/track/1137370842",
+   "rank": 870201,
+   "difficulty": 1
   },
   {
    "id": 3402413,
@@ -1638,7 +1888,9 @@
    "artistId": 6037,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/dcc56a0b75626c0a52f8a50a34a9a12d/250x250-000000-80-0-0.jpg",
    "show": "Les Gardiens de la Galaxie",
-   "link": "https://www.deezer.com/track/3402413"
+   "link": "https://www.deezer.com/track/3402413",
+   "rank": 754339,
+   "difficulty": 1
   },
   {
    "id": 392284592,
@@ -1651,7 +1903,9 @@
    "artistId": 71398,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d5c2ed435eb99a86314ad16e82548157/250x250-000000-80-0-0.jpg",
    "show": "Les Gardiens de la Galaxie",
-   "link": "https://www.deezer.com/track/392284592"
+   "link": "https://www.deezer.com/track/392284592",
+   "rank": 966860,
+   "difficulty": 1
   },
   {
    "id": 90379179,
@@ -1664,7 +1918,9 @@
    "artistId": 6005,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/098f48168ee513d11aa71d1ccc8babfe/250x250-000000-80-0-0.jpg",
    "show": "Hunger Games : La Révolte, partie 1",
-   "link": "https://www.deezer.com/track/90379179"
+   "link": "https://www.deezer.com/track/90379179",
+   "rank": 907733,
+   "difficulty": 1
   },
   {
    "id": 95813354,
@@ -1677,7 +1933,9 @@
    "artistId": 74804,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a1dc970ad2ad6afa42580c692b8a8a8d/250x250-000000-80-0-0.jpg",
    "show": "Fast & Furious 7",
-   "link": "https://www.deezer.com/track/95813354"
+   "link": "https://www.deezer.com/track/95813354",
+   "rank": 862019,
+   "difficulty": 1
   },
   {
    "id": 111780476,
@@ -1690,7 +1948,9 @@
    "artistId": 311820,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e3611824a11b28e07bc5a363c629dcb4/250x250-000000-80-0-0.jpg",
    "show": "Cinquante Nuances de Grey",
-   "link": "https://www.deezer.com/track/111780476"
+   "link": "https://www.deezer.com/track/111780476",
+   "rank": 811227,
+   "difficulty": 1
   },
   {
    "id": 142752812,
@@ -1703,7 +1963,9 @@
    "artistId": 6747671,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6877edaf48102d5568c760b3eefb3819/250x250-000000-80-0-0.jpg",
    "show": "La La Land",
-   "link": "https://www.deezer.com/track/142752812"
+   "link": "https://www.deezer.com/track/142752812",
+   "rank": 206197,
+   "difficulty": 3
   },
   {
    "id": 137727911,
@@ -1716,7 +1978,9 @@
    "artistId": 11516921,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
    "show": "La La Land",
-   "link": "https://www.deezer.com/track/137727911"
+   "link": "https://www.deezer.com/track/137727911",
+   "rank": 780590,
+   "difficulty": 1
   },
   {
    "id": 435175512,
@@ -1729,7 +1993,9 @@
    "artistId": 256269,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/802aa1513f2a855d79e778362078f4c7/250x250-000000-80-0-0.jpg",
    "show": "The Greatest Showman",
-   "link": "https://www.deezer.com/track/435175512"
+   "link": "https://www.deezer.com/track/435175512",
+   "rank": 773024,
+   "difficulty": 1
   },
   {
    "id": 435175452,
@@ -1742,7 +2008,9 @@
    "artistId": 169712,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/381ab3bd2bed3bed192b33a5a149e963/250x250-000000-80-0-0.jpg",
    "show": "The Greatest Showman",
-   "link": "https://www.deezer.com/track/435175452"
+   "link": "https://www.deezer.com/track/435175452",
+   "rank": 781121,
+   "difficulty": 1
   },
   {
    "id": 423589402,
@@ -1755,7 +2023,9 @@
    "artistId": 1999,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fcb3f42cddc90dd79a061d44aaa90c56/250x250-000000-80-0-0.jpg",
    "show": "Call Me by Your Name",
-   "link": "https://www.deezer.com/track/423589402"
+   "link": "https://www.deezer.com/track/423589402",
+   "rank": 867475,
+   "difficulty": 1
   },
   {
    "id": 385191371,
@@ -1768,7 +2038,9 @@
    "artistId": 126842,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d0c3f0643b3d82eee4844c28aaaf7ec3/250x250-000000-80-0-0.jpg",
    "show": "Baby Driver",
-   "link": "https://www.deezer.com/track/385191371"
+   "link": "https://www.deezer.com/track/385191371",
+   "rank": 461009,
+   "difficulty": 3
   },
   {
    "id": 561856742,
@@ -1781,7 +2053,9 @@
    "artistId": 75491,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7565262f7661b0d762621a8d69ba6f49/250x250-000000-80-0-0.jpg",
    "show": "A Star Is Born",
-   "link": "https://www.deezer.com/track/561856742"
+   "link": "https://www.deezer.com/track/561856742",
+   "rank": 968235,
+   "difficulty": 1
   },
   {
    "id": 446082632,
@@ -1794,7 +2068,9 @@
    "artistId": 525046,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/be0a7c550567f4af0ed202d7235b74d6/250x250-000000-80-0-0.jpg",
    "show": "Black Panther",
-   "link": "https://www.deezer.com/track/446082632"
+   "link": "https://www.deezer.com/track/446082632",
+   "rank": 896962,
+   "difficulty": 1
   },
   {
    "id": 4091937401,
@@ -1807,7 +2083,9 @@
    "artistId": 412,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/71eeb9e2eeb375df35a3c0654a5a01ab/250x250-000000-80-0-0.jpg",
    "show": "Bohemian Rhapsody",
-   "link": "https://www.deezer.com/track/4091937401"
+   "link": "https://www.deezer.com/track/4091937401",
+   "rank": 958949,
+   "difficulty": 1
   },
   {
    "id": 877873612,
@@ -1820,7 +2098,9 @@
    "artistId": 9635624,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8eab1a9a644889aabaca1e193e05f984/250x250-000000-80-0-0.jpg",
    "show": "Mourir peut attendre",
-   "link": "https://www.deezer.com/track/877873612"
+   "link": "https://www.deezer.com/track/877873612",
+   "rank": 857902,
+   "difficulty": 1
   },
   {
    "id": 1458338372,
@@ -1833,7 +2113,9 @@
    "artistId": 1935,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bd0b9f7a3cf12e01bdcc26fa69673f7/250x250-000000-80-0-0.jpg",
    "show": "Dune",
-   "link": "https://www.deezer.com/track/1458338372"
+   "link": "https://www.deezer.com/track/1458338372",
+   "rank": 501881,
+   "difficulty": 2
   },
   {
    "id": 1738831217,
@@ -1846,7 +2128,9 @@
    "artistId": 75491,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7565262f7661b0d762621a8d69ba6f49/250x250-000000-80-0-0.jpg",
    "show": "Top Gun : Maverick",
-   "link": "https://www.deezer.com/track/1738831217"
+   "link": "https://www.deezer.com/track/1738831217",
+   "rank": 822892,
+   "difficulty": 1
   },
   {
    "id": 13791941,
@@ -1859,7 +2143,9 @@
    "artistId": 415,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3ec5542ff520ee74e2befdaba32ef2ef/250x250-000000-80-0-0.jpg",
    "show": "The Batman",
-   "link": "https://www.deezer.com/track/13791941"
+   "link": "https://www.deezer.com/track/13791941",
+   "rank": 815212,
+   "difficulty": 1
   },
   {
    "id": 2299840635,
@@ -1872,7 +2158,9 @@
    "artistId": 8706544,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/877872aaf75694f11d53c318700ab2b5/250x250-000000-80-0-0.jpg",
    "show": "Barbie",
-   "link": "https://www.deezer.com/track/2299840635"
+   "link": "https://www.deezer.com/track/2299840635",
+   "rank": 854700,
+   "difficulty": 1
   },
   {
    "id": 2373296565,
@@ -1885,7 +2173,9 @@
    "artistId": 9635624,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8eab1a9a644889aabaca1e193e05f984/250x250-000000-80-0-0.jpg",
    "show": "Barbie",
-   "link": "https://www.deezer.com/track/2373296565"
+   "link": "https://www.deezer.com/track/2373296565",
+   "rank": 510144,
+   "difficulty": 2
   },
   {
    "id": 2364462315,
@@ -1898,7 +2188,9 @@
    "artistId": 4553724,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/70c6fb0d92d44244caf1897cdfccd8c3/250x250-000000-80-0-0.jpg",
    "show": "Oppenheimer",
-   "link": "https://www.deezer.com/track/2364462315"
+   "link": "https://www.deezer.com/track/2364462315",
+   "rank": 709806,
+   "difficulty": 2
   },
   {
    "id": 3100316061,
@@ -1911,7 +2203,9 @@
    "artistId": 6979963,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/330f2922b353634234eed75aad687c23/250x250-000000-80-0-0.jpg",
    "show": "Wicked",
-   "link": "https://www.deezer.com/track/3100316061"
+   "link": "https://www.deezer.com/track/3100316061",
+   "rank": 596565,
+   "difficulty": 2
   },
   {
    "id": 49634671,
@@ -1924,7 +2218,9 @@
    "artistId": 74330,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4906b5aa5cd7ea8e28dc662dd0801a1e/250x250-000000-80-0-0.jpg",
    "show": "Un homme et une femme",
-   "link": "https://www.deezer.com/track/49634671"
+   "link": "https://www.deezer.com/track/49634671",
+   "rank": 547370,
+   "difficulty": 2
   },
   {
    "id": 816091592,
@@ -1937,7 +2233,9 @@
    "artistId": 1536,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5c185197d4a6b59d44fa048dec47be24/250x250-000000-80-0-0.jpg",
    "show": "Le Clan des Siciliens",
-   "link": "https://www.deezer.com/track/816091592"
+   "link": "https://www.deezer.com/track/816091592",
+   "rank": 573865,
+   "difficulty": 2
   },
   {
    "id": 2485315,
@@ -1950,7 +2248,9 @@
    "artistId": 8347,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/59616cc0edf22e92971bd7036248b524/250x250-000000-80-0-0.jpg",
    "show": "Peau d’âne",
-   "link": "https://www.deezer.com/track/2485315"
+   "link": "https://www.deezer.com/track/2485315",
+   "rank": 361269,
+   "difficulty": 3
   },
   {
    "id": 137064200,
@@ -1963,7 +2263,9 @@
    "artistId": 67083,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c29aa20600a361ab8817a58eb00de74a/250x250-000000-80-0-0.jpg",
    "show": "Borsalino",
-   "link": "https://www.deezer.com/track/137064200"
+   "link": "https://www.deezer.com/track/137064200",
+   "rank": 308731,
+   "difficulty": 3
   },
   {
    "id": 1012513162,
@@ -1976,7 +2278,9 @@
    "artistId": 85287,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
    "show": "Les Bronzés",
-   "link": "https://www.deezer.com/track/1012513162"
+   "link": "https://www.deezer.com/track/1012513162",
+   "rank": 400943,
+   "difficulty": 3
   },
   {
    "id": 93235918,
@@ -1989,7 +2293,9 @@
    "artistId": 17238,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/34ccb359d7955bc448f866b92a38541f/250x250-000000-80-0-0.jpg",
    "show": "Diva",
-   "link": "https://www.deezer.com/track/93235918"
+   "link": "https://www.deezer.com/track/93235918",
+   "rank": 190325,
+   "difficulty": 3
   },
   {
    "id": 1720221,
@@ -2002,7 +2308,9 @@
    "artistId": 16549,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/da65d200aa2f0fe74a9862563aca3fe1/250x250-000000-80-0-0.jpg",
    "show": "Les Sous-doués en vacances",
-   "link": "https://www.deezer.com/track/1720221"
+   "link": "https://www.deezer.com/track/1720221",
+   "rank": 516339,
+   "difficulty": 2
   },
   {
    "id": 707339802,
@@ -2015,7 +2323,9 @@
    "artistId": 786,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f6bb10fff94d3e4530057b16129c95ac/250x250-000000-80-0-0.jpg",
    "show": "Subway",
-   "link": "https://www.deezer.com/track/707339802"
+   "link": "https://www.deezer.com/track/707339802",
+   "rank": 724296,
+   "difficulty": 1
   },
   {
    "id": 3508970291,
@@ -2028,7 +2338,9 @@
    "artistId": 110069072,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/129455c1e6d1e0e75687e18e3ec0ac50/250x250-000000-80-0-0.jpg",
    "show": "37°2 le matin",
-   "link": "https://www.deezer.com/track/3508970291"
+   "link": "https://www.deezer.com/track/3508970291",
+   "rank": 77493,
+   "difficulty": 3
   },
   {
    "id": 3034541941,
@@ -2041,7 +2353,9 @@
    "artistId": 14381,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/06e114b0214cd99f244c3b7e9e3fcf87/250x250-000000-80-0-0.jpg",
    "show": "Jean de Florette",
-   "link": "https://www.deezer.com/track/3034541941"
+   "link": "https://www.deezer.com/track/3034541941",
+   "rank": 439659,
+   "difficulty": 3
   },
   {
    "id": 93114824,
@@ -2054,7 +2368,9 @@
    "artistId": 17238,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/34ccb359d7955bc448f866b92a38541f/250x250-000000-80-0-0.jpg",
    "show": "La Gloire de mon père",
-   "link": "https://www.deezer.com/track/93114824"
+   "link": "https://www.deezer.com/track/93114824",
+   "rank": 184433,
+   "difficulty": 3
   },
   {
    "id": 1095648,
@@ -2067,7 +2383,9 @@
    "artistId": 114,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1a095ea779bdb234b7fefaadca5c8403/250x250-000000-80-0-0.jpg",
    "show": "Les Visiteurs",
-   "link": "https://www.deezer.com/track/1095648"
+   "link": "https://www.deezer.com/track/1095648",
+   "rank": 643757,
+   "difficulty": 2
   },
   {
    "id": 13212290,
@@ -2080,7 +2398,9 @@
    "artistId": 1002,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a75fea0dfa01c5fbff827074c8d29ea9/250x250-000000-80-0-0.jpg",
    "show": "La Haine",
-   "link": "https://www.deezer.com/track/13212290"
+   "link": "https://www.deezer.com/track/13212290",
+   "rank": 625656,
+   "difficulty": 2
   },
   {
    "id": 3820454041,
@@ -2093,7 +2413,9 @@
    "artistId": 1075,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0327974b586377706e196200efe312a9/250x250-000000-80-0-0.jpg",
    "show": "Les Rivières pourpres",
-   "link": "https://www.deezer.com/track/3820454041"
+   "link": "https://www.deezer.com/track/3820454041",
+   "rank": 172932,
+   "difficulty": 3
   },
   {
    "id": 139876103,
@@ -2106,7 +2428,9 @@
    "artistId": 1062,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f366f6a461de900af032ed05cb6e1750/250x250-000000-80-0-0.jpg",
    "show": "OSS 117 : Le Caire, nid d’espions",
-   "link": "https://www.deezer.com/track/139876103"
+   "link": "https://www.deezer.com/track/139876103",
+   "rank": 715314,
+   "difficulty": 1
   },
   {
    "id": 73693857,
@@ -2119,7 +2443,9 @@
    "artistId": 2908,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/242534322478decb42a2df37f712bbac/250x250-000000-80-0-0.jpg",
    "show": "La Môme",
-   "link": "https://www.deezer.com/track/73693857"
+   "link": "https://www.deezer.com/track/73693857",
+   "rank": 707973,
+   "difficulty": 2
   },
   {
    "id": 2788667292,
@@ -2132,7 +2458,9 @@
    "artistId": 153246,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/db9b993938cadcfb3d69fbec668739c1/250x250-000000-80-0-0.jpg",
    "show": "Bienvenue chez les Ch’tis",
-   "link": "https://www.deezer.com/track/2788667292"
+   "link": "https://www.deezer.com/track/2788667292",
+   "rank": 150137,
+   "difficulty": 3
   },
   {
    "id": 3260573441,
@@ -2145,7 +2473,9 @@
    "artistId": 4453455,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/865ee56718de5f1040afe57bcdb93f96/250x250-000000-80-0-0.jpg",
    "show": "La Famille Bélier",
-   "link": "https://www.deezer.com/track/3260573441"
+   "link": "https://www.deezer.com/track/3260573441",
+   "rank": 773524,
+   "difficulty": 1
   },
   {
    "id": 132199902,
@@ -2158,7 +2488,9 @@
    "artistId": 14129,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ac3a77c71955cb63d55a0a7c5344ed4d/250x250-000000-80-0-0.jpg",
    "show": "Les Sept Mercenaires",
-   "link": "https://www.deezer.com/track/132199902"
+   "link": "https://www.deezer.com/track/132199902",
+   "rank": 299329,
+   "difficulty": 3
   },
   {
    "id": 3141854111,
@@ -2171,7 +2503,9 @@
    "artistId": 282853,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e0c4a1b10e672f989757dad7b056b10b/250x250-000000-80-0-0.jpg",
    "show": "Diamants sur canapé",
-   "link": "https://www.deezer.com/track/3141854111"
+   "link": "https://www.deezer.com/track/3141854111",
+   "rank": 406138,
+   "difficulty": 3
   },
   {
    "id": 647479362,
@@ -2184,7 +2518,9 @@
    "artistId": 2901,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bb2270a73775817e418a1fb8e90bb56/250x250-000000-80-0-0.jpg",
    "show": "Docteur Jivago",
-   "link": "https://www.deezer.com/track/647479362"
+   "link": "https://www.deezer.com/track/647479362",
+   "rank": 107244,
+   "difficulty": 3
   },
   {
    "id": 1098104,
@@ -2197,7 +2533,9 @@
    "artistId": 15986,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/de89c5a14b23b6e11adb9ee3b352eebd/250x250-000000-80-0-0.jpg",
    "show": "Love Story",
-   "link": "https://www.deezer.com/track/1098104"
+   "link": "https://www.deezer.com/track/1098104",
+   "rank": 495331,
+   "difficulty": 3
   },
   {
    "id": 729599422,
@@ -2210,7 +2548,9 @@
    "artistId": 10793,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/41261532397c5063fb4fcd8e4c983386/250x250-000000-80-0-0.jpg",
    "show": "Cabaret",
-   "link": "https://www.deezer.com/track/729599422"
+   "link": "https://www.deezer.com/track/729599422",
+   "rank": 379028,
+   "difficulty": 3
   },
   {
    "id": 1097447,
@@ -2223,7 +2563,9 @@
    "artistId": 78604,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4a9f0b3b9071ded432d65f1e8c0cb437/250x250-000000-80-0-0.jpg",
    "show": "L’Arnaque",
-   "link": "https://www.deezer.com/track/1097447"
+   "link": "https://www.deezer.com/track/1097447",
+   "rank": 261353,
+   "difficulty": 3
   },
   {
    "id": 126368823,
@@ -2236,7 +2578,9 @@
    "artistId": 1446,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/870984f223d5311f04e7791732a9f366/250x250-000000-80-0-0.jpg",
    "show": "Vivre et laisser mourir",
-   "link": "https://www.deezer.com/track/126368823"
+   "link": "https://www.deezer.com/track/126368823",
+   "rank": 684191,
+   "difficulty": 2
   },
   {
    "id": 4208669692,
@@ -2249,7 +2593,9 @@
    "artistId": 2684,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bc5d7839353350cc449b13bd2b75d83c/250x250-000000-80-0-0.jpg",
    "show": "The Rocky Horror Picture Show",
-   "link": "https://www.deezer.com/track/4208669692"
+   "link": "https://www.deezer.com/track/4208669692",
+   "rank": 365287,
+   "difficulty": 3
   },
   {
    "id": 958971,
@@ -2262,7 +2608,9 @@
    "artistId": 2504,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/96f9787bf2b99401b08c132042c73399/250x250-000000-80-0-0.jpg",
    "show": "Taxi Driver",
-   "link": "https://www.deezer.com/track/958971"
+   "link": "https://www.deezer.com/track/958971",
+   "rank": 361688,
+   "difficulty": 3
   },
   {
    "id": 3169698,
@@ -2275,7 +2623,9 @@
    "artistId": 2910,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4cf85783c3283455df0b2e855ea531f6/250x250-000000-80-0-0.jpg",
    "show": "L’Espion qui m’aimait",
-   "link": "https://www.deezer.com/track/3169698"
+   "link": "https://www.deezer.com/track/3169698",
+   "rank": 516543,
+   "difficulty": 2
   },
   {
    "id": 967017,
@@ -2288,7 +2638,9 @@
    "artistId": 2666,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/36df45d597093bd3a6cde88c02a7c3df/250x250-000000-80-0-0.jpg",
    "show": "Hair",
-   "link": "https://www.deezer.com/track/967017"
+   "link": "https://www.deezer.com/track/967017",
+   "rank": 529024,
+   "difficulty": 2
   },
   {
    "id": 1169143302,
@@ -2301,7 +2653,9 @@
    "artistId": 6426,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/42836f6d78944da462e15b5d9c30df00/250x250-000000-80-0-0.jpg",
    "show": "Conan le Barbare",
-   "link": "https://www.deezer.com/track/1169143302"
+   "link": "https://www.deezer.com/track/1169143302",
+   "rank": 402751,
+   "difficulty": 3
   },
   {
    "id": 3156388,
@@ -2314,7 +2668,9 @@
    "artistId": 1866,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/78ac825bc7737623d8812c3f4598fa69/250x250-000000-80-0-0.jpg",
    "show": "Officier et Gentleman",
-   "link": "https://www.deezer.com/track/3156388"
+   "link": "https://www.deezer.com/track/3156388",
+   "rank": 727731,
+   "difficulty": 1
   },
   {
    "id": 647943832,
@@ -2327,7 +2683,9 @@
    "artistId": 5980,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/dd629cf90bc4f10b0144bfa2aab0331c/250x250-000000-80-0-0.jpg",
    "show": "Gremlins",
-   "link": "https://www.deezer.com/track/647943832"
+   "link": "https://www.deezer.com/track/647943832",
+   "rank": 335933,
+   "difficulty": 3
   },
   {
    "id": 14113314,
@@ -2340,7 +2698,9 @@
    "artistId": 183536,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fd475a0093d114f79f4f41f78a69bef5/250x250-000000-80-0-0.jpg",
    "show": "Karaté Kid",
-   "link": "https://www.deezer.com/track/14113314"
+   "link": "https://www.deezer.com/track/14113314",
+   "rank": 532922,
+   "difficulty": 2
   },
   {
    "id": 7398947,
@@ -2353,7 +2713,9 @@
    "artistId": 2025,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/be571d6d5dddf76f76db97dc077a3465/250x250-000000-80-0-0.jpg",
    "show": "Les Goonies",
-   "link": "https://www.deezer.com/track/7398947"
+   "link": "https://www.deezer.com/track/7398947",
+   "rank": 556161,
+   "difficulty": 2
   },
   {
    "id": 2044087327,
@@ -2366,7 +2728,9 @@
    "artistId": 84873,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a47079d7a2154c2752a690ad9b704908/250x250-000000-80-0-0.jpg",
    "show": "Out of Africa",
-   "link": "https://www.deezer.com/track/2044087327"
+   "link": "https://www.deezer.com/track/2044087327",
+   "rank": 13255,
+   "difficulty": 3
   },
   {
    "id": 3130429,
@@ -2379,7 +2743,9 @@
    "artistId": 596,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/26e42a1a8eee2426482b026471cbc317/250x250-000000-80-0-0.jpg",
    "show": "Dangereusement vôtre",
-   "link": "https://www.deezer.com/track/3130429"
+   "link": "https://www.deezer.com/track/3130429",
+   "rank": 713800,
+   "difficulty": 2
   },
   {
    "id": 4091934451,
@@ -2392,7 +2758,9 @@
    "artistId": 412,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/71eeb9e2eeb375df35a3c0654a5a01ab/250x250-000000-80-0-0.jpg",
    "show": "Highlander",
-   "link": "https://www.deezer.com/track/4091934451"
+   "link": "https://www.deezer.com/track/4091934451",
+   "rank": 658785,
+   "difficulty": 2
   },
   {
    "id": 4091936761,
@@ -2405,7 +2773,9 @@
    "artistId": 412,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/71eeb9e2eeb375df35a3c0654a5a01ab/250x250-000000-80-0-0.jpg",
    "show": "Highlander",
-   "link": "https://www.deezer.com/track/4091936761"
+   "link": "https://www.deezer.com/track/4091936761",
+   "rank": 738109,
+   "difficulty": 1
   },
   {
    "id": 125356030,
@@ -2418,7 +2788,9 @@
    "artistId": 68382,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b851ada2be988a5a7e1771104abf1f11/250x250-000000-80-0-0.jpg",
    "show": "Platoon",
-   "link": "https://www.deezer.com/track/125356030"
+   "link": "https://www.deezer.com/track/125356030",
+   "rank": 355005,
+   "difficulty": 3
   },
   {
    "id": 133578694,
@@ -2431,7 +2803,9 @@
    "artistId": 997,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8301a6a09a24f4bb35950c59717defa0/250x250-000000-80-0-0.jpg",
    "show": "Labyrinthe",
-   "link": "https://www.deezer.com/track/133578694"
+   "link": "https://www.deezer.com/track/133578694",
+   "rank": 437779,
+   "difficulty": 3
   },
   {
    "id": 1352236202,
@@ -2444,7 +2818,9 @@
    "artistId": 3353,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1ab059766fd9e23df9244c314d1edc99/250x250-000000-80-0-0.jpg",
    "show": "La Folle Journée de Ferris Bueller",
-   "link": "https://www.deezer.com/track/1352236202"
+   "link": "https://www.deezer.com/track/1352236202",
+   "rank": 224379,
+   "difficulty": 3
   },
   {
    "id": 906625,
@@ -2457,7 +2833,9 @@
    "artistId": 2337,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4183bdf530dc33a0c3d82af440bb6f8d/250x250-000000-80-0-0.jpg",
    "show": "Good Morning, Vietnam",
-   "link": "https://www.deezer.com/track/906625"
+   "link": "https://www.deezer.com/track/906625",
+   "rank": 842802,
+   "difficulty": 1
   },
   {
    "id": 7818900,
@@ -2470,7 +2848,9 @@
    "artistId": 11,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cac467bef484959b4ad503c4cb7ef83d/250x250-000000-80-0-0.jpg",
    "show": "Full Metal Jacket",
-   "link": "https://www.deezer.com/track/7818900"
+   "link": "https://www.deezer.com/track/7818900",
+   "rank": 884065,
+   "difficulty": 1
   },
   {
    "id": 889843032,
@@ -2483,7 +2863,9 @@
    "artistId": 6426,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/42836f6d78944da462e15b5d9c30df00/250x250-000000-80-0-0.jpg",
    "show": "RoboCop",
-   "link": "https://www.deezer.com/track/889843032"
+   "link": "https://www.deezer.com/track/889843032",
+   "rank": 204069,
+   "difficulty": 3
   },
   {
    "id": 3091987,
@@ -2496,7 +2878,9 @@
    "artistId": 2179,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/187f2292066289c42e3680348e5c1313/250x250-000000-80-0-0.jpg",
    "show": "Cocktail",
-   "link": "https://www.deezer.com/track/3091987"
+   "link": "https://www.deezer.com/track/3091987",
+   "rank": 721651,
+   "difficulty": 1
   },
   {
    "id": 4732998,
@@ -2509,7 +2893,9 @@
    "artistId": 1935,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bd0b9f7a3cf12e01bdcc26fa69673f7/250x250-000000-80-0-0.jpg",
    "show": "Rain Man",
-   "link": "https://www.deezer.com/track/4732998"
+   "link": "https://www.deezer.com/track/4732998",
+   "rank": 532690,
+   "difficulty": 2
   },
   {
    "id": 2112921527,
@@ -2522,7 +2908,9 @@
    "artistId": 2901,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bb2270a73775817e418a1fb8e90bb56/250x250-000000-80-0-0.jpg",
    "show": "Le Cercle des poètes disparus",
-   "link": "https://www.deezer.com/track/2112921527"
+   "link": "https://www.deezer.com/track/2112921527",
+   "rank": 324166,
+   "difficulty": 3
   },
   {
    "id": 518465872,
@@ -2535,7 +2923,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Indiana Jones et la Dernière Croisade",
-   "link": "https://www.deezer.com/track/518465872"
+   "link": "https://www.deezer.com/track/518465872",
+   "rank": 272398,
+   "difficulty": 3
   },
   {
    "id": 581575,
@@ -2548,7 +2938,9 @@
    "artistId": 2466,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9bef55f8c3711591cbfcdd148a94a11a/250x250-000000-80-0-0.jpg",
    "show": "Danse avec les loups",
-   "link": "https://www.deezer.com/track/581575"
+   "link": "https://www.deezer.com/track/581575",
+   "rank": 468148,
+   "difficulty": 3
   },
   {
    "id": 1182159,
@@ -2561,7 +2953,9 @@
    "artistId": 170,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b46a9b348d4cee93fabd6cd31a0c3952/250x250-000000-80-0-0.jpg",
    "show": "Robin des Bois, prince des voleurs",
-   "link": "https://www.deezer.com/track/1182159"
+   "link": "https://www.deezer.com/track/1182159",
+   "rank": 902554,
+   "difficulty": 1
   },
   {
    "id": 1614061072,
@@ -2574,7 +2968,9 @@
    "artistId": 156627812,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
    "show": "Sister Act",
-   "link": "https://www.deezer.com/track/1614061072"
+   "link": "https://www.deezer.com/track/1614061072",
+   "rank": 585045,
+   "difficulty": 2
   },
   {
    "id": 3358366,
@@ -2587,7 +2983,9 @@
    "artistId": 887,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/14088b32d6b2592016102c5629f0e58e/250x250-000000-80-0-0.jpg",
    "show": "La Leçon de piano",
-   "link": "https://www.deezer.com/track/3358366"
+   "link": "https://www.deezer.com/track/3358366",
+   "rank": 580440,
+   "difficulty": 2
   },
   {
    "id": 552942362,
@@ -2600,7 +2998,9 @@
    "artistId": 4762,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7003fc8e2a26471a8bf000b10eff8698/250x250-000000-80-0-0.jpg",
    "show": "Philadelphia",
-   "link": "https://www.deezer.com/track/552942362"
+   "link": "https://www.deezer.com/track/552942362",
+   "rank": 873530,
+   "difficulty": 1
   },
   {
    "id": 422232452,
@@ -2613,7 +3013,9 @@
    "artistId": 1935,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bd0b9f7a3cf12e01bdcc26fa69673f7/250x250-000000-80-0-0.jpg",
    "show": "True Romance",
-   "link": "https://www.deezer.com/track/422232452"
+   "link": "https://www.deezer.com/track/422232452",
+   "rank": 300207,
+   "difficulty": 3
   },
   {
    "id": 2963317,
@@ -2626,7 +3028,9 @@
    "artistId": 5646,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d9c947bdf448fc2173486b5d807857c9/250x250-000000-80-0-0.jpg",
    "show": "Quatre mariages et un enterrement",
-   "link": "https://www.deezer.com/track/2963317"
+   "link": "https://www.deezer.com/track/2963317",
+   "rank": 742607,
+   "difficulty": 1
   },
   {
    "id": 6640873,
@@ -2639,7 +3043,9 @@
    "artistId": 6492,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3bd6cfbbf523d7006d05af35dd575b3c/250x250-000000-80-0-0.jpg",
    "show": "The Mask",
-   "link": "https://www.deezer.com/track/6640873"
+   "link": "https://www.deezer.com/track/6640873",
+   "rank": 407716,
+   "difficulty": 3
   },
   {
    "id": 3147390,
@@ -2652,7 +3058,9 @@
    "artistId": 1454,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6dfabac67edec77d322a2d85be60d87a/250x250-000000-80-0-0.jpg",
    "show": "GoldenEye",
-   "link": "https://www.deezer.com/track/3147390"
+   "link": "https://www.deezer.com/track/3147390",
+   "rank": 622188,
+   "difficulty": 2
   },
   {
    "id": 1584416372,
@@ -2665,7 +3073,9 @@
    "artistId": 99,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0724e94c3a5dce2b270702cfbebc376a/250x250-000000-80-0-0.jpg",
    "show": "Esprits rebelles",
-   "link": "https://www.deezer.com/track/1584416372"
+   "link": "https://www.deezer.com/track/1584416372",
+   "rank": 968342,
+   "difficulty": 1
   },
   {
    "id": 730428,
@@ -2678,7 +3088,9 @@
    "artistId": 1444,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0fd8ddcc4b3391ab7b33c1cbe3e95a02/250x250-000000-80-0-0.jpg",
    "show": "Batman Forever",
-   "link": "https://www.deezer.com/track/730428"
+   "link": "https://www.deezer.com/track/730428",
+   "rank": 815689,
+   "difficulty": 1
   },
   {
    "id": 910474,
@@ -2691,7 +3103,9 @@
    "artistId": 1851,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ce0c2d785e7509b93c0e36b67cb6dc46/250x250-000000-80-0-0.jpg",
    "show": "Roméo + Juliette",
-   "link": "https://www.deezer.com/track/910474"
+   "link": "https://www.deezer.com/track/910474",
+   "rank": 866221,
+   "difficulty": 1
   },
   {
    "id": 135872772,
@@ -2704,7 +3118,9 @@
    "artistId": 9120,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c6aa8806f1c7ff1a21601221441e5f2d/250x250-000000-80-0-0.jpg",
    "show": "Space Jam",
-   "link": "https://www.deezer.com/track/135872772"
+   "link": "https://www.deezer.com/track/135872772",
+   "rank": 494457,
+   "difficulty": 3
   },
   {
    "id": 1758543017,
@@ -2717,7 +3133,9 @@
    "artistId": 10995,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c215931b79220c71da41be9927f527bb/250x250-000000-80-0-0.jpg",
    "show": "Rock",
-   "link": "https://www.deezer.com/track/1758543017"
+   "link": "https://www.deezer.com/track/1758543017",
+   "rank": 406464,
+   "difficulty": 3
   },
   {
    "id": 3104719,
@@ -2730,7 +3148,9 @@
    "artistId": 1866,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/78ac825bc7737623d8812c3f4598fa69/250x250-000000-80-0-0.jpg",
    "show": "The Full Monty",
-   "link": "https://www.deezer.com/track/3104719"
+   "link": "https://www.deezer.com/track/3104719",
+   "rank": 674665,
+   "difficulty": 2
   },
   {
    "id": 723393732,
@@ -2743,7 +3163,9 @@
    "artistId": 1023,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c5a2c8ade7878bfc9c2790b5a9a618d4/250x250-000000-80-0-0.jpg",
    "show": "Good Will Hunting",
-   "link": "https://www.deezer.com/track/723393732"
+   "link": "https://www.deezer.com/track/723393732",
+   "rank": 513341,
+   "difficulty": 2
   },
   {
    "id": 832854,
@@ -2756,7 +3178,9 @@
    "artistId": 7,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/52ab5f957bccfbea91d6c434c173a761/250x250-000000-80-0-0.jpg",
    "show": "Godzilla",
-   "link": "https://www.deezer.com/track/832854"
+   "link": "https://www.deezer.com/track/832854",
+   "rank": 532270,
+   "difficulty": 2
   },
   {
    "id": 1166571922,
@@ -2769,7 +3193,9 @@
    "artistId": 4726,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1019e1f7807d4e6b954fc246ad3aafa0/250x250-000000-80-0-0.jpg",
    "show": "The Truman Show",
-   "link": "https://www.deezer.com/track/1166571922"
+   "link": "https://www.deezer.com/track/1166571922",
+   "rank": 495832,
+   "difficulty": 3
   },
   {
    "id": 5079323,
@@ -2782,7 +3208,9 @@
    "artistId": 2733,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8a6f98e821449b75ee9cab0d8d5b73bd/250x250-000000-80-0-0.jpg",
    "show": "Coup de foudre à Notting Hill",
-   "link": "https://www.deezer.com/track/5079323"
+   "link": "https://www.deezer.com/track/5079323",
+   "rank": 709082,
+   "difficulty": 2
   },
   {
    "id": 1158692,
@@ -2795,7 +3223,9 @@
    "artistId": 2226,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/95e65922bab9d0841acdc3a3241ff989/250x250-000000-80-0-0.jpg",
    "show": "Coup de foudre à Notting Hill",
-   "link": "https://www.deezer.com/track/1158692"
+   "link": "https://www.deezer.com/track/1158692",
+   "rank": 666919,
+   "difficulty": 2
   },
   {
    "id": 561880852,
@@ -2808,7 +3238,9 @@
    "artistId": 2245,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/31715f74e43d74cbe628806f941aec29/250x250-000000-80-0-0.jpg",
    "show": "American Beauty",
-   "link": "https://www.deezer.com/track/561880852"
+   "link": "https://www.deezer.com/track/561880852",
+   "rank": 107139,
+   "difficulty": 3
   },
   {
    "id": 432946922,
@@ -2821,7 +3253,9 @@
    "artistId": 869,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/75f8103b1810e1f4bc70edb415b6cc39/250x250-000000-80-0-0.jpg",
    "show": "Sexe intentions",
-   "link": "https://www.deezer.com/track/432946922"
+   "link": "https://www.deezer.com/track/432946922",
+   "rank": 766921,
+   "difficulty": 1
   },
   {
    "id": 3152622,
@@ -2834,7 +3268,9 @@
    "artistId": 1729,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3d98a0b9039f2307c7ec91923846a467/250x250-000000-80-0-0.jpg",
    "show": "Snatch",
-   "link": "https://www.deezer.com/track/3152622"
+   "link": "https://www.deezer.com/track/3152622",
+   "rank": 869761,
+   "difficulty": 1
   },
   {
    "id": 63264914,
@@ -2847,7 +3283,9 @@
    "artistId": 1206,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/986052e5f5a60a89d132c7e6da81b861/250x250-000000-80-0-0.jpg",
    "show": "Billy Elliot",
-   "link": "https://www.deezer.com/track/63264914"
+   "link": "https://www.deezer.com/track/63264914",
+   "rank": 464204,
+   "difficulty": 3
   },
   {
    "id": 75779409,
@@ -2860,7 +3298,9 @@
    "artistId": 1624,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ffc7782e4c83d9ef01f050a7dfd31518/250x250-000000-80-0-0.jpg",
    "show": "Coyote Girls",
-   "link": "https://www.deezer.com/track/75779409"
+   "link": "https://www.deezer.com/track/75779409",
+   "rank": 721287,
+   "difficulty": 1
   },
   {
    "id": 3472539,
@@ -2873,7 +3313,9 @@
    "artistId": 1812,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/188f45c5624efec836d64195849c6561/250x250-000000-80-0-0.jpg",
    "show": "Le Journal de Bridget Jones",
-   "link": "https://www.deezer.com/track/3472539"
+   "link": "https://www.deezer.com/track/3472539",
+   "rank": 714008,
+   "difficulty": 2
   },
   {
    "id": 15220573,
@@ -2886,7 +3328,9 @@
    "artistId": 760,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4467396e65a48980b57d1ae0d049cee9/250x250-000000-80-0-0.jpg",
    "show": "Spider-Man",
-   "link": "https://www.deezer.com/track/15220573"
+   "link": "https://www.deezer.com/track/15220573",
+   "rank": 535167,
+   "difficulty": 2
   },
   {
    "id": 3866895,
@@ -2899,7 +3343,9 @@
    "artistId": 5711,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a1ed0925b2eaa17812b44c86d47a80c5/250x250-000000-80-0-0.jpg",
    "show": "Spider-Man",
-   "link": "https://www.deezer.com/track/3866895"
+   "link": "https://www.deezer.com/track/3866895",
+   "rank": 754004,
+   "difficulty": 1
   },
   {
    "id": 2228680,
@@ -2912,7 +3358,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Arrête-moi si tu peux",
-   "link": "https://www.deezer.com/track/2228680"
+   "link": "https://www.deezer.com/track/2228680",
+   "rank": 425135,
+   "difficulty": 3
   },
   {
    "id": 1540441292,
@@ -2925,7 +3373,9 @@
    "artistId": 143993,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/48797c73178d95791632a0d8a380b038/250x250-000000-80-0-0.jpg",
    "show": "Love Actually",
-   "link": "https://www.deezer.com/track/1540441292"
+   "link": "https://www.deezer.com/track/1540441292",
+   "rank": 821391,
+   "difficulty": 1
   },
   {
    "id": 2826054302,
@@ -2938,7 +3388,9 @@
    "artistId": 361688,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fb7ce194eab5e9749ec82e450863e4a2/250x250-000000-80-0-0.jpg",
    "show": "Rock Academy",
-   "link": "https://www.deezer.com/track/2826054302"
+   "link": "https://www.deezer.com/track/2826054302",
+   "rank": 348178,
+   "difficulty": 3
   },
   {
    "id": 725408,
@@ -2951,7 +3403,9 @@
    "artistId": 1804,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f6768645a19a5427a2cd5e3ddd2b853a/250x250-000000-80-0-0.jpg",
    "show": "Lost in Translation",
-   "link": "https://www.deezer.com/track/725408"
+   "link": "https://www.deezer.com/track/725408",
+   "rank": 537588,
+   "difficulty": 2
   },
   {
    "id": 678635,
@@ -2964,7 +3418,9 @@
    "artistId": 1148,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fa15274f9fd4122054de36a78d53ae1b/250x250-000000-80-0-0.jpg",
    "show": "Le Seigneur des anneaux : Le Retour du roi",
-   "link": "https://www.deezer.com/track/678635"
+   "link": "https://www.deezer.com/track/678635",
+   "rank": 540940,
+   "difficulty": 2
   },
   {
    "id": 1963922297,
@@ -2977,7 +3433,9 @@
    "artistId": 408,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f9671179c541bd92d6f93eb74861bd27/250x250-000000-80-0-0.jpg",
    "show": "Eternal Sunshine of the Spotless Mind",
-   "link": "https://www.deezer.com/track/1963922297"
+   "link": "https://www.deezer.com/track/1963922297",
+   "rank": 694080,
+   "difficulty": 2
   },
   {
    "id": 493836422,
@@ -2990,7 +3448,9 @@
    "artistId": 805,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b49e5d676823f4eb400e1f8b44b736/250x250-000000-80-0-0.jpg",
    "show": "Star Wars : La Revanche des Sith",
-   "link": "https://www.deezer.com/track/493836422"
+   "link": "https://www.deezer.com/track/493836422",
+   "rank": 500368,
+   "difficulty": 2
   },
   {
    "id": 2949927,
@@ -3003,7 +3463,9 @@
    "artistId": 426250,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1d0ca67b547772a5ba40fe9acef667a4/250x250-000000-80-0-0.jpg",
    "show": "Orgueil et Préjugés",
-   "link": "https://www.deezer.com/track/2949927"
+   "link": "https://www.deezer.com/track/2949927",
+   "rank": 582092,
+   "difficulty": 2
   },
   {
    "id": 584262412,
@@ -3016,7 +3478,9 @@
    "artistId": 8547,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/26d9de1c12774aed7c5bccddfa8cc113/250x250-000000-80-0-0.jpg",
    "show": "Casino Royale",
-   "link": "https://www.deezer.com/track/584262412"
+   "link": "https://www.deezer.com/track/584262412",
+   "rank": 681813,
+   "difficulty": 2
   },
   {
    "id": 2530164,
@@ -3029,7 +3493,9 @@
    "artistId": 5916,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f398bb31bd60162c8c1b14183301f866/250x250-000000-80-0-0.jpg",
    "show": "Fast & Furious : Tokyo Drift",
-   "link": "https://www.deezer.com/track/2530164"
+   "link": "https://www.deezer.com/track/2530164",
+   "rank": 761828,
+   "difficulty": 1
   },
   {
    "id": 4242714,
@@ -3042,7 +3508,9 @@
    "artistId": 5007,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f84667175d2c2d2978e9ae3edeba4a15/250x250-000000-80-0-0.jpg",
    "show": "High School Musical",
-   "link": "https://www.deezer.com/track/4242714"
+   "link": "https://www.deezer.com/track/4242714",
+   "rank": 615255,
+   "difficulty": 2
   },
   {
    "id": 3774685602,
@@ -3055,7 +3523,9 @@
    "artistId": 115382322,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/30235c45e3eb17ec5534c211fff03185/250x250-000000-80-0-0.jpg",
    "show": "High School Musical",
-   "link": "https://www.deezer.com/track/3774685602"
+   "link": "https://www.deezer.com/track/3774685602",
+   "rank": 182214,
+   "difficulty": 3
   },
   {
    "id": 407643972,
@@ -3068,7 +3538,9 @@
    "artistId": 17030,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f88ca2c5befaf3ae782f2f42e06f0cdb/250x250-000000-80-0-0.jpg",
    "show": "Into the Wild",
-   "link": "https://www.deezer.com/track/407643972"
+   "link": "https://www.deezer.com/track/407643972",
+   "rank": 713074,
+   "difficulty": 2
   },
   {
    "id": 140740479,
@@ -3081,7 +3553,9 @@
    "artistId": 2034,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ba98f22822b4ba1fc608c572830861e2/250x250-000000-80-0-0.jpg",
    "show": "Juno",
-   "link": "https://www.deezer.com/track/140740479"
+   "link": "https://www.deezer.com/track/140740479",
+   "rank": 560207,
+   "difficulty": 2
   },
   {
    "id": 676847,
@@ -3094,7 +3568,9 @@
    "artistId": 92,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4886905210739af3438990897bad3a98/250x250-000000-80-0-0.jpg",
    "show": "Transformers",
-   "link": "https://www.deezer.com/track/676847"
+   "link": "https://www.deezer.com/track/676847",
+   "rank": 923059,
+   "difficulty": 1
   },
   {
    "id": 92720046,
@@ -3107,7 +3583,9 @@
    "artistId": 115,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7dbc950be70f997ba0cd2b39de7f2aa7/250x250-000000-80-0-0.jpg",
    "show": "Iron Man",
-   "link": "https://www.deezer.com/track/92720046"
+   "link": "https://www.deezer.com/track/92720046",
+   "rank": 966294,
+   "difficulty": 1
   },
   {
    "id": 647652152,
@@ -3120,7 +3598,9 @@
    "artistId": 1654,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f4e5b1135a21abb98f669cc9dca78e94/250x250-000000-80-0-0.jpg",
    "show": "Gran Torino",
-   "link": "https://www.deezer.com/track/647652152"
+   "link": "https://www.deezer.com/track/647652152",
+   "rank": 397101,
+   "difficulty": 3
   },
   {
    "id": 4162078,
@@ -3133,7 +3613,9 @@
    "artistId": 64333,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/874be1584f9f2dd969bb8cce97916f37/250x250-000000-80-0-0.jpg",
    "show": "Very Bad Trip",
-   "link": "https://www.deezer.com/track/4162078"
+   "link": "https://www.deezer.com/track/4162078",
+   "rank": 899527,
+   "difficulty": 1
   },
   {
    "id": 647838712,
@@ -3146,7 +3628,9 @@
    "artistId": 1935,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bd0b9f7a3cf12e01bdcc26fa69673f7/250x250-000000-80-0-0.jpg",
    "show": "Sherlock Holmes",
-   "link": "https://www.deezer.com/track/647838712"
+   "link": "https://www.deezer.com/track/647838712",
+   "rank": 541569,
+   "difficulty": 2
   },
   {
    "id": 1173629952,
@@ -3159,7 +3643,9 @@
    "artistId": 27,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/638e69b9caaf9f9f3f8826febea7b543/250x250-000000-80-0-0.jpg",
    "show": "Tron : L’Héritage",
-   "link": "https://www.deezer.com/track/1173629952"
+   "link": "https://www.deezer.com/track/1173629952",
+   "rank": 536337,
+   "difficulty": 2
   },
   {
    "id": 57428311,
@@ -3172,7 +3658,9 @@
    "artistId": 1539961,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ff647894b27ca00f87f6b95dc863b7d3/250x250-000000-80-0-0.jpg",
    "show": "The Social Network",
-   "link": "https://www.deezer.com/track/57428311"
+   "link": "https://www.deezer.com/track/57428311",
+   "rank": 401664,
+   "difficulty": 3
   },
   {
    "id": 66660698,
@@ -3185,7 +3673,9 @@
    "artistId": 1424821,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8994d3be1a59a72f887f1f8afd2d4c6c/250x250-000000-80-0-0.jpg",
    "show": "Gatsby le Magnifique",
-   "link": "https://www.deezer.com/track/66660698"
+   "link": "https://www.deezer.com/track/66660698",
+   "rank": 961837,
+   "difficulty": 1
   },
   {
    "id": 74929085,
@@ -3198,7 +3688,9 @@
    "artistId": 9183,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9800e098f247b7fe63b92c742196d418/250x250-000000-80-0-0.jpg",
    "show": "The Grand Budapest Hotel",
-   "link": "https://www.deezer.com/track/74929085"
+   "link": "https://www.deezer.com/track/74929085",
+   "rank": 423806,
+   "difficulty": 3
   },
   {
    "id": 1398706592,
@@ -3211,7 +3703,9 @@
    "artistId": 1639998,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/04823b6127d3edea537e189843edba52/250x250-000000-80-0-0.jpg",
    "show": "Whiplash",
-   "link": "https://www.deezer.com/track/1398706592"
+   "link": "https://www.deezer.com/track/1398706592",
+   "rank": 573332,
+   "difficulty": 2
   },
   {
    "id": 107900036,
@@ -3224,7 +3718,9 @@
    "artistId": 1097709,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/df9a62e39aabc1977f3b0bb85998bba8/250x250-000000-80-0-0.jpg",
    "show": "007 Spectre",
-   "link": "https://www.deezer.com/track/107900036"
+   "link": "https://www.deezer.com/track/107900036",
+   "rank": 765133,
+   "difficulty": 1
   },
   {
    "id": 647296272,
@@ -3237,7 +3733,9 @@
    "artistId": 2152,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/53fbfe6c30bf09ac18e3faa9284390cf/250x250-000000-80-0-0.jpg",
    "show": "Mad Max : Fury Road",
-   "link": "https://www.deezer.com/track/647296272"
+   "link": "https://www.deezer.com/track/647296272",
+   "rank": 412857,
+   "difficulty": 3
   },
   {
    "id": 126884459,
@@ -3250,7 +3748,9 @@
    "artistId": 647650,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2e6d4d494a7b7b2c4bea2ccefad368f5/250x250-000000-80-0-0.jpg",
    "show": "Suicide Squad",
-   "link": "https://www.deezer.com/track/126884459"
+   "link": "https://www.deezer.com/track/126884459",
+   "rank": 898592,
+   "difficulty": 1
   },
   {
    "id": 1142460,
@@ -3263,7 +3763,9 @@
    "artistId": 267,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6c9736b65a2a759dda59b6bba2329a62/250x250-000000-80-0-0.jpg",
    "show": "Deadpool",
-   "link": "https://www.deezer.com/track/1142460"
+   "link": "https://www.deezer.com/track/1142460",
+   "rank": 770209,
+   "difficulty": 1
   },
   {
    "id": 647300792,
@@ -3276,7 +3778,9 @@
    "artistId": 1935,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bd0b9f7a3cf12e01bdcc26fa69673f7/250x250-000000-80-0-0.jpg",
    "show": "Wonder Woman",
-   "link": "https://www.deezer.com/track/647300792"
+   "link": "https://www.deezer.com/track/647300792",
+   "rank": 367900,
+   "difficulty": 3
   },
   {
    "id": 669424052,
@@ -3289,7 +3793,9 @@
    "artistId": 791,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97afd0f32d432cd5cebb2f35ea7f4111/250x250-000000-80-0-0.jpg",
    "show": "Avengers : Endgame",
-   "link": "https://www.deezer.com/track/669424052"
+   "link": "https://www.deezer.com/track/669424052",
+   "rank": 559583,
+   "difficulty": 2
   },
   {
    "id": 767121772,
@@ -3302,7 +3808,9 @@
    "artistId": 5962324,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ced03473672472fee6d92570180644ad/250x250-000000-80-0-0.jpg",
    "show": "Joker",
-   "link": "https://www.deezer.com/track/767121772"
+   "link": "https://www.deezer.com/track/767121772",
+   "rank": 492729,
+   "difficulty": 3
   },
   {
    "id": 1130197962,
@@ -3315,7 +3823,9 @@
    "artistId": 4553724,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/70c6fb0d92d44244caf1897cdfccd8c3/250x250-000000-80-0-0.jpg",
    "show": "Tenet",
-   "link": "https://www.deezer.com/track/1130197962"
+   "link": "https://www.deezer.com/track/1130197962",
+   "rank": 387004,
+   "difficulty": 3
   },
   {
    "id": 2048083767,
@@ -3328,7 +3838,9 @@
    "artistId": 6747671,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6877edaf48102d5568c760b3eefb3819/250x250-000000-80-0-0.jpg",
    "show": "Babylon",
-   "link": "https://www.deezer.com/track/2048083767"
+   "link": "https://www.deezer.com/track/2048083767",
+   "rank": 471054,
+   "difficulty": 3
   },
   {
    "id": 4090002321,
@@ -3341,7 +3853,9 @@
    "artistId": 1256645,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/450fa8ffeee24e3d6d0ae71b4d26a773/250x250-000000-80-0-0.jpg",
    "show": "Everything Everywhere All at Once",
-   "link": "https://www.deezer.com/track/4090002321"
+   "link": "https://www.deezer.com/track/4090002321",
+   "rank": 315417,
+   "difficulty": 3
   },
   {
    "id": 2563710462,
@@ -3354,7 +3868,9 @@
    "artistId": 246484382,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d0126618bffffd606e2d7f9cd8cdd26d/250x250-000000-80-0-0.jpg",
    "show": "Wonka",
-   "link": "https://www.deezer.com/track/2563710462"
+   "link": "https://www.deezer.com/track/2563710462",
+   "rank": 532752,
+   "difficulty": 2
   },
   {
    "id": 2670920782,
@@ -3367,7 +3883,9 @@
    "artistId": 1935,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1bd0b9f7a3cf12e01bdcc26fa69673f7/250x250-000000-80-0-0.jpg",
    "show": "Dune : Deuxième Partie",
-   "link": "https://www.deezer.com/track/2670920782"
+   "link": "https://www.deezer.com/track/2670920782",
+   "rank": 653604,
+   "difficulty": 2
   },
   {
    "id": 632447,
@@ -3380,7 +3898,9 @@
    "artistId": 520,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4ad352243d4fb2b06f24e8f292c6b1e5/250x250-000000-80-0-0.jpg",
    "show": "Deadpool & Wolverine",
-   "link": "https://www.deezer.com/track/632447"
+   "link": "https://www.deezer.com/track/632447",
+   "rank": 851923,
+   "difficulty": 1
   },
   {
    "id": 17000045,
@@ -3393,7 +3913,9 @@
    "artistId": 184,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9e5af1eb0e5389df202fe4ebd3c3fcaa/250x250-000000-80-0-0.jpg",
    "show": "Titanic",
-   "link": "https://www.deezer.com/track/17000045"
+   "link": "https://www.deezer.com/track/17000045",
+   "rank": 525224,
+   "difficulty": 2
   },
   {
    "id": 13128241,
@@ -3406,7 +3928,9 @@
    "artistId": 5257,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ef24ff85a2b678cf22c84fb93e31ef2a/250x250-000000-80-0-0.jpg",
    "show": "Dirty Dancing",
-   "link": "https://www.deezer.com/track/13128241"
+   "link": "https://www.deezer.com/track/13128241",
+   "rank": 819683,
+   "difficulty": 1
   },
   {
    "id": 7675404,
@@ -3419,7 +3943,9 @@
    "artistId": 174,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7d7916383f536969db91430a2707d3c0/250x250-000000-80-0-0.jpg",
    "show": "Bodyguard",
-   "link": "https://www.deezer.com/track/7675404"
+   "link": "https://www.deezer.com/track/7675404",
+   "rank": 827825,
+   "difficulty": 1
   },
   {
    "id": 2689636,
@@ -3432,7 +3958,9 @@
    "artistId": 2833,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/640aee5b55b61120ea1bcaa1f2cfc216/250x250-000000-80-0-0.jpg",
    "show": "Retour vers le futur",
-   "link": "https://www.deezer.com/track/2689636"
+   "link": "https://www.deezer.com/track/2689636",
+   "rank": 609525,
+   "difficulty": 2
   },
   {
    "id": 965003642,
@@ -3445,7 +3973,9 @@
    "artistId": 1472,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/95505b5f6cdb2c296973db89811e8c22/250x250-000000-80-0-0.jpg",
    "show": "Moulin Rouge!",
-   "link": "https://www.deezer.com/track/965003642"
+   "link": "https://www.deezer.com/track/965003642",
+   "rank": 208843,
+   "difficulty": 3
   },
   {
    "id": 1578992,
@@ -3458,7 +3988,9 @@
    "artistId": 188312,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ed11e35314e2f1ce5e342822e74eab06/250x250-000000-80-0-0.jpg",
    "show": "Mamma Mia!",
-   "link": "https://www.deezer.com/track/1578992"
+   "link": "https://www.deezer.com/track/1578992",
+   "rank": 652304,
+   "difficulty": 2
   },
   {
    "id": 4092312801,
@@ -3471,7 +4003,9 @@
    "artistId": 412,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/71eeb9e2eeb375df35a3c0654a5a01ab/250x250-000000-80-0-0.jpg",
    "show": "Bohemian Rhapsody",
-   "link": "https://www.deezer.com/track/4092312801"
+   "link": "https://www.deezer.com/track/4092312801",
+   "rank": 851674,
+   "difficulty": 1
   },
   {
    "id": 561856792,
@@ -3484,7 +4018,9 @@
    "artistId": 75491,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7565262f7661b0d762621a8d69ba6f49/250x250-000000-80-0-0.jpg",
    "show": "A Star Is Born",
-   "link": "https://www.deezer.com/track/561856792"
+   "link": "https://www.deezer.com/track/561856792",
+   "rank": 950944,
+   "difficulty": 1
   },
   {
    "id": 2373296535,
@@ -3497,7 +4033,9 @@
    "artistId": 8656514,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e689c7c52873793dd1c817fb3d32b182/250x250-000000-80-0-0.jpg",
    "show": "Barbie",
-   "link": "https://www.deezer.com/track/2373296535"
+   "link": "https://www.deezer.com/track/2373296535",
+   "rank": 568733,
+   "difficulty": 2
   },
   {
    "id": 1386411742,
@@ -3510,7 +4048,9 @@
    "artistId": 4331,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5aa391abaca4189309ca0087a2fed4e2/250x250-000000-80-0-0.jpg",
    "show": "Intouchables",
-   "link": "https://www.deezer.com/track/1386411742"
+   "link": "https://www.deezer.com/track/1386411742",
+   "rank": 811645,
+   "difficulty": 1
   },
   {
    "id": 3055961,
@@ -3523,7 +4063,9 @@
    "artistId": 76118,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8bdd6fd626011c38332b1e152d6920c4/250x250-000000-80-0-0.jpg",
    "show": "Gladiator",
-   "link": "https://www.deezer.com/track/3055961"
+   "link": "https://www.deezer.com/track/3055961",
+   "rank": 563304,
+   "difficulty": 2
   },
   {
    "id": 4363308071,
@@ -3536,7 +4078,9 @@
    "artistId": 451479,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/87ad888ca150404ef567260eb3f7f387/250x250-000000-80-0-0.jpg",
    "show": "Police Academy",
-   "link": "https://www.deezer.com/track/4363308071"
+   "link": "https://www.deezer.com/track/4363308071",
+   "rank": 53393,
+   "difficulty": 3
   },
   {
    "id": 4363308171,
@@ -3549,7 +4093,9 @@
    "artistId": 760,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4467396e65a48980b57d1ae0d049cee9/250x250-000000-80-0-0.jpg",
    "show": "Beetlejuice",
-   "link": "https://www.deezer.com/track/4363308171"
+   "link": "https://www.deezer.com/track/4363308171",
+   "rank": 46987,
+   "difficulty": 3
   },
   {
    "id": 4363308221,
@@ -3562,7 +4108,9 @@
    "artistId": 10484,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3a93527b09a539e9b78a190dc26aeff2/250x250-000000-80-0-0.jpg",
    "show": "Mortal Kombat",
-   "link": "https://www.deezer.com/track/4363308221"
+   "link": "https://www.deezer.com/track/4363308221",
+   "rank": 25887,
+   "difficulty": 3
   }
  ]
 }
