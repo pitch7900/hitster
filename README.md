@@ -10,7 +10,7 @@ Stack : Node 22 (alpine), Express 4, `ws`. Aucune étape de build front. Seules 
 
 ### Prod (derrière Traefik)
 
-`docker-compose.yml` : réseau externe `traefik-proxy`, TLS (`certresolver=le`) et SSO (`global-auth@docker`) gérés par Traefik, aucun port publié. Un second routeur `hitster-guest`, sans SSO, n'expose que les chemins des invités (voir [Invités](#invités-liens-dinvitation)). Site : https://hitster.dev.homeip.fr
+`docker-compose.yml` : réseau externe `traefik-proxy`, TLS (`certresolver=le`) et SSO (`global-auth@docker`) gérés par Traefik, aucun port publié. Un second routeur `hitster-guest`, sans SSO, n'expose que les chemins des invités (voir [Invités](#invités-liens-dinvitation)). Site : <https://hitster.dev.homeip.fr>
 
 ```bash
 docker compose up -d --build
@@ -57,7 +57,7 @@ Un joueur qui atteint 10 cartes gagne (fin de partie au tour suivant). L'achat d
 
 ## Architecture
 
-```
+```text
 server.js            Serveur unique : HTTP (statique, /health, /audio, /cover, /artist) + WebSocket /ws + logique de jeu
 lib/sources.js       Accès Deezer : chargement des playlists, résolution d'un titre (id, extrait, pochette, année)
 lib/cache.js         Cache disque (métadonnées, mp3, pochettes, photos d'artistes, listes)
@@ -170,7 +170,7 @@ Les horodatages (`deadline`, `nextAt`) sont en horloge serveur ; le client calcu
 Endpoints `/ws` (derrière le SSO Traefik) et `/ws-guest?room=<code>&t=<jeton>` (invités), messages JSON `{ t: <action>, ... }`. Le serveur répond par `{t:'state', s}` (à tous les joueurs après chaque action), `{t:'error', msg, fatal?}` (à l'émetteur) ou `{t:'wait', code}` (arrivant en attente de la fin du tour : il ne reçoit pas de `state` avant son admission, et ne peut envoyer que `leave`).
 
 | Action (`t`) | Paramètres | Qui / quand | Effet |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `create` | `name` | joueur authentifié (`/ws` uniquement ; refusé sur `/ws-guest`) | crée la salle, le joueur devient hôte, charge la playlist par défaut |
 | `join` | `code`, `name` | lobby, ou partie en cours (pas terminée, pas pendant le décompte de départ) | au lobby : ajoute le joueur. En cours de partie : réponse `{t:'wait', code}`, le joueur rejoint à la fin du tour (admission immédiate si on est déjà en `reveal`) |
 | `resume` | `games` (`[{code, playerId}]`) | accueil, utilisateur authentifié (ignoré pour un invité) | répond `{t:'games', list}` : parmi ces parties, celles en cours (ni lobby ni terminée) où ce joueur existe et est hors ligne (`code`, `playerId`, `phase`, `players`, `online`, `host`, `name`) |
@@ -196,7 +196,7 @@ Routes HTTP : `GET /health` (`ok`), `GET /join/:code/:jeton` (page d'invitation 
 
 ## Machine à états et minuteries
 
-```
+```text
 lobby ──start──▶ placing ──place──▶ challenge ──(révélation auto / forcée)──▶ reveal ──(next / auto 5 s)──▶ placing …
                     │ skip (nouvelle carte, reste en placing)                    │ buy peut terminer la partie
                     └────────────────────────────────────────────────────────────┴──▶ over ──restart──▶ lobby
@@ -287,7 +287,7 @@ Scripts (Node 20+) :
 
 Dossier `CACHE_DIR` (`/cache` dans Docker, monté depuis `HITSTER_CACHE`) ; sans dossier inscriptible le jeu fonctionne sans cache (URL Deezer directes).
 
-```
+```text
 /cache/audio/<deezerId>.mp3     extrait de 30 s
 /cache/covers/<deezerId>.jpg    pochette
 /cache/artists/<artistId>.jpg   photo d'artiste (téléchargée une fois, servie par /artist/<id>.jpg)
