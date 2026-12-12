@@ -135,7 +135,6 @@ body.my-turn .bottom-bar { background: linear-gradient(to top, rgba(9, 31, 21, .
 .mystery-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
 .mystery-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .76rem; }
 .mystery-lbl { color: var(--muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mystery-time { flex: none; color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; opacity: .88; }
 .bar { height: 7px; background: rgba(255, 255, 255, .1); border-radius: 999px; overflow: hidden; }
 .bar > i {
   display: block;
@@ -201,7 +200,6 @@ body.my-turn .bottom-bar { background: linear-gradient(to top, rgba(9, 31, 21, .
 .tl-who-name { font-size: .95rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tl-who-name b { color: var(--accent2); font-weight: 800; }
 .tl-who-name .you { color: var(--muted); font-size: .78rem; font-weight: 600; }
-.tl-who-sub { font-size: .72rem; color: var(--muted); font-weight: 600; margin-top: 1px; }
 .tl-badges { display: flex; align-items: center; gap: 5px; flex: none; }
 
 /* Pilules de statistiques (jetons / cartes) partagées jeu + classement */
@@ -404,7 +402,7 @@ body.my-turn .bottom-bar { background: linear-gradient(to top, rgba(9, 31, 21, .
 
 /* ---- Classement dépliable et animations ---- */
 .scoreboard .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.scoreboard .card-head h2 { margin: 0; font-size: .95rem; font-weight: 800; color: var(--text); }
+.scoreboard .card-head h2 { margin: 0; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .11em; color: var(--muted); }
 .goal-pill {
   font-size: .74rem;
   font-weight: 800;

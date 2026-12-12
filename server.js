@@ -203,6 +203,7 @@ function viewFor(room, pid) {
       seq: room.cur.seq, preview: room.cur.card.preview, slot: room.cur.slot,
       challenges: room.cur.challenges, artistAnswered: !!room.cur.artistGuess,
       passes: room.cur.passes, now: Date.now(),
+      startedAt: room.cur.startedAt, clipMs: CLIP_MS, // horloge du tour (barre de progression de 30 s)
     };
     if (room.phase === 'reveal') current.nextAt = room.cur.nextAt;
     if (room.phase === 'challenge') {

@@ -129,29 +129,24 @@ function audioSync() {
   }
 }
 /**
- * Formate une durée en secondes au format « m:ss » pour le lecteur audio.
- * @param {number} s - Nombre de secondes (peut être NaN ou nul).
- * @returns {string} Chaîne formatée, ex. « 0:14 ».
- */
-function fmtSec(s) {
-  const n = Math.max(0, Math.floor(Number.isFinite(s) ? s : 0));
-  return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
-}
-
-/**
- * Synchronise l'état visuel du lecteur audio (barre de progression, disque vinyle, compteur de temps).
+ * Synchronise le lecteur : anneau du disque = écoute de l’extrait, barre = durée du tour.
  */
 function updateAudioUi() {
+  // Barre : horloge du tour (30 s depuis son début), indépendante de la lecture
+  const c = S && S.current;
+  const clip = c && c.clipMs ? c.clipMs : 30000;
+  const elapsed = c && c.startedAt ? Date.now() - (c.skew || 0) - c.startedAt : 0;
+  const turnP = Math.max(0, Math.min(100, (elapsed / clip) * 100));
+  // Disque : progression de l'écoute de l'extrait (repart à zéro quand on réécoute)
   const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
   const cur = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
-  const p = Math.min(100, (cur / dur) * 100);
-  const bar = document.getElementById('prog'), disc = document.getElementById('disc'), tm = document.getElementById('audio-time');
-  if (bar) bar.style.width = p + '%';
+  const trackP = Math.min(100, (cur / dur) * 100);
+  const bar = document.getElementById('prog'), disc = document.getElementById('disc');
+  if (bar) bar.style.width = turnP + '%';
   if (disc) {
-    disc.style.setProperty('--p', p + '%');
+    disc.style.setProperty('--p', trackP + '%');
     disc.classList.toggle('playing', playHere && !audio.paused && !audio.ended);
   }
-  if (tm) tm.textContent = `${fmtSec(cur)} / ${fmtSec(dur)}`;
 }
 audio.addEventListener('timeupdate', updateAudioUi);
 audio.addEventListener('play', updateAudioUi);
@@ -597,7 +592,6 @@ function mysteryPlayerHtml() {
     <div class="mystery-meta">
       <div class="mystery-top">
         <span class="mystery-lbl">${playHere ? 'Extrait mystère · toucher le vinyle pour réécouter' : '🔇 Son coupé sur cet appareil'}</span>
-        <span class="mystery-time" id="audio-time">0:00 / 0:30</span>
       </div>
       <div class="bar"><i id="prog"></i></div>
     </div>
@@ -657,8 +651,7 @@ function renderGame() {
             ${avatarHtml(active)}
             <div class="tl-who-txt">
               <div class="tl-who-name"><b>${esc(active.name)}</b>${active.id === S.you ? ' <span class="you">(vous)</span>' : ''}</div>
-              <div class="tl-who-sub">Ligne de temps${active.timeline.length >= 3 ? ' · glisser ◀ ▶' : ''}</div>
-            </div>
+                          </div>
           </div>
           <div class="tl-badges">
             <span class="stat-pill tok">🪙 ${active.tokens}</span>
@@ -670,7 +663,7 @@ function renderGame() {
 
       <section class="game-card scoreboard">
         <div class="card-head">
-          <h2>🏆 Classement</h2>
+          <h2>Classement</h2>
         </div>
         <div class="score-list">${boardOrder(!!rm).map(scoreItemHtml).join('')}</div>
       </section>
@@ -797,6 +790,7 @@ function startTick() {
 setInterval(() => {
   startTick();
   if (!S || !S.current) return;
+  updateAudioUi();
   const secs = (t) => Math.max(0, Math.ceil((t + (S.current.skew || 0) - Date.now()) / 1000));
   const el = document.getElementById('countdown');
   if (el && S.current.deadline) el.textContent = `⏱ ${secs(S.current.deadline)} s`;
