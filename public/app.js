@@ -210,7 +210,9 @@ function renderHome() {
         </div>
         ${form.code ? '<div class="or">ou</div><button class="ghost" data-act="create">Créer ma propre partie</button>' : ''}
       </div>
+      <button class="ghost home-rules" data-act="rules" aria-label="Ouvrir les règles du jeu">Règles du jeu</button>
       ${closeAsk ? closeModal() : ''}
+      ${rulesOpen ? rulesModal() : ''}
       ${resumable.length ? `<div class="panel home-card resume"><h2>Parties en cours</h2>${resumable.map((g) => `<div class="resume-row"><div><b>Salle ${esc(g.code)}</b>${g.host ? ' 👑' : ''}<div class="muted">${g.players} joueur${g.players > 1 ? 's' : ''} · ${g.online} en ligne · vous : ${esc(g.name)}</div></div><div class="resume-btns"><button data-act="resume" data-code="${esc(g.code)}">Reprendre</button>${g.authOnline === 0 ? `<button class="ghost small" data-act="closeRoom" data-code="${esc(g.code)}" title="Aucun joueur connecté : fermer cette salle">Fermer la salle</button>` : ''}</div></div>`).join('')}</div>` : ''}
     </div>`;
 }
@@ -431,7 +433,7 @@ function renderLobby() {
 }
 
 function rulesModal() {
-  const r = S.rules;
+  const r = S ? S.rules : { win: 10, maxTokens: 5, buyCost: 3 }; // accueil : pas encore d’état de salle
   return `<div class="overlay modal-bg" data-act="closeRules"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
     <button class="modal-x" data-act="closeRules" aria-label="Fermer">✕</button>
     <h2 id="rules-title">Règles du jeu</h2>
@@ -449,8 +451,8 @@ function rulesModal() {
     <p>Un autre joueur peut miser <b>1 jeton</b> sur un autre emplacement. Si la carte du joueur actif est mal placée, le premier pari correct lui <b>vole</b> la carte.</p>
     <h3>Jetons</h3>
     <ul>
-      <li><b>1 jeton</b> : passer un titre.</li>
-      <li><b>${r.buyCost} jetons</b> : acheter une carte gratuite.</li>
+      <li><b>1 jeton</b> : miser HITSTER sur un autre emplacement (perdu si le pari est faux).</li>
+      <li><b>+1 jeton</b> : trouver l’artiste de son propre titre.</li>
     </ul>
     <button class="big" data-act="closeRules">Compris</button>
   </div></div>`;
@@ -912,6 +914,13 @@ function renderOver() {
 }
 
 // ---------- Actions ----------
+// À l’accueil, conserve le pseudo et le code saisis avant un nouveau rendu (ouverture/fermeture des règles)
+function keepHomeForm() {
+  if (S) return;
+  const n = document.getElementById('name'), c = document.getElementById('code');
+  if (n) form.name = n.value.trim();
+  if (c && !invite) form.code = c.value.trim().toUpperCase();
+}
 $app.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
@@ -969,10 +978,10 @@ $app.addEventListener('click', (e) => {
     case 'copyLink':
       return (navigator.clipboard ? navigator.clipboard.writeText(el.dataset.link) : Promise.reject())
         .then(() => toast('Lien copié !', true), () => toast(el.dataset.link));
-    case 'rules': rulesOpen = true; return render();
+    case 'rules': keepHomeForm(); rulesOpen = true; return render();
     case 'closeRules':
       if (e.target !== el && el.classList.contains('modal-bg')) return; // clic dans la fenêtre : ne pas fermer
-      rulesOpen = false; return render();
+      rulesOpen = false; keepHomeForm(); return render();
     case 'sound': return toggleSound();
     case 'replay': if (!playHere) { playHere = true; render(); } audio.currentTime = 0; return audio.play().catch(() => toast('Activez le son d’abord.'));
     case 'toggleTl': // déplie / replie la ligne de temps d'un joueur dans le classement
