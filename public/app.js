@@ -514,7 +514,7 @@ function phaseHeaderHtml() {
   const imActive = S.turnId === S.you, cur = S.current;
   let badge = '', cls = '';
   if (S.phase === 'placing') {
-    badge = imActive ? '🎧 À vous de jouer' : '🎧 Écoute en cours';
+    badge = imActive ? '🎧 À vous de jouer' : `🎧 <span class="pill-txt">${esc(byId(S.turnId).name)} écoute et place sa carte…</span>`;
     cls = imActive ? 'is-me' : 'is-listen';
   } else if (S.phase === 'challenge') {
     badge = imActive ? quizInfo().badge : '🔥 Phase de mise';
@@ -533,7 +533,7 @@ function phaseHeaderHtml() {
  */
 function statusText() {
   const a = byId(S.turnId), imActive = S.turnId === S.you, cur = S.current;
-  if (S.phase === 'placing') return imActive ? '' : `<b>${esc(a.name)}</b> écoute et place sa carte…`;
+  if (S.phase === 'placing') return '';
   if (S.phase === 'challenge') {
     const waiting = cur.pending.map((id) => esc(byId(id).name)).join(', ');
     if (!cur.artistAnswered) return imActive ? `Carte placée ! Choisissez ${quizInfo().thing} pour gagner +1 🪙.`
@@ -840,32 +840,31 @@ function artistModal() {
 function revealModal() {
   const cur = S.current;
   if (S.phase !== 'reveal' || !cur || !cur.result || revealClosed === cur.seq) return '';
-  const r = cur.result, c = cur.card, active = byId(S.turnId), you = (p) => (p.id === S.you ? ' (vous)' : '');
-  const who = (p) => `<span class="who">${avatarHtml(p)}<b>${esc(p.name)}</b></span>`;
-  const line = (cls, html) => `<div class="result ${cls}">${html}</div>`;
+  const r = cur.result, c = cur.card, active = byId(S.turnId);
+  // Une ligne = pastille + nom (à gauche) et verdict très court (à droite)
+  const line = (cls, p, verdict) => `<div class="result ${cls}"><span class="who">${avatarHtml(p)}<b>${esc(p.name)}${p.id === S.you ? ' <i>(vous)</i>' : ''}</b></span><span class="verdict">${verdict}</span></div>`;
   const tone = r.type === 'lost' ? 'is-bad' : 'is-good';
   let h = '';
-  if (r.type === 'kept') h += line('good', `✅ ${who(active)}${you(active)} a bien placé la carte et la garde.`);
-  else if (r.type === 'stolen') { const t = byId(r.by); h += line('good', `🔥 ${who(t)}${you(t)} vole la carte avec HITSTER !`); }
-  else if (r.timeout) h += line('badr', `⏱ ${who(active)}${you(active)} n’a pas placé la carte à temps : tour perdu.`);
-  else h += line('badr', `❌ ${who(active)}${you(active)} a mal placé la carte, personne ne la prend : elle est défaussée.`);
+  if (r.type === 'kept') h += line('good', active, '✅ Garde la carte');
+  else if (r.type === 'stolen') h += line('good', byId(r.by), '🔥 Vole la carte');
+  else if (r.timeout) h += line('badr', active, '⏱ Trop lent');
+  else h += line('badr', active, '❌ Carte perdue');
   for (const ch of cur.challenges) {
     if (r.type === 'stolen' && ch.playerId === r.by) continue;
-    const p = byId(ch.playerId);
-    h += line('badr', `🪙 ${who(p)}${you(p)} avait misé et s’est trompé : mise perdue (−1 jeton).`);
+    h += line('badr', byId(ch.playerId), '🪙 −1 jeton');
   }
   const g = r.artist;
   if (g) {
-    if (g.correct) h += line('good', `${quizInfo().emoji} ${who(active)}${you(active)} a trouvé ${quizInfo().thing} !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}`);
-    else h += line('badr', `${quizInfo().emoji} ${who(active)}${you(active)} a répondu « ${esc(g.guess)} » : raté.`);
-  } else if (!r.timeout) h += line('muted', `${quizInfo().emoji} ${quizInfo().show ? 'Le dessin animé n’a pas été choisi.' : 'L’artiste n’a pas été choisi.'}`);
+    if (g.correct) h += line('good', active, `${quizInfo().emoji} Trouvé${g.rewarded ? ' +1 🪙' : ''}`);
+    else h += line('badr', active, `${quizInfo().emoji} Raté`);
+  }
   return `<div class="modal modal-bg" data-act="closeReveal"><div class="modal-box reveal-modal ${tone}" role="dialog" aria-modal="true">
     ${c.cover ? `<img class="reveal-cover" src="${esc(c.cover)}" alt="">` : ''}
     <div class="reveal-year">${c.year}</div>
     <div class="reveal-title">${esc(c.title)}</div>
     <div class="reveal-artist">${esc(cardSub(c))}</div>
     <div class="reveal-results">${h}</div>
-    <div class="reveal-foot"><span class="reveal-timer">Tour suivant dans <b id="modalcount"></b></span><span class="reveal-dismiss">Toucher autour pour fermer</span></div>
+    <div class="reveal-foot"><span class="reveal-timer">Tour suivant dans <b id="modalcount"></b></span></div>
   </div></div>`;
 }
 

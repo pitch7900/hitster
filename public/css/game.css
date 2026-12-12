@@ -579,3 +579,8 @@ body.my-turn .score-prog > i { background: linear-gradient(90deg, var(--ok), var
   .card.big { width: 130px; }
   .score-stats .stat-pill { padding: 2px 7px; font-size: .72rem; }
 }
+
+/* Pilule « <nom> écoute et place sa carte… » : phrase normale, sur une ligne qui s'abrège si le pseudo est long */
+.phase-pill .pill-txt { text-transform: none; letter-spacing: 0; font-size: .85rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.turn-head { min-width: 0; }
+.phase-pill.is-listen { max-width: 100%; min-width: 0; }

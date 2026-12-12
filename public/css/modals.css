@@ -165,7 +165,11 @@
 .reveal-modal .reveal-title { font-weight: 800; font-size: 1.15rem; margin-top: 2px; }
 .reveal-modal .reveal-artist { color: var(--muted); font-size: .95rem; font-weight: 600; margin-bottom: 14px; }
 .reveal-results { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; text-align: left; }
-.reveal-results .result { margin: 0; }
+.reveal-results .result { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .95rem; }
+.reveal-results .who { min-width: 0; }
+.reveal-results .who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reveal-results .who i { font-style: normal; font-weight: 500; opacity: .7; font-size: .78rem; }
+.reveal-results .verdict { flex: none; font-weight: 800; white-space: nowrap; }
 .reveal-foot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .reveal-timer {
   display: inline-flex;

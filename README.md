@@ -49,7 +49,7 @@ Tour d'un joueur (« joueur actif ») :
    - les joueurs déconnectés, sans jeton ou sans emplacement libre ne sont pas attendus ;
    - l'hôte garde un bouton de secours « Forcer la révélation ».
 4. **Résolution** : carte bien placée → le joueur actif la garde ; sinon, le premier pari (dans l'ordre de mise) bien placé la vole (HITSTER) ; sinon elle est défaussée. Le résultat artiste est ajouté.
-5. **Fenêtre de résultat** (tous les joueurs) pendant ces 5 s : pochette, année, qui gagne la carte, mises perdues (−1 jeton), artiste trouvé ou raté, compte à rebours. Un clic sur le fond la ferme pour ce tour.
+5. **Fenêtre de résultat** (tous les joueurs) pendant ces 5 s : pochette, année, qui gagne la carte, mises perdues (−1 jeton), artiste trouvé ou raté, compte à rebours. Chaque résultat tient sur une ligne (pastille + nom, verdict court : « Garde la carte », « Vole la carte », « −1 jeton », « Trouvé +1 🪙 »…). Un clic sur le fond la ferme pour ce tour.
 6. **Tour suivant automatique** 5 s après la révélation (bouton « Tour suivant (5 s) » de la page de jeu pour accélérer, joueur actif ou hôte).
 
 **Arriver en cours de partie** : on peut rejoindre avec le code de la salle. Le nouvel arrivant attend la **fin du tour** (écran « Partie en cours »), puis reçoit 1 carte (jamais une carte déjà jouée dans la partie) et 2 jetons, comme au départ, sans rattrapage. Il est ajouté **en fin d'ordre de jeu** (le tour en cours n'est pas décalé) et un flash 🆕 prévient les autres dans le classement. Impossible si la partie est terminée.
