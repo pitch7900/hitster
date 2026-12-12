@@ -3,6 +3,35 @@ const $app = document.getElementById('app');
 const audio = document.getElementById('player');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Icônes « line icons » (grille 24×24, trait arrondi, couleur = currentColor) : ic('nom', 'classe-couleur?')
+const ICONS = {
+  userPlus: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M19 8v6M16 11h6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  checkCircle: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+  xCircle: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  volume: '<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/>',
+  mute: '<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+  pencil: '<path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/>',
+  crown: '<path d="M3 7l4.5 4L12 4l4.5 7L21 7l-1.8 11H4.8z"/><path d="M5 21h14"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  hourglass: '<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+  clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 3h5"/>',
+  headphones: '<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+  sparkles: '<path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15v5M16.5 17.5h5"/>',
+  skip: '<path d="M5 5l9 7-9 7z"/><path d="M18 5v14"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+  film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  tv: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/>',
+  cards: '<rect x="8" y="3" width="12" height="16" rx="2.2"/><path d="M5.5 7.5A2.2 2.2 0 004 9.6V19a2.2 2.2 0 002.2 2.2h8.3"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6"/>',
+};
+const ic = (name, cls = '') => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
 let ws, S = null, guestFails = 0;
 let sess = JSON.parse(localStorage.getItem('hitster') || 'null');
 let games = JSON.parse(localStorage.getItem('hitsterGames') || '[]'); // parties démarrées où ce navigateur a un joueur
@@ -187,7 +216,7 @@ function render() {
 
 function renderWaiting() {
   $app.innerHTML = `<div class="home"><div class="center"><img class="logo" src="img/logo.svg" alt="Hitster" width="160" height="160"></div>
-    <div class="panel center"><h2>⏳ Partie en cours</h2><p class="muted">Vous rejoindrez la partie à la fin du tour, avec 1 carte et ${2} jetons.</p>
+    <div class="panel center"><h2>${ic('hourglass')} Partie en cours</h2><p class="muted">Vous rejoindrez la partie à la fin du tour, avec 1 carte et ${2} jetons.</p>
     <button class="ghost" data-act="leave">Annuler</button></div></div>`;
 }
 
@@ -201,7 +230,7 @@ let avatarOpen = false; // fenêtre « Choisir mon avatar » ouverte (accueil / 
 function avatarButton() {
   const cur = chosenFace();
   const face = `<img src="${esc(cur === '' ? myPhoto.preview : cur === 'custom' ? customAvatar : faceSrc(cur))}" alt="">`;
-  return `<button type="button" class="pick-av" data-act="avatarOpen" aria-label="Changer d’avatar" title="Changer d’avatar">${face}<span class="pick-edit" aria-hidden="true">✎</span></button>`;
+  return `<button type="button" class="pick-av" data-act="avatarOpen" aria-label="Changer d’avatar" title="Changer d’avatar">${face}<span class="pick-edit" aria-hidden="true">${ic('pencil')}</span></button>`;
 }
 
 /**
@@ -212,11 +241,11 @@ function avatarModal() {
   const cur = chosenFace();
   const photoOpt = myPhoto ? `<button type="button" class="face-opt photo${cur === '' ? ' sel' : ''}" data-act="pickFace" data-f="" role="radio" aria-checked="${cur === ''}" aria-label="Ma photo de profil"><img src="${esc(myPhoto.preview)}" alt=""></button>` : '';
   const customOpt = customAvatar ? `<button type="button" class="face-opt${cur === 'custom' ? ' sel' : ''}" data-act="pickFace" data-f="custom" role="radio" aria-checked="${cur === 'custom'}" aria-label="Mon image personnelle"><img src="${esc(customAvatar)}" alt=""></button>` : '';
-  const uploads = `<label class="face-opt upload" title="Prendre une photo" aria-label="Prendre une photo">📷<input class="av-file" type="file" accept="image/*" capture="user" hidden></label>
-    <label class="face-opt upload" title="Importer une image de cet appareil" aria-label="Importer une image">🖼️<input class="av-file" type="file" accept="image/*" hidden></label>`;
+  const uploads = `<label class="face-opt upload" title="Prendre une photo" aria-label="Prendre une photo">${ic('camera')}<input class="av-file" type="file" accept="image/*" capture="user" hidden></label>
+    <label class="face-opt upload" title="Importer une image de cet appareil" aria-label="Importer une image">${ic('image')}<input class="av-file" type="file" accept="image/*" hidden></label>`;
   return `<div class="overlay modal-bg" data-act="avatarClose"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="av-title">
-    <button class="modal-x" data-act="avatarClose" aria-label="Fermer">✕</button>
-    <h2 id="av-title">Choisir mon avatar <a class="av-info" href="https://www.dicebear.com/styles/adventurer/" target="_blank" rel="noopener" title="Avatars « Adventurer » de Lisa Wischofsky, via DiceBear (CC BY 4.0)" aria-label="Crédits et licence des avatars (nouvelle fenêtre)">ⓘ</a></h2>
+    <button class="modal-x" data-act="avatarClose" aria-label="Fermer">${ic('close')}</button>
+    <h2 id="av-title">Choisir mon avatar <a class="av-info" href="https://www.dicebear.com/styles/adventurer/" target="_blank" rel="noopener" title="Avatars « Adventurer » de Lisa Wischofsky, via DiceBear (CC BY 4.0)" aria-label="Crédits et licence des avatars (nouvelle fenêtre)">${ic('info')}</a></h2>
     <div class="face-grid" role="radiogroup" aria-label="Choisir un avatar">${photoOpt}${customOpt}${uploads}${FACES.map((f) => `<button type="button" class="face-opt${f === cur ? ' sel' : ''}" data-act="pickFace" data-f="${f}" role="radio" aria-checked="${f === cur}"><img src="${faceSrc(f)}" alt="" loading="lazy"></button>`).join('')}</div>
   </div></div>`;
 }
@@ -254,7 +283,7 @@ function renderHome() {
       ${closeAsk ? closeModal() : ''}
       ${avatarOpen ? avatarModal() : ''}
       ${rulesOpen ? rulesModal() : ''}
-      ${resumable.length ? `<div class="panel home-card resume"><h2>Parties en cours</h2>${resumable.map((g) => `<div class="resume-row"><div><b>Salle ${esc(g.code)}</b>${g.host ? ' 👑' : ''}<div class="muted">${g.players} joueur${g.players > 1 ? 's' : ''} · ${g.online} en ligne · vous : ${esc(g.name)}</div></div><div class="resume-btns"><button data-act="resume" data-code="${esc(g.code)}">Reprendre</button>${g.authOnline === 0 ? `<button class="ghost small" data-act="closeRoom" data-code="${esc(g.code)}" title="Aucun joueur connecté : fermer cette salle">Fermer la salle</button>` : ''}</div></div>`).join('')}</div>` : ''}
+      ${resumable.length ? `<div class="panel home-card resume"><h2>Parties en cours</h2>${resumable.map((g) => `<div class="resume-row"><div><b>Salle ${esc(g.code)}</b>${g.host ? ' ' + ic('crown', 'ico-gold') : ''}<div class="muted">${g.players} joueur${g.players > 1 ? 's' : ''} · ${g.online} en ligne · vous : ${esc(g.name)}</div></div><div class="resume-btns"><button data-act="resume" data-code="${esc(g.code)}">Reprendre</button>${g.authOnline === 0 ? `<button class="ghost small" data-act="closeRoom" data-code="${esc(g.code)}" title="Aucun joueur connecté : fermer cette salle">Fermer la salle</button>` : ''}</div></div>`).join('')}</div>` : ''}
     </div>`;
 }
 
@@ -277,7 +306,7 @@ function playlistPanel(isHost) {
   const pl = S.playlist;
   const loading = pl.status === 'loading';
   const vinyl = (cls) => `<div class="pl-vinyl ${cls}" aria-hidden="true"><span></span></div>`;
-  const state = (on) => !on ? '' : loading ? 'Chargement…' : pl.status === 'error' ? esc(pl.error || 'Erreur de chargement') : '✓ Sélectionnée';
+  const state = (on) => !on ? '' : loading ? 'Chargement…' : pl.status === 'error' ? esc(pl.error || 'Erreur de chargement') : ic('check') + ' Sélectionnée';
   const presets = isHost ? (S.presets || []) : [];
   if (presets.length) {
     return `<section class="lobby-card lobby-pl">
@@ -338,7 +367,7 @@ function lobbyPlayerHtml(p) {
   if (!p.connected) tags.push('<span class="role-tag off">Hors ligne</span>');
   else if (!isHost && !isMe) tags.push(`<span class="role-tag ready">${p.guest ? 'Invité' : 'Prêt'}</span>`);
   return `<li class="lobby-player ${p.connected ? '' : 'off'} ${isMe ? 'is-me' : ''} ${isHost ? 'is-host' : ''} ${freshIds.has(p.id) ? 'pop' : ''}" title="${p.connected ? 'En ligne' : 'Hors ligne'}">
-    <div class="lp-av">${avatarHtml(p)}${isHost ? '<span class="crown-badge" title="Hôte" aria-label="Hôte">👑</span>' : ''}</div>
+    <div class="lp-av">${avatarHtml(p)}${isHost ? `<span class="crown-badge" title="Hôte" aria-label="Hôte">${ic('crown', 'ico-gold')}</span>` : ''}</div>
     <div class="lp-info">
       <div class="pl-name">${esc(p.name)}</div>
       <div class="lp-tags">${tags.join('')}</div>
@@ -453,7 +482,7 @@ function renderLobby() {
   const codeTiles = [...S.code].map((ch) => `<span class="code-tile">${esc(ch)}</span>`).join('');
   const soloHint = S.players.length === 1
     ? `<li class="lobby-slot-empty" ${S.guest ? '' : `data-act="shareLink" data-link="${esc(link)}" role="button" tabindex="0"`}>
-        <span class="slot-plus" aria-hidden="true">＋</span>
+        <span class="slot-plus" aria-hidden="true">${ic('plus')}</span>
         <span class="slot-txt">En attente d’amis…</span>
       </li>`
     : '';
@@ -467,7 +496,7 @@ function renderLobby() {
         </button>
         <div class="lobby-live"><span class="live-dot" aria-hidden="true"></span>Salon prêt</div>
         <button class="pill-btn" data-act="rules" aria-label="Voir les règles du jeu">
-          <span aria-hidden="true">📖</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4.2 8.5 4 12 6.5c3.5-2.5 7.5-2.3 10-1v13c-2.5-1.3-6.5-1.5-10 1-3.5-2.5-7.5-2.3-10-1z"/><path d="M12 6.5v13"/></svg>
           <span>Règles</span>
         </button>
       </header>
@@ -529,7 +558,7 @@ function plInfoModal() {
     }
   }
   return `<div class="overlay modal-bg" data-act="closePlInfo"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="plinfo-title">
-    <button class="modal-x" data-act="closePlInfo" aria-label="Fermer">✕</button>
+    <button class="modal-x" data-act="closePlInfo" aria-label="Fermer">${ic('close')}</button>
     <h2 id="plinfo-title">${esc(p.name)}</h2>
     <p class="muted">${p.count} titres${p.median ? ` · <span class="dec-legend">◆ année médiane ${p.median}</span>` : ''}</p>
     <h3>Répartition par décennie</h3>
@@ -541,7 +570,7 @@ function plInfoModal() {
 function rulesModal() {
   const r = S ? S.rules : { win: 10, maxTokens: 5, buyCost: 3 }; // accueil : pas encore d’état de salle
   return `<div class="overlay modal-bg" data-act="closeRules"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
-    <button class="modal-x" data-act="closeRules" aria-label="Fermer">✕</button>
+    <button class="modal-x" data-act="closeRules" aria-label="Fermer">${ic('close')}</button>
     <h2 id="rules-title">Règles du jeu</h2>
     <h3>But</h3>
     <p>Le premier à posséder <b>${r.win} cartes</b> dans sa ligne de temps gagne.</p>
@@ -598,7 +627,7 @@ function slotHtml(i, owner, board) {
   const cur = S.current, imActive = S.turnId === S.you;
   if (S.phase === 'placing') {
     return imActive
-      ? `<button class="slot pick" data-act="place" data-slot="${i}" aria-label="Placer la carte ici"><span class="slot-plus-ring">＋</span><span class="slot-lbl">Placer</span></button>`
+      ? `<button class="slot pick" data-act="place" data-slot="${i}" aria-label="Placer la carte ici"><span class="slot-plus-ring">${ic('plus')}</span><span class="slot-lbl">Placer</span></button>`
       : '<div class="slot inert" aria-hidden="true"></div>';
   }
   if (S.phase === 'challenge') {
@@ -607,7 +636,7 @@ function slotHtml(i, owner, board) {
     if (hit) return `<div class="slot hit wide" data-focus="${i}"><span class="slot-av">${avatarHtml(byId(hit.playerId))}</span><span class="slot-who">${esc(byId(hit.playerId).name)}</span></div>`;
     const can = !imActive && me().tokens >= 1 && !cur.challenges.some((c) => c.playerId === S.you) && !cur.passes.includes(S.you);
     return can
-      ? `<button class="slot hitbtn wide" data-act="hitster" data-slot="${i}"><span class="slot-ico">🔥</span><span class="slot-hit-txt">HITSTER</span><span class="slot-cost">−1 🪙</span></button>`
+      ? `<button class="slot hitbtn wide" data-act="hitster" data-slot="${i}"><span class="slot-ico">${ic('flame', 'ico-hot')}</span><span class="slot-hit-txt">HITSTER</span><span class="slot-cost">−1 🪙</span></button>`
       : '<div class="slot inert" aria-hidden="true"></div>';
   }
   return '<div class="slot inert" aria-hidden="true"></div>';
@@ -621,16 +650,16 @@ function phaseHeaderHtml() {
   const imActive = S.turnId === S.you, cur = S.current;
   let badge = '', cls = '';
   if (S.phase === 'placing') {
-    badge = imActive ? '🎧 À vous de jouer' : `🎧 <span class="pill-txt">${esc(byId(S.turnId).name)} écoute et place sa carte…</span>`;
+    badge = imActive ? ic('headphones') + ' À vous de jouer' : `${ic('headphones')} <span class="pill-txt">${esc(byId(S.turnId).name)} écoute et place sa carte…</span>`;
     cls = imActive ? 'is-me' : 'is-listen';
   } else if (S.phase === 'challenge') {
-    badge = imActive ? quizInfo().badge : '🔥 Phase de mise';
+    badge = imActive ? quizInfo().badge : ic('flame', 'ico-hot') + ' Phase de mise';
     cls = 'is-bet';
   } else if (S.phase === 'reveal') {
-    badge = '✨ Révélation';
+    badge = ic('sparkles') + ' Révélation';
     cls = 'is-reveal';
   }
-  const timer = S.phase === 'challenge' && cur && cur.deadline ? '<span class="timer-pill" id="countdown">⏱</span>' : '';
+  const timer = S.phase === 'challenge' && cur && cur.deadline ? `<span class="timer-pill" id="countdown">${ic('clock')}</span>` : '';
   return `<div class="turn-head"><span class="phase-pill ${cls}">${badge}</span>${timer}</div>`;
 }
 
@@ -645,7 +674,7 @@ function statusText() {
     const waiting = cur.pending.map((id) => esc(byId(id).name)).join(', ');
     if (!cur.artistAnswered) return imActive ? `Carte placée ! Choisissez ${quizInfo().thing} pour gagner +1 🪙.`
       : `<b>${esc(a.name)}</b> a placé sa carte. Criez <b>HITSTER</b> (1 🪙) ou passez !`;
-    const guessed = cur.myGuess ? ` <span class="guess-pill">🎤 ${esc(cur.myGuess)}</span>` : '';
+    const guessed = cur.myGuess ? ` <span class="guess-pill">${ic('mic')} ${esc(cur.myGuess)}</span>` : '';
     if (!cur.pending.length) return 'Tout le monde a décidé : la carte se retourne…';
     if (imActive) return `En attente des mises : <b>${waiting}</b>.${guessed}`;
     if (cur.pending.includes(S.you)) return 'Ailleurs selon vous ? Touchez <b>HITSTER</b> (1 🪙) ou passez !';
@@ -654,15 +683,15 @@ function statusText() {
   if (S.phase === 'reveal') {
     const r = cur.result, c = cur.card;
     let res;
-    if (r.type === 'kept') res = `<div class="result good">✅ ${esc(byId(r.by).name)} garde la carte.</div>`;
-    else if (r.type === 'stolen') res = `<div class="result good">🔥 ${esc(byId(r.by).name)} vole la carte avec HITSTER !</div>`;
-    else if (r.timeout) res = '<div class="result badr">⏱ Temps écoulé : la carte n’a pas été placée, elle est défaussée.</div>';
-    else res = '<div class="result badr">❌ Mal placée : la carte est défaussée.</div>';
+    if (r.type === 'kept') res = `<div class="result good">${ic('checkCircle')} ${esc(byId(r.by).name)} garde la carte.</div>`;
+    else if (r.type === 'stolen') res = `<div class="result good">${ic('flame', 'ico-hot')} ${esc(byId(r.by).name)} vole la carte avec HITSTER !</div>`;
+    else if (r.timeout) res = `<div class="result badr">${ic('clock')} Temps écoulé : la carte n’a pas été placée, elle est défaussée.</div>`;
+    else res = `<div class="result badr">${ic('xCircle')} Mal placée : la carte est défaussée.</div>`;
     const g = r.artist;
     if (g) {
       const who = esc(byId(S.turnId).name);
-      if (g.correct) res += `<div class="result good">${quizInfo().emoji} ${who} a trouvé ${quizInfo().thing} !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}</div>`;
-      else res += `<div class="result badr">${quizInfo().emoji} ${who} a répondu « ${esc(g.guess)} » : raté.</div>`;
+      if (g.correct) res += `<div class="result good">${quizInfo().ico} ${who} a trouvé ${quizInfo().thing} !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}</div>`;
+      else res += `<div class="result badr">${quizInfo().ico} ${who} a répondu « ${esc(g.guess)} » : raté.</div>`;
     }
     return `<div class="reveal">
       ${c.cover ? `<img class="reveal-cover" src="${esc(c.cover)}" alt="Pochette de ${esc(c.title)}">` : ''}
@@ -683,8 +712,8 @@ function statusText() {
 function actionsHtml() {
   const imActive = S.turnId === S.you, isHost = S.hostId === S.you, btn = [], host = [];
   if (S.phase === 'challenge' && !imActive && S.current.pending.includes(S.you)) btn.push('<button class="gold act-cta" data-act="passBet">Passer (ne pas miser)</button>');
-  if (isHost && ['placing', 'challenge'].includes(S.phase) && !imActive) host.push('<button class="pill-btn host-btn" data-act="skipTurn">👑 Passer le tour</button>');
-  if (S.phase === 'challenge' && isHost) host.push('<button class="pill-btn host-btn" data-act="reveal">👑 Forcer la révélation</button>');
+  if (isHost && ['placing', 'challenge'].includes(S.phase) && !imActive) host.push(`<button class="pill-btn host-btn" data-act="skipTurn">${ic('crown', 'ico-gold')} Passer le tour</button>`);
+  if (S.phase === 'challenge' && isHost) host.push(`<button class="pill-btn host-btn" data-act="reveal">${ic('crown', 'ico-gold')} Forcer la révélation</button>`);
   if (S.phase === 'reveal') {
     if (imActive || isHost) btn.push('<button class="act-cta primary" data-act="next">Tour suivant <span id="nextcount"></span></button>');
     else btn.push('<div class="next-wait">Tour suivant <span id="nextcount"></span></div>');
@@ -703,7 +732,7 @@ function mysteryPlayerHtml() {
     <button class="disc ${playing ? 'playing' : ''}" id="disc" data-act="replay" title="Réécouter l’extrait depuis le début" aria-label="Réécouter l’extrait"></button>
     <div class="mystery-meta">
       <div class="mystery-top">
-        <span class="mystery-lbl">${playHere ? 'Extrait mystère · toucher le vinyle pour réécouter' : '🔇 Son coupé sur cet appareil'}</span>
+        <span class="mystery-lbl">${playHere ? 'Extrait mystère · toucher le vinyle pour réécouter' : ic('mute') + ' Son coupé sur cet appareil'}</span>
       </div>
       <div class="bar"><i id="prog"></i></div>
     </div>
@@ -726,13 +755,13 @@ function scoreItemHtml(p, i) {
       ${avatarHtml(p)}
       <div class="score-main">
         <div class="pname">
-          <b>${esc(p.name)}</b>${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${freshIds.has(p.id) ? ' <span class="newbadge">🆕</span>' : ''} ${chipStatus(p)}
+          <b>${esc(p.name)}</b>${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}${freshIds.has(p.id) ? ` <span class="newbadge" title="Vient d’arriver">${ic('userPlus')} Nouveau</span>` : ''} ${chipStatus(p)}
         </div>
         <div class="score-prog" aria-hidden="true"><i style="width:${pct}%"></i></div>
       </div>
       <div class="score-stats">
         <span class="stat-pill tok">🪙 ${p.tokens}</span>
-        <span class="stat-pill cards">🃏 ${p.timeline.length}/${S.rules.win}</span>
+        <span class="stat-pill cards">${ic('cards')} ${p.timeline.length}/${S.rules.win}</span>
       </div>
       <span class="chev">${open ? '▾' : '▸'}</span>
     </div>
@@ -767,7 +796,7 @@ function renderGame() {
           </div>
           <div class="tl-badges">
             <span class="stat-pill tok">🪙 ${active.tokens}</span>
-            <span class="stat-pill cards">🃏 ${active.timeline.length}/${S.rules.win}</span>
+            <span class="stat-pill cards">${ic('cards')} ${active.timeline.length}/${S.rules.win}</span>
           </div>
         </div>
         ${timelineHtml(active, { board: true })}
@@ -789,9 +818,9 @@ function renderGame() {
         </button>
         <div class="bar-center">
           <span class="room-pill">${esc(S.code)}</span>
-          ${m ? `<span class="me-pill" title="Vos cartes et jetons">🃏 ${m.timeline.length}/${S.rules.win} · 🪙 ${m.tokens}</span>` : ''}
+          ${m ? `<span class="me-pill" title="Vos cartes et jetons">${ic('cards')} ${m.timeline.length}/${S.rules.win} · 🪙 ${m.tokens}</span>` : ''}
         </div>
-        <button class="bar-sound ${playHere ? 'is-on' : ''}" data-act="sound" title="${playHere ? 'Couper le son ici' : 'Activer le son ici'}" aria-label="${playHere ? 'Couper le son' : 'Activer le son'}">${playHere ? '🔊' : '🔇'}</button>
+        <button class="bar-sound ${playHere ? 'is-on' : ''}" data-act="sound" title="${playHere ? 'Couper le son ici' : 'Activer le son ici'}" aria-label="${playHere ? 'Couper le son' : 'Activer le son'}">${ic(playHere ? 'volume' : 'mute')}</button>
       </div>
     </div>
     ${artistModal()}${rm}`;
@@ -860,10 +889,10 @@ function focusBets() {
 function chipStatus(p) {
   const cur = S.current;
   if (S.phase !== 'challenge' || !cur) return '';
-  if (p.id === S.turnId) return cur.artistAnswered ? '<span title="a répondu">✅</span>' : '<span title="choisit l’artiste">⏳</span>';
-  if (cur.challenges.some((c) => c.playerId === p.id)) return '<span title="a misé">🔥</span>';
-  if (cur.passes.includes(p.id)) return '<span title="a passé">⏭️</span>';
-  return cur.pending.includes(p.id) || !cur.artistAnswered ? '<span title="en attente">⏳</span>' : '';
+  if (p.id === S.turnId) return cur.artistAnswered ? `<span title="a répondu">${ic('checkCircle', 'ico-ok')}</span>` : `<span title="choisit l’artiste">${ic('hourglass', 'ico-gold')}</span>`;
+  if (cur.challenges.some((c) => c.playerId === p.id)) return `<span title="a misé">${ic('flame', 'ico-hot')}</span>`;
+  if (cur.passes.includes(p.id)) return `<span title="a passé">${ic('skip')}</span>`;
+  return cur.pending.includes(p.id) || !cur.artistAnswered ? `<span title="en attente">${ic('hourglass', 'ico-gold')}</span>` : '';
 }
 // Écran de décompte avant le début de la partie : rang de jeu du joueur, sa carte de départ et l'ordre de tous les joueurs
 const ORDINALS = ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième', 'neuvième', 'dixième'];
@@ -905,7 +934,7 @@ setInterval(() => {
   updateAudioUi();
   const secs = (t) => Math.max(0, Math.ceil((t + (S.current.skew || 0) - Date.now()) / 1000));
   const el = document.getElementById('countdown');
-  if (el && S.current.deadline) el.textContent = `⏱ ${secs(S.current.deadline)} s`;
+  if (el && S.current.deadline) el.innerHTML = `${ic('clock')} ${secs(S.current.deadline)} s`;
   const nx = document.getElementById('nextcount');
   if (nx && S.current.nextAt) nx.textContent = `(${secs(S.current.nextAt)} s)`;
   const mc = document.getElementById('modalcount');
@@ -914,13 +943,13 @@ setInterval(() => {
 
 /**
  * Retourne les libellés et l'icône de la question bonus posée au joueur actif selon le mode de la playlist (`artist`, `show` ou `movie`).
- * @returns {{ show: boolean, question: string, thing: string, badge: string, emoji: string }} Métadonnées d'affichage de la question.
+ * @returns {{ show: boolean, question: string, thing: string, badge: string, ico: string }} Métadonnées d'affichage de la question.
  */
 function quizInfo() {
   const q = S && S.playlist && S.playlist.quiz;
-  if (q === 'movie') return { show: true, question: 'Quel est le film ?', thing: 'le film', badge: '🎬 Film & mises', emoji: '🎬' };
-  if (q === 'show') return { show: true, question: 'Quel est le dessin animé ?', thing: 'le dessin animé', badge: '📺 Titre & mises', emoji: '📺' };
-  return { show: false, question: 'Quel est l’artiste ?', thing: 'l’artiste', badge: '🎤 Artiste & mises', emoji: '🎤' };
+  if (q === 'movie') return { show: true, question: 'Quel est le film ?', thing: 'le film', badge: ic('film') + ' Film & mises', ico: ic('film') };
+  if (q === 'show') return { show: true, question: 'Quel est le dessin animé ?', thing: 'le dessin animé', badge: ic('tv') + ' Titre & mises', ico: ic('tv') };
+  return { show: false, question: 'Quel est l’artiste ?', thing: 'l’artiste', badge: ic('mic') + ' Artiste & mises', ico: ic('mic') };
 }
 // Ligne affichée sous le titre d'une carte : le dessin animé s'il y en a un, sinon l'artiste
 const cardSub = (c) => c.show || c.artist;
@@ -933,7 +962,7 @@ function artistModal() {
   const full = me().tokens >= S.rules.maxTokens;
   return `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="artist-title">
     <div class="modal-box">
-      <h2 id="artist-title">${quizInfo().emoji} ${quizInfo().question}</h2>
+      <h2 id="artist-title">${quizInfo().ico} ${quizInfo().question}</h2>
       <p class="muted">${full ? 'Vos jetons sont au maximum : la bonne réponse ne rapportera rien.' : 'Bonne réponse : +1 🪙, même si la carte est mal placée.'}</p>
       <div class="artist-grid">${cur.artistOptions.map((a, i) => {
     const pic = cur.artistPics && cur.artistPics[i];
@@ -956,18 +985,18 @@ function revealModal() {
   const line = (cls, p, verdict) => `<div class="result ${cls}"><span class="who">${avatarHtml(p)}<b>${esc(p.name)}${p.id === S.you ? ' <i>(vous)</i>' : ''}</b></span><span class="verdict">${verdict}</span></div>`;
   const tone = r.type === 'lost' ? 'is-bad' : 'is-good';
   let h = '';
-  if (r.type === 'kept') h += line('good', active, '✅ Garde la carte');
-  else if (r.type === 'stolen') h += line('good', byId(r.by), '🔥 Vole la carte');
-  else if (r.timeout) h += line('badr', active, '⏱ Trop lent');
-  else h += line('badr', active, '❌ Carte perdue');
+  if (r.type === 'kept') h += line('good', active, ic('checkCircle', 'ico-ok') + ' Garde la carte');
+  else if (r.type === 'stolen') h += line('good', byId(r.by), ic('flame', 'ico-hot') + ' Vole la carte');
+  else if (r.timeout) h += line('badr', active, ic('clock') + ' Trop lent');
+  else h += line('badr', active, ic('xCircle', 'ico-bad') + ' Carte perdue');
   for (const ch of cur.challenges) {
     if (r.type === 'stolen' && ch.playerId === r.by) continue;
     h += line('badr', byId(ch.playerId), '🪙 −1 jeton');
   }
   const g = r.artist;
   if (g) {
-    if (g.correct) h += line('good', active, `${quizInfo().emoji} Trouvé${g.rewarded ? ' +1 🪙' : ''}`);
-    else h += line('badr', active, `${quizInfo().emoji} Raté`);
+    if (g.correct) h += line('good', active, `${quizInfo().ico} Trouvé${g.rewarded ? ' +1 🪙' : ''}`);
+    else h += line('badr', active, `${quizInfo().ico} Raté`);
   }
   return `<div class="modal modal-bg" data-act="closeReveal"><div class="modal-box reveal-modal ${tone}" role="dialog" aria-modal="true">
     ${c.cover ? `<img class="reveal-cover" src="${esc(c.cover)}" alt="">` : ''}
@@ -1008,7 +1037,7 @@ function renderOver() {
             ${avatarHtml(p)}
             <span class="pname"><b>${esc(p.name)}</b>${p.id === S.you ? ' <span class="you">(vous)</span>' : ''}</span>
             <span class="stat-pill tok">🪙 ${p.tokens}</span>
-            <span class="stat-pill cards">🃏 ${p.timeline.length}</span>
+            <span class="stat-pill cards">${ic('cards')} ${p.timeline.length}</span>
           </div>`).join('')}
         </div>
       </section>

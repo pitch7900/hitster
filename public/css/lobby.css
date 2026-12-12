@@ -187,7 +187,8 @@ body:has(.lobby-dock) #toast { bottom: calc(86px + env(safe-area-inset-bottom));
 .lobby-player.pop { animation: arrive .9s cubic-bezier(.2, 1.4, .4, 1); }
 
 .lp-av { position: relative; flex: none; }
-.crown-badge { position: absolute; top: -7px; right: -5px; font-size: .78rem; line-height: 1; filter: drop-shadow(0 2px 3px #000a); }
+.crown-badge { position: absolute; top: -8px; right: -6px; font-size: .9rem; line-height: 1; filter: drop-shadow(0 2px 3px #000a); }
+.crown-badge .ico { vertical-align: 0; fill: rgba(255, 200, 61, .25); }
 .lp-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .lobby-player .pl-name {
   font-weight: 700;
@@ -223,7 +224,8 @@ body:has(.lobby-dock) #toast { bottom: calc(86px + env(safe-area-inset-bottom));
 }
 .lobby-slot-empty[data-act] { cursor: pointer; }
 .lobby-slot-empty[data-act]:hover { border-color: rgba(255, 200, 61, .5); color: var(--text); background: rgba(255, 200, 61, .05); }
-.lobby-slot-empty .slot-plus { font-size: 1rem; color: var(--accent2); font-weight: 800; }
+.lobby-slot-empty .slot-plus { font-size: 1rem; color: var(--accent2); font-weight: 800; display: inline-grid; }
+.lobby-slot-empty .slot-plus .ico { width: 1em; height: 1em; vertical-align: 0; stroke-width: 3; }
 
 /* Carte Playlist avec vinyle stylisé */
 .pl-row { display: flex; align-items: center; gap: 12px; }

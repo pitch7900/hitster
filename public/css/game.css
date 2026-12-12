@@ -178,6 +178,7 @@ body.my-turn .bottom-bar { background: linear-gradient(to top, rgba(9, 31, 21, .
   font-weight: 600;
 }
 .act-host { display: flex; flex-wrap: wrap; gap: 6px; }
+.host-btn .ico { margin-right: 2px; }
 .host-btn { flex: 1 1 auto; justify-content: center; padding: 7px 12px; font-size: .8rem; color: var(--muted); }
 .host-btn:hover { color: var(--text); }
 
@@ -316,34 +317,44 @@ body.my-turn .bottom-bar { background: linear-gradient(to top, rgba(9, 31, 21, .
 .timeline.mini .slot.inert { width: 2px; }
 .timeline.mini .slot.inert::after { display: none; }
 
-/* Emplacement cliquable pour placer sa carte */
+/* Emplacement cliquable pour placer sa carte : zone de dépôt discrète, bouton « + » doré qui pulse doucement */
 .slot.pick {
-  width: 56px;
-  border: 2px dashed rgba(255, 200, 61, .75);
-  background: rgba(255, 200, 61, .12);
+  width: 60px;
+  gap: 8px;
+  border: 2px dashed rgba(255, 200, 61, .55);
+  background: linear-gradient(180deg, rgba(255, 200, 61, .16), rgba(255, 200, 61, .05));
   color: var(--accent2);
   cursor: pointer;
   transition: transform .12s, background .15s, border-color .15s;
 }
-.slot.pick:hover { background: rgba(255, 200, 61, .24); border-color: var(--accent2); filter: none; }
-.slot.pick:active { transform: scale(.95); }
+.slot.pick:active { transform: scale(.95); border-color: var(--accent2); }
+@media (hover: hover) and (pointer: fine) {
+  .slot.pick:hover { background: linear-gradient(180deg, rgba(255, 200, 61, .3), rgba(255, 200, 61, .1)); border-color: var(--accent2); filter: none; }
+}
 .slot-plus-ring {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 1.25rem;
-  font-weight: 900;
+  font-size: 1.3rem;
   color: #1c1300;
   background: linear-gradient(135deg, #ffd859, #ffaa2b);
-  box-shadow: 0 0 14px rgba(255, 200, 61, .45);
+  box-shadow: 0 0 0 0 rgba(255, 200, 61, .5), 0 3px 10px rgba(0, 0, 0, .35);
+  animation: slot-pulse 2.2s ease-out infinite;
 }
-.slot-lbl { font-size: .65rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #ffe594; }
+.slot-plus-ring .ico { width: 1em; height: 1em; vertical-align: 0; stroke-width: 3; }
+@keyframes slot-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 200, 61, .5), 0 3px 10px rgba(0, 0, 0, .35); }
+  70%, 100% { box-shadow: 0 0 0 11px rgba(255, 200, 61, 0), 0 3px 10px rgba(0, 0, 0, .35); }
+}
+@media (prefers-reduced-motion: reduce) { .slot-plus-ring { animation: none; } }
+.slot-lbl { font-size: .65rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #ffe594; }
 
 /* Emplacements de placement validé & de pari HITSTER */
 .slot.wide { width: 76px; }
-.slot-ico { font-size: 1.25rem; line-height: 1; }
+.slot-ico { font-size: 1.25rem; line-height: 1; display: grid; place-items: center; }
+.slot-ico .ico { width: 1.2em; height: 1.2em; vertical-align: 0; }
 .slot-av .avatar { width: 40px; height: 40px; font-size: 1.1rem; }
 .slot-av .avatar::after { display: none; }
 .slot-who { font-size: .72rem; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -474,7 +485,13 @@ body.my-turn .score-prog > i { background: linear-gradient(90deg, var(--ok), var
 
 .score-item.joined .score-row { animation: joined 3.2s ease-out; }
 @keyframes joined { 0%, 55% { background: rgba(255, 210, 74, .28); box-shadow: 0 0 18px rgba(255, 210, 74, .55); } 100% { box-shadow: none; } }
-.newbadge { color: var(--accent2); font-size: .78rem; font-weight: 700; animation: newbadge 6s ease-out forwards; }
+.newbadge {
+  display: inline-flex; align-items: center; gap: 4px; vertical-align: middle;
+  padding: 1px 8px; border-radius: 999px; font-size: .68rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--ok); background: rgba(61, 220, 151, .16); border: 1px solid rgba(61, 220, 151, .4);
+  animation: newbadge 6s ease-out forwards;
+}
+.newbadge .ico { width: 1.05em; height: 1.05em; vertical-align: 0; }
 @keyframes newbadge { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
 
 /* ---- Barre fixe en bas de l'écran de jeu ---- */
@@ -530,7 +547,9 @@ body.my-turn .score-prog > i { background: linear-gradient(90deg, var(--ok), var
   color: var(--text);
   transition: transform .12s, background .15s, border-color .15s;
 }
-.bar-sound.is-on { background: rgba(61, 220, 151, .16); border-color: rgba(61, 220, 151, .42); }
+.bar-sound.is-on { background: rgba(61, 220, 151, .16); border-color: rgba(61, 220, 151, .42); color: var(--ok); }
+.bar-sound:not(.is-on) { color: var(--bad); }
+.bar-sound .ico { width: 1.2em; height: 1.2em; vertical-align: 0; }
 .bar-sound:active { transform: scale(.94); }
 
 /* ---- Écran de fin de partie (podium) ---- */
