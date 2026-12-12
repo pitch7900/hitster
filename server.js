@@ -414,20 +414,38 @@ function scheduleReveal(room) {
   }, wait);
 }
 
-// Question « quel est l'artiste ? » (ou dessin animé / film si isShowQuiz) : la bonne réponse + 7 autres au hasard de la playlist (noms distincts)
+// Question « quel est l'artiste ? » (ou dessin animé / film si isShowQuiz) : la bonne réponse + 7 autres de la playlist (noms distincts).
+// Le niveau de la salle règle l'écart d'époque entre la bonne réponse et les leurres (année de la carte contre les années de leurs titres) :
+//  - easy : leurres éloignés de plus de FAR_YEARS ans (aucun de leurs titres dans la fenêtre) → réponse évidente ;
+//  - normal : tirage aléatoire pur ;
+//  - hard : leurres de la même décennie que la carte (au moins un de leurs titres dans cette décennie).
+// Si le critère ne fournit pas assez de leurres, on complète par les plus proches du critère (les plus éloignés en easy, les plus proches en hard).
 const ARTIST_CHOICES = 8;
+const FAR_YEARS = 20;
 const answerOf = (room, x) => (isShowQuiz(room) ? x.show : x.artist);
 function artistChoices(room, card) {
   const right = norm(answerOf(room, card));
-  const seen = new Set([right]);
-  const pool = [];
+  const pool = new Map(); // nom normalisé -> { name, years: années de ses titres dans la playlist }
   for (const t of room.tracks) {
     const n = norm(answerOf(room, t));
-    if (!n || seen.has(n) || n.includes(right) || right.includes(n)) continue; // pas de doublon ni de duo contenant la bonne réponse
-    seen.add(n);
-    pool.push(answerOf(room, t));
+    if (!n || n === right || n.includes(right) || right.includes(n)) continue; // pas de doublon ni de duo contenant la bonne réponse
+    let e = pool.get(n);
+    if (!e) pool.set(n, e = { name: answerOf(room, t), years: [] });
+    if (t.year) e.years.push(t.year);
   }
-  return shuffle([answerOf(room, card), ...shuffle(pool).slice(0, ARTIST_CHOICES - 1)]);
+  let cands = shuffle([...pool.values()]);
+  const y = card.year;
+  if (Number.isFinite(y) && (room.level === 'easy' || room.level === 'hard')) {
+    const gap = (e) => (e.years.length ? Math.min(...e.years.map((v) => Math.abs(v - y))) : null); // écart minimal, null si année inconnue
+    const dec = Math.floor(y / 10);
+    const fits = room.level === 'easy' ? (e) => gap(e) > FAR_YEARS : (e) => e.years.some((v) => Math.floor(v / 10) === dec);
+    const sign = room.level === 'easy' ? -1 : 1; // easy : du plus éloigné au plus proche ; hard : l'inverse
+    const rank = (e) => (gap(e) === null ? Infinity : sign * gap(e));
+    const ok = cands.filter(fits);
+    const rest = cands.filter((e) => !fits(e)).sort((a, b) => rank(a) - rank(b));
+    cands = ok.concat(rest);
+  }
+  return shuffle([answerOf(room, card), ...cands.slice(0, ARTIST_CHOICES - 1).map((e) => e.name)]);
 }
 
 // Photos des artistes proposés (même ordre que les noms) ; null si la playlist n'en fournit pas

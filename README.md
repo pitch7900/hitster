@@ -206,7 +206,14 @@ Au lobby, l'hôte choisit **Simple / Normal / Difficile** (carte « Difficulté 
 - **Normal** : tous les titres, mélangés (comportement d'origine).
 - **Difficile** : tous les titres, mais tirage pondéré sans remise (poids 3 pour un titre difficile, 2 pour un moyen ou sans difficulté, 1 pour un facile) : les titres difficiles sortent en premier, puis les normaux, puis les simples, sans être exclusifs.
 
-Les 8 choix de la question bonus (artistes, dessins animés…) restent tirés dans toute la playlist, quel que soit le niveau. Le niveau est conservé par la salle d'une partie à l'autre.
+Le niveau règle aussi les **7 leurres de la question bonus** (`artistChoices(room, card)`, valable pour les artistes, les dessins animés et les films), d'après l'écart entre l'année de la carte et les années des titres de chaque leurre dans la playlist :
+
+- **Simple** : uniquement des leurres éloignés de plus de `FAR_YEARS` (20) ans (aucun de leurs titres dans cette fenêtre).
+- **Normal** : tirage aléatoire pur parmi toute la playlist.
+- **Difficile** : uniquement des leurres de la **même décennie** que la carte (au moins un de leurs titres dans cette décennie).
+- S'il n'y en a pas assez, on complète avec les plus proches du critère (les plus éloignés en Simple, les plus proches en Difficile) ; un leurre dont tous les titres sont sans année passe en dernier. Les noms restent distincts (pas de duo contenant la bonne réponse).
+
+Le niveau est conservé par la salle d'une partie à l'autre.
 
 ## Machine à états et minuteries
 
