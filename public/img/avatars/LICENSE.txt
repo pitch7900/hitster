@@ -1,0 +1,5 @@
+Avatars « Adventurer » (public/img/avatars/*.svg)
+Créés par Lisa Wischofsky - https://www.figma.com/community/file/1184595184137881796
+Mis à disposition par DiceBear (https://www.dicebear.com/styles/adventurer/) sous licence CC BY 4.0 :
+https://creativecommons.org/licenses/by/4.0/
+Les fichiers sont des variantes générées par scripts/gen-avatars.js (graine et couleur de fond choisies pour ce projet).

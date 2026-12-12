@@ -19,7 +19,19 @@ let waitingJoin = false; // arrivé en cours de partie : en attente de la fin du
 const openTl = new Set(); // joueurs dont la ligne de temps est dépliée dans le classement
 let closeAsk = null;      // code de la salle dont on demande la fermeture (modale de confirmation, accueil)
 let rulesOpen = false;    // fenêtre « Règles du jeu » ouverte (lobby) ?
-const form = { name: localStorage.getItem('hitsterName') || '', code: (new URLSearchParams(location.search).get('room') || '').toUpperCase() };
+// Avatars illustrés à choisir à l'inscription (DiceBear « Adventurer », CC BY 4.0 : /img/avatars/<id>.svg ; liste blanche côté serveur, à garder identique à FACES de server.js)
+const FACES = ['a01','a02','a03','a04','a05','a06','a07','a08','a09','a10','a11','a12','a13','a14','a15','a16','a17','a18','a19','a20','a21','a22','a23','a24'];
+const faceSrc = (f) => `/img/avatars/${f}.svg`;
+// form.face : avatar choisi explicitement (mémorisé), sinon null = « par défaut » : la photo du service d'auth si elle existe, à défaut un avatar tiré au hasard
+// Le tirage est mémorisé (hitsterFallbackFace) : un invité qui ne choisit rien garde le même avatar d'une invitation à l'autre
+const fallbackFace = (() => {
+  let f = localStorage.getItem('hitsterFallbackFace');
+  if (!FACES.includes(f)) { f = FACES[Math.floor(Math.random() * FACES.length)]; try { localStorage.setItem('hitsterFallbackFace', f); } catch { /* stockage indisponible */ } }
+  return f;
+})();
+let myPhoto = null; // photo proposée par le service d'auth (résultat de findMyPhoto + aperçu), null si aucune
+const form = { face: FACES.includes(localStorage.getItem('hitsterFace')) ? localStorage.getItem('hitsterFace') : null,
+  name: localStorage.getItem('hitsterName') || '', code: (new URLSearchParams(location.search).get('room') || '').toUpperCase() };
 
 // Lien d'invitation /join/<code>/<jeton> : accès invité (sans authentification), pour rejoindre uniquement
 const inviteMatch = location.pathname.match(/^\/join\/([A-Z]{4})\/([A-Za-z0-9_-]{16,})$/);
@@ -177,16 +189,45 @@ function renderWaiting() {
     <button class="ghost" data-act="leave">Annuler</button></div></div>`;
 }
 
+const chosenFace = () => form.face || (myPhoto ? '' : fallbackFace); // '' = photo du service d'auth
+let avatarOpen = false; // fenêtre « Choisir mon avatar » ouverte (accueil / invitation) ?
+
+/**
+ * Bouton d'avatar placé devant le champ pseudo : montre l'avatar actuel et ouvre la fenêtre de choix.
+ * @returns {string} Fragment HTML du bouton.
+ */
+function avatarButton() {
+  const cur = chosenFace();
+  const face = `<img src="${esc(cur === '' ? myPhoto.preview : faceSrc(cur))}" alt="">`;
+  return `<button type="button" class="pick-av" data-act="avatarOpen" aria-label="Changer d’avatar" title="Changer d’avatar">${face}<span class="pick-edit" aria-hidden="true">✎</span></button>`;
+}
+
+/**
+ * Fenêtre de choix de l'avatar : la photo du service d'auth (avatar de base) en premier, puis les avatars illustrés.
+ * @returns {string} Fragment HTML de la modale.
+ */
+function avatarModal() {
+  const cur = chosenFace();
+  const photoOpt = myPhoto ? `<button type="button" class="face-opt photo${cur === '' ? ' sel' : ''}" data-act="pickFace" data-f="" role="radio" aria-checked="${cur === ''}" aria-label="Ma photo de profil"><img src="${esc(myPhoto.preview)}" alt=""></button>` : '';
+  return `<div class="overlay modal-bg" data-act="avatarClose"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="av-title">
+    <button class="modal-x" data-act="avatarClose" aria-label="Fermer">✕</button>
+    <h2 id="av-title">Choisir mon avatar</h2>
+    <div class="face-grid" role="radiogroup" aria-label="Choisir un avatar">${photoOpt}${FACES.map((f) => `<button type="button" class="face-opt${f === cur ? ' sel' : ''}" data-act="pickFace" data-f="${f}" role="radio" aria-checked="${f === cur}"><img src="${faceSrc(f)}" alt="" loading="lazy"></button>`).join('')}</div>
+    <p class="muted av-credit">Avatars « Adventurer » de <a href="https://www.figma.com/community/file/1184595184137881796" target="_blank" rel="noopener">Lisa Wischofsky</a>, via DiceBear · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+  </div></div>`;
+}
+
 function renderInvite() {
   $app.innerHTML = `
     <div class="home">
       <div class="center"><img class="logo" src="img/logo.svg" alt="Hitster" width="240" height="240"><h1 class="sr-only">Hitster web</h1>
       <p class="muted">Vous êtes invité(e) à la partie <b>${esc(invite.code)}</b>.</p></div>
       <div class="panel home-card">
-        <label for="name" class="muted">Votre pseudo</label>
-        <input id="name" maxlength="20" placeholder="Pseudo" value="${esc(form.name)}" autocomplete="nickname">
+        <label for="name" class="muted">Votre avatar et votre pseudo</label>
+        <div class="name-row">${avatarButton()}<input id="name" maxlength="20" placeholder="Pseudo" value="${esc(form.name)}" autocomplete="nickname"></div>
         <button class="big" data-act="join">Rejoindre la partie</button>
       </div>
+      ${avatarOpen ? avatarModal() : ''}
     </div>`;
 }
 
@@ -196,8 +237,8 @@ function renderHome() {
     <div class="home">
       <div class="center"><img class="logo" src="img/logo.svg" alt="Hitster" width="240" height="240"><h1 class="sr-only">Hitster web</h1></div>
       <div class="panel home-card">
-        <label for="name" class="muted">Votre pseudo</label>
-        <input id="name" maxlength="20" placeholder="Pseudo" value="${esc(form.name)}" autocomplete="nickname">
+        <label for="name" class="muted">Votre avatar et votre pseudo</label>
+        <div class="name-row">${avatarButton()}<input id="name" maxlength="20" placeholder="Pseudo" value="${esc(form.name)}" autocomplete="nickname"></div>
         ${form.code ? '' : '<button class="big" data-act="create">Créer une partie</button><div class="or">ou rejoindre</div>'}
         <div class="join-row">
           <input id="code" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" value="${esc(form.code)}">
@@ -207,6 +248,7 @@ function renderHome() {
       </div>
       <button class="ghost home-rules" data-act="rules" aria-label="Ouvrir les règles du jeu">Règles du jeu</button>
       ${closeAsk ? closeModal() : ''}
+      ${avatarOpen ? avatarModal() : ''}
       ${rulesOpen ? rulesModal() : ''}
       ${resumable.length ? `<div class="panel home-card resume"><h2>Parties en cours</h2>${resumable.map((g) => `<div class="resume-row"><div><b>Salle ${esc(g.code)}</b>${g.host ? ' 👑' : ''}<div class="muted">${g.players} joueur${g.players > 1 ? 's' : ''} · ${g.online} en ligne · vous : ${esc(g.name)}</div></div><div class="resume-btns"><button data-act="resume" data-code="${esc(g.code)}">Reprendre</button>${g.authOnline === 0 ? `<button class="ghost small" data-act="closeRoom" data-code="${esc(g.code)}" title="Aucun joueur connecté : fermer cette salle">Fermer la salle</button>` : ''}</div></div>`).join('')}</div>` : ''}
     </div>`;
@@ -269,7 +311,8 @@ function playlistPanel(isHost) {
 function avatarHtml(p) {
   let h = 0;
   for (const c of p.name) h = (h * 31 + c.codePointAt(0)) % 360;
-  return `<span class="avatar" style="--h:${h}">${esc([...p.name][0] || '?').toUpperCase()}${p.avatar ? `<img src="${esc(p.avatar)}" alt="" onerror="this.remove()">` : ''}</span>`;
+  const face = FACES.includes(p.face) ? `<img src="${faceSrc(p.face)}" alt="">` : '';
+  return `<span class="avatar" style="--h:${h}">${face ? '' : esc([...p.name][0] || '?').toUpperCase()}${face}${p.avatar ? `<img src="${esc(p.avatar)}" alt="" onerror="this.remove()">` : ''}</span>`;
 }
 
 /**
@@ -318,16 +361,26 @@ async function findMyPhoto() {
   }
   return null;
 }
+// Accueil / invitation : charge la photo du service d'auth pour la proposer en premier choix d'avatar
+async function loadMyPhoto() {
+  if (asGuest || S) return;
+  const photo = await findMyPhoto();
+  if (!photo) return;
+  photo.preview = photo.url || URL.createObjectURL(photo.blob);
+  myPhoto = photo;
+  if (!S) { keepHomeForm(); render(); }
+}
 async function ensureAvatar() {
   if (!S || S.guest || avatarTriedFor === S.code + S.you) return;
   const mine = S.players.find((p) => p.id === S.you);
-  if (!mine || mine.avatar) return;
+  if (!mine || mine.avatar || mine.face) return; // avatar illustré choisi à l'inscription : on ne cherche pas la photo
   avatarTriedFor = S.code + S.you;
   try {
-    const photo = await findMyPhoto();
+    const photo = myPhoto || await findMyPhoto();
     console.info('[hitster] photo de profil :', photo ? photo.source : 'aucune (initiale)');
     if (!photo) return;
     if (photo.url) return send({ t: 'avatar', url: photo.url });
+    if (!photo.blob) return;
     const bmp = await createImageBitmap(photo.blob);
     const c = document.createElement('canvas'); c.width = c.height = 96;
     const g = c.getContext('2d'), side = Math.min(bmp.width, bmp.height);
@@ -937,10 +990,18 @@ $app.addEventListener('click', (e) => {
     form.code = invite ? invite.code : codeEl ? codeEl.value.trim().toUpperCase() : '';
     localStorage.setItem('hitsterName', form.name);
     if (act === 'create' && invite) return; // les invités ne créent pas de partie
-    if (act === 'create') { playHere = true; return send({ t: 'create', name: form.name }); }
-    return send({ t: 'join', code: form.code, name: form.name });
+    if (act === 'create') { playHere = true; return send({ t: 'create', name: form.name, face: chosenFace() }); }
+    return send({ t: 'join', code: form.code, name: form.name, face: chosenFace() });
   }
   switch (act) {
+    case 'avatarOpen': keepHomeForm(); avatarOpen = true; return render();
+    case 'avatarClose':
+      if (e.target !== el && el.classList.contains('modal-bg')) return; // clic dans la fenêtre : ne pas fermer
+      avatarOpen = false; return render();
+    case 'pickFace': // choix local, la fenêtre se referme (keepHomeForm : le pseudo saisi est conservé)
+      form.face = el.dataset.f || null; // '' = photo du service d'auth
+      if (form.face) localStorage.setItem('hitsterFace', form.face); else localStorage.removeItem('hitsterFace');
+      avatarOpen = false; return render();
     case 'togglePl':
       plEditOpen = !plEditOpen;
       if (!plEditOpen) plInput = '';
@@ -1031,5 +1092,5 @@ async function detectAuth() {
     if (r.ok && /json/.test(r.headers.get('content-type') || '')) { await r.json(); asGuest = false; }
   } catch { /* anonyme (ou pas de service d'auth) : on reste invité */ }
 }
-(invite ? detectAuth() : Promise.resolve()).then(connect);
+(invite ? detectAuth() : Promise.resolve()).then(() => { connect(); loadMyPhoto(); });
 render();

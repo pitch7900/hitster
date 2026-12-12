@@ -192,6 +192,9 @@ function insertSorted(tl, card) {
   tl.splice(i, 0, card);
 }
 const pub = (c) => ({ id: c.id, title: c.title, artist: c.artist, show: c.show, year: c.year, cover: c.cover });
+// Avatars illustrés (DiceBear « Adventurer », CC BY 4.0, public/img/avatars/<id>.svg, générés par scripts/gen-avatars.js) : liste blanche, à garder identique à FACES de public/app.js
+const FACES = ['a01','a02','a03','a04','a05','a06','a07','a08','a09','a10','a11','a12','a13','a14','a15','a16','a17','a18','a19','a20','a21','a22','a23','a24'];
+const cleanFace = (f) => (FACES.includes(f) ? f : null);
 const cleanName = (n) => String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
 
 // ---------- Salles ----------
@@ -236,7 +239,7 @@ function viewFor(room, pid) {
     playlist: room.playlist, presets: room.phase === 'lobby' && pid === room.hostId ? listPresets() : undefined, deckLeft: room.deck.length, winnerId: room.winnerId,
     rules: { win: WIN_CARDS, maxTokens: MAX_TOKENS, buyCost: BUY_COST, maxPlayers: MAX_PLAYERS },
     players: room.players.map((p) => ({
-      id: p.id, name: p.name, tokens: p.tokens, connected: !!p.ws, guest: !!p.guest, avatar: p.avatar ? '/avatar/' + p.avatar + '.jpg' : null, timeline: p.timeline.map(pub),
+      id: p.id, name: p.name, tokens: p.tokens, connected: !!p.ws, guest: !!p.guest, avatar: p.avatar ? '/avatar/' + p.avatar + '.jpg' : null, face: p.face || null, timeline: p.timeline.map(pub),
     })),
   };
 }
@@ -671,7 +674,7 @@ wss.on('connection', (ws) => {
       const name = cleanName(m.name);
       if (!name) return send(ws, { t: 'error', msg: 'Entrez un pseudo.' });
       const r = createRoom();
-      const p = { id: uid(), name, ws: null, tokens: START_TOKENS, timeline: [] };
+      const p = { id: uid(), name, face: cleanFace(m.face), ws: null, tokens: START_TOKENS, timeline: [] };
       r.players.push(p); r.hostId = p.id; bind(r, p);
       if (DEFAULT_PLAYLIST) loadPlaylist(r, DEFAULT_PLAYLIST);
       return broadcast(r);
@@ -684,7 +687,7 @@ wss.on('connection', (ws) => {
       if (!name) return send(ws, { t: 'error', msg: 'Entrez un pseudo.' });
       if (r.startAt || r.dealing) return send(ws, { t: 'error', msg: 'La partie démarre, réessayez dans un instant.' });
       if (r.players.length + r.waiting.length >= MAX_PLAYERS) return send(ws, { t: 'error', msg: 'Partie pleine.' });
-      const p = { id: uid(), name, ws: null, tokens: START_TOKENS, timeline: [], guest: ws.guest };
+      const p = { id: uid(), name, face: cleanFace(m.face), ws: null, tokens: START_TOKENS, timeline: [], guest: ws.guest };
       if (r.phase === 'lobby') { r.players.push(p); bind(r, p); return broadcast(r); }
       // Partie en cours : on attend la fin du tour (pas de changement de joueurs pendant un tour)
       if (r.phase === 'over' || r.winnerId) return send(ws, { t: 'error', msg: 'La partie est terminée.' });
