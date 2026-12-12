@@ -211,9 +211,8 @@ function avatarModal() {
   const photoOpt = myPhoto ? `<button type="button" class="face-opt photo${cur === '' ? ' sel' : ''}" data-act="pickFace" data-f="" role="radio" aria-checked="${cur === ''}" aria-label="Ma photo de profil"><img src="${esc(myPhoto.preview)}" alt=""></button>` : '';
   return `<div class="overlay modal-bg" data-act="avatarClose"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="av-title">
     <button class="modal-x" data-act="avatarClose" aria-label="Fermer">✕</button>
-    <h2 id="av-title">Choisir mon avatar</h2>
+    <h2 id="av-title">Choisir mon avatar <a class="av-info" href="https://www.dicebear.com/styles/adventurer/" target="_blank" rel="noopener" title="Avatars « Adventurer » de Lisa Wischofsky, via DiceBear (CC BY 4.0)" aria-label="Crédits et licence des avatars (nouvelle fenêtre)">ⓘ</a></h2>
     <div class="face-grid" role="radiogroup" aria-label="Choisir un avatar">${photoOpt}${FACES.map((f) => `<button type="button" class="face-opt${f === cur ? ' sel' : ''}" data-act="pickFace" data-f="${f}" role="radio" aria-checked="${f === cur}"><img src="${faceSrc(f)}" alt="" loading="lazy"></button>`).join('')}</div>
-    <p class="muted av-credit">Avatars « Adventurer » de <a href="https://www.figma.com/community/file/1184595184137881796" target="_blank" rel="noopener">Lisa Wischofsky</a>, via DiceBear · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
   </div></div>`;
 }
 
