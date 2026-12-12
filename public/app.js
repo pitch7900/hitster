@@ -16,7 +16,8 @@ let seenBets = null;       // dernier état de mises déjà mis en avant
 let waitingJoin = false; // arrivé en cours de partie : en attente de la fin du tour
 const openTl = new Set(); // joueurs dont la ligne de temps est dépliée dans le classement
 let closeAsk = null;      // code de la salle dont on demande la fermeture (modale de confirmation, accueil)
-let rulesOpen = false;    // fenêtre « Règles du jeu » ouverte (lobby) ?
+let plInfoOpen = null;    // fichier de la playlist dont la fenêtre « Informations » est ouverte (lobby, hôte), sinon null
+let rulesOpen = false;   // fenêtre « Règles du jeu » ouverte (lobby) ?
 // Avatars illustrés à choisir à l'inscription (DiceBear « Adventurer », CC BY 4.0 : /img/avatars/<id>.svg ; liste blanche côté serveur, à garder identique à FACES de server.js)
 const FACES = ['a01','a02','a03','a04','a05','a06','a07','a08','a09','a10','a11','a12','a13','a14','a15','a16','a17','a18','a19','a20','a21','a22','a23','a24'];
 const faceSrc = (f) => `/img/avatars/${f}.svg`;
@@ -283,11 +284,14 @@ function playlistPanel(isHost) {
       <div class="pl-presets">
         ${presets.map((p) => {
           const on = pl.source === 'file:' + p.file;
-          return `<button class="pl-preset ${on ? 'on' : ''} ${on && loading ? 'is-loading' : ''} ${on && pl.status === 'error' ? 'is-error' : ''}" data-act="preset" data-file="${esc(p.file)}" aria-pressed="${on}">
-            ${vinyl(on ? 'spin' : '')}
-            <span class="pl-preset-text"><span class="pl-preset-name">${esc(p.name)}</span>
-            <span class="pl-preset-count">${p.count} titres${on ? ` · ${state(true)}` : ''}</span></span>
-          </button>`;
+          return `<div class="pl-preset-row">
+            <button class="pl-preset ${on ? 'on' : ''} ${on && loading ? 'is-loading' : ''} ${on && pl.status === 'error' ? 'is-error' : ''}" data-act="preset" data-file="${esc(p.file)}" aria-pressed="${on}">
+              ${vinyl(on ? 'spin' : '')}
+              <span class="pl-preset-text"><span class="pl-preset-name">${esc(p.name)}</span>
+              <span class="pl-preset-count">${p.count} titres${on ? ` · ${state(true)}` : ''}</span></span>
+            </button>
+            <button class="pl-info-btn" data-act="plInfo" data-file="${esc(p.file)}" aria-label="Informations sur la playlist ${esc(p.name)}" title="Informations"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+          </div>`;
         }).join('')}
       </div>
     </section>`;
@@ -506,7 +510,32 @@ function renderLobby() {
       </div>
     </div>
 
-    ${rulesOpen ? rulesModal() : ''}${S.startAt ? startOverlay() : ''}`;
+    ${rulesOpen ? rulesModal() : ''}${plInfoOpen && S.presets ? plInfoModal() : ''}${S.startAt ? startOverlay() : ''}`;
+}
+
+// Fenêtre « Informations » d'une playlist du lobby : répartition des titres par décennie et année médiane
+function plInfoModal() {
+  const p = (S.presets || []).find((x) => x.file === plInfoOpen);
+  if (!p) return '';
+  const ds = Object.keys(p.decades || {}).map(Number);
+  let rows = '';
+  if (ds.length) {
+    const lo = Math.min(...ds), hi = Math.max(...ds);
+    const max = Math.max(...Object.values(p.decades));
+    for (let d = lo; d <= hi; d += 10) {
+      const n = p.decades[d] || 0;
+      const med = p.median && p.median >= d && p.median < d + 10;
+      rows += `<div class="dec-row${med ? ' med' : ''}"><span class="dec-label">${d}s</span><span class="dec-bar"><i style="width:${(n / max * 100).toFixed(1)}%"></i>${med ? `<b class="dec-med" style="left:${((p.median - d) * 10).toFixed(0)}%" title="Année médiane : ${p.median}"></b>` : ''}</span><span class="dec-n">${n}</span></div>`;
+    }
+  }
+  return `<div class="overlay modal-bg" data-act="closePlInfo"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="plinfo-title">
+    <button class="modal-x" data-act="closePlInfo" aria-label="Fermer">✕</button>
+    <h2 id="plinfo-title">${esc(p.name)}</h2>
+    <p class="muted">${p.count} titres${p.median ? ` · <span class="dec-legend">◆ année médiane ${p.median}</span>` : ''}</p>
+    <h3>Répartition par décennie</h3>
+    ${rows || '<p class="muted">Années inconnues.</p>'}
+    <button class="big" data-act="closePlInfo">Fermer</button>
+  </div></div>`;
 }
 
 function rulesModal() {
@@ -1061,6 +1090,10 @@ $app.addEventListener('click', (e) => {
     case 'closeRules':
       if (e.target !== el && el.classList.contains('modal-bg')) return; // clic dans la fenêtre : ne pas fermer
       rulesOpen = false; keepHomeForm(); return render();
+    case 'plInfo': plInfoOpen = el.dataset.file; return render();
+    case 'closePlInfo':
+      if (e.target !== el && el.classList.contains('modal-bg')) return;
+      plInfoOpen = null; return render();
     case 'sound': return toggleSound();
     case 'replay': if (!playHere) { playHere = true; render(); } audio.currentTime = 0; return audio.play().catch(() => toast('Activez le son d’abord.'));
     case 'toggleTl': // déplie / replie la ligne de temps d'un joueur dans le classement

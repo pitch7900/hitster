@@ -218,5 +218,18 @@
 .rules-modal ol, .rules-modal ul { padding-left: 1.3em; }
 .rules-modal li { margin-bottom: 4px; }
 .rules-modal .big { width: 100%; margin-top: 18px; }
+
+/* Répartition des titres par décennie (lobby, « Informations ») */
+.dec-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; font-size: .82rem; }
+.dec-label { width: 42px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dec-bar { position: relative; flex: 1; height: 10px; background: rgba(255, 255, 255, .07); border-radius: 5px; }
+.dec-bar i { display: block; overflow: hidden; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 5px; }
+.dec-n { width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
 .confirm-btns { display: flex; gap: 10px; margin-top: 18px; }
 .confirm-btns button { flex: 1; }
+
+/* Année médiane : rangée de sa décennie mise en valeur + repère doré positionné dans la décennie */
+.dec-legend { color: var(--accent2); font-weight: 700; }
+.dec-row.med { padding: 3px 0; margin: 2px 0; background: rgba(255, 200, 61, .1); border-radius: 8px; box-shadow: 0 0 0 4px rgba(255, 200, 61, .1); }
+.dec-row.med .dec-label { color: var(--accent2); font-weight: 800; }
+.dec-med { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent2); box-shadow: 0 0 6px rgba(255, 200, 61, .8); }

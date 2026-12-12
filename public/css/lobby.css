@@ -279,6 +279,16 @@ body:has(.lobby-dock) #toast { bottom: calc(86px + env(safe-area-inset-bottom));
 .pl-preset-count { color: var(--muted); font-size: .85rem; font-weight: 600; }
 .pl-preset.on .pl-preset-count { color: var(--accent2); }
 .pl-preset.on.is-error .pl-preset-count { color: var(--bad); }
+.pl-preset-row { display: flex; gap: 8px; align-items: stretch; }
+.pl-preset-row .pl-preset { flex: 1; min-width: 0; width: auto; }
+.pl-info-btn {
+  flex: none; width: 48px; align-self: center; height: 48px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; color: var(--accent2);
+  background: rgba(255, 255, 255, .05); border: 2px solid rgba(255, 200, 61, .35);
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.pl-info-btn:active { transform: scale(.92); background: rgba(255, 200, 61, .18); border-color: var(--accent2); }
+@media (hover: hover) and (pointer: fine) { .pl-info-btn:hover { background: rgba(255, 200, 61, .16); border-color: var(--accent2); } }
 
 /* Dock fixe en bas de l'écran (action principale sous le pouce) */
 .lobby-dock {
