@@ -45,3 +45,4 @@
 .face-opt.sel { border-color: var(--accent2); box-shadow: 0 0 0 2px rgba(255, 200, 61, .35); }
 .av-info { display: inline-grid; place-items: center; min-width: 28px; min-height: 28px; margin-left: 2px; font-size: 1.1rem; font-weight: 400; color: var(--muted); text-decoration: none; vertical-align: middle; }
 .av-info:hover, .av-info:focus-visible { color: var(--accent2); }
+.face-opt.upload { font-size: 1.6rem; cursor: pointer; border-style: dashed; border-color: var(--muted); }

@@ -28,7 +28,10 @@ const fallbackFace = (() => {
   return f;
 })();
 let myPhoto = null; // photo proposée par le service d'auth (résultat de findMyPhoto + aperçu), null si aucune
-const form = { face: FACES.includes(localStorage.getItem('hitsterFace')) ? localStorage.getItem('hitsterFace') : null,
+// Avatar personnel (photo prise ou image importée sur cet appareil), réduit en JPEG 128×128 et gardé en data URL ; 'custom' dans form.face
+let customAvatar = localStorage.getItem('hitsterCustomAvatar');
+if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(customAvatar || '')) customAvatar = null;
+const form = { face: FACES.includes(localStorage.getItem('hitsterFace')) || (localStorage.getItem('hitsterFace') === 'custom' && customAvatar) ? localStorage.getItem('hitsterFace') : null,
   name: localStorage.getItem('hitsterName') || '', code: (new URLSearchParams(location.search).get('room') || '').toUpperCase() };
 
 // Lien d'invitation /join/<code>/<jeton> : accès invité (sans authentification), pour rejoindre uniquement
@@ -196,7 +199,7 @@ let avatarOpen = false; // fenêtre « Choisir mon avatar » ouverte (accueil / 
  */
 function avatarButton() {
   const cur = chosenFace();
-  const face = `<img src="${esc(cur === '' ? myPhoto.preview : faceSrc(cur))}" alt="">`;
+  const face = `<img src="${esc(cur === '' ? myPhoto.preview : cur === 'custom' ? customAvatar : faceSrc(cur))}" alt="">`;
   return `<button type="button" class="pick-av" data-act="avatarOpen" aria-label="Changer d’avatar" title="Changer d’avatar">${face}<span class="pick-edit" aria-hidden="true">✎</span></button>`;
 }
 
@@ -207,10 +210,13 @@ function avatarButton() {
 function avatarModal() {
   const cur = chosenFace();
   const photoOpt = myPhoto ? `<button type="button" class="face-opt photo${cur === '' ? ' sel' : ''}" data-act="pickFace" data-f="" role="radio" aria-checked="${cur === ''}" aria-label="Ma photo de profil"><img src="${esc(myPhoto.preview)}" alt=""></button>` : '';
+  const customOpt = customAvatar ? `<button type="button" class="face-opt${cur === 'custom' ? ' sel' : ''}" data-act="pickFace" data-f="custom" role="radio" aria-checked="${cur === 'custom'}" aria-label="Mon image personnelle"><img src="${esc(customAvatar)}" alt=""></button>` : '';
+  const uploads = `<label class="face-opt upload" title="Prendre une photo" aria-label="Prendre une photo">📷<input class="av-file" type="file" accept="image/*" capture="user" hidden></label>
+    <label class="face-opt upload" title="Importer une image de cet appareil" aria-label="Importer une image">🖼️<input class="av-file" type="file" accept="image/*" hidden></label>`;
   return `<div class="overlay modal-bg" data-act="avatarClose"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="av-title">
     <button class="modal-x" data-act="avatarClose" aria-label="Fermer">✕</button>
     <h2 id="av-title">Choisir mon avatar <a class="av-info" href="https://www.dicebear.com/styles/adventurer/" target="_blank" rel="noopener" title="Avatars « Adventurer » de Lisa Wischofsky, via DiceBear (CC BY 4.0)" aria-label="Crédits et licence des avatars (nouvelle fenêtre)">ⓘ</a></h2>
-    <div class="face-grid" role="radiogroup" aria-label="Choisir un avatar">${photoOpt}${FACES.map((f) => `<button type="button" class="face-opt${f === cur ? ' sel' : ''}" data-act="pickFace" data-f="${f}" role="radio" aria-checked="${f === cur}"><img src="${faceSrc(f)}" alt="" loading="lazy"></button>`).join('')}</div>
+    <div class="face-grid" role="radiogroup" aria-label="Choisir un avatar">${photoOpt}${customOpt}${uploads}${FACES.map((f) => `<button type="button" class="face-opt${f === cur ? ' sel' : ''}" data-act="pickFace" data-f="${f}" role="radio" aria-checked="${f === cur}"><img src="${faceSrc(f)}" alt="" loading="lazy"></button>`).join('')}</div>
   </div></div>`;
 }
 
@@ -370,23 +376,44 @@ async function loadMyPhoto() {
   myPhoto = photo;
   if (!S) { keepHomeForm(); render(); }
 }
+/**
+ * Recadre une image au carré et la réduit en JPEG (le serveur n'accepte que ≤ 40 Ko).
+ * @param {Blob} blob - Image source (photo prise ou fichier importé).
+ * @returns {Promise<string>} data URL JPEG 128×128.
+ */
+async function squareJpeg(blob, size = 128) {
+  const bmp = await createImageBitmap(blob);
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'), side = Math.min(bmp.width, bmp.height);
+  g.fillStyle = '#2a2142'; g.fillRect(0, 0, size, size); // fond pour les PNG transparents
+  g.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, size, size);
+  return c.toDataURL('image/jpeg', 0.82);
+}
+// Photo prise ou image importée depuis la fenêtre d'avatar : devient l'avatar « personnel » (mémorisé sur cet appareil)
+$app.addEventListener('change', async (e) => {
+  const input = e.target.closest('.av-file');
+  if (!input || !input.files[0]) return;
+  try {
+    const url = await squareJpeg(input.files[0]);
+    customAvatar = url; form.face = 'custom';
+    localStorage.setItem('hitsterCustomAvatar', url); localStorage.setItem('hitsterFace', 'custom');
+    avatarOpen = false; keepHomeForm(); render();
+  } catch { toast('Image illisible, essayez-en une autre.'); }
+});
 async function ensureAvatar() {
-  if (!S || S.guest || avatarTriedFor === S.code + S.you) return;
+  if (!S || avatarTriedFor === S.code + S.you) return;
   const mine = S.players.find((p) => p.id === S.you);
   if (!mine || mine.avatar || mine.face) return; // avatar illustré choisi à l'inscription : on ne cherche pas la photo
+  if (S.guest && !(customAvatar && form.face === 'custom')) return; // un invité n'a pas de photo de profil
   avatarTriedFor = S.code + S.you;
+  if (customAvatar && form.face === 'custom') return send({ t: 'avatar', data: customAvatar.split(',')[1] }); // image personnelle choisie à l'inscription
   try {
     const photo = myPhoto || await findMyPhoto();
     console.info('[hitster] photo de profil :', photo ? photo.source : 'aucune (initiale)');
     if (!photo) return;
     if (photo.url) return send({ t: 'avatar', url: photo.url });
     if (!photo.blob) return;
-    const bmp = await createImageBitmap(photo.blob);
-    const c = document.createElement('canvas'); c.width = c.height = 96;
-    const g = c.getContext('2d'), side = Math.min(bmp.width, bmp.height);
-    g.fillStyle = '#2a2142'; g.fillRect(0, 0, 96, 96); // fond pour les PNG transparents
-    g.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 96, 96);
-    send({ t: 'avatar', data: c.toDataURL('image/jpeg', 0.82).split(',')[1] });
+    send({ t: 'avatar', data: (await squareJpeg(photo.blob)).split(',')[1] });
   } catch { /* pas de photo : sans importance */ }
 }
 

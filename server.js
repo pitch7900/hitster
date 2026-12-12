@@ -637,8 +637,8 @@ async function handle(room, player, m) {
       return;
     }
 
-    case 'avatar': // photo de profil (utilisateurs authentifiés seulement, une fois toutes les 5 s au plus)
-      if (player.guest) fail('Réservé aux utilisateurs connectés.');
+    case 'avatar': // photo de profil ou image personnelle (une fois toutes les 5 s au plus) ; un invité ne peut envoyer que sa propre image (data), jamais une URL à télécharger
+      if (player.guest && typeof m.url === 'string') fail('Réservé aux utilisateurs connectés.');
       if (player.avatarAt && Date.now() - player.avatarAt < 5000) return;
       player.avatarAt = Date.now();
       if (typeof m.url === 'string') { // photo externe : téléchargée hors de la file (ne bloque pas la partie), sans erreur visible si elle échoue
