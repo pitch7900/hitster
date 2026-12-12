@@ -260,7 +260,7 @@ async function drawCard(room) {
       if (c) {
         room.drawn.add(String(t.deezerId));
         c.preview = c.localAudio ? `/audio/${audioToken(c.id)}.mp3` : c.preview;
-        if (room.quiz === 'show' && c.show && showCoverUrl(room, c.show)) c.cover = showCoverUrl(room, c.show); // affiche du dessin animé à la place de la pochette d'album
+        if (isShowQuiz(room) && c.show && showCoverUrl(room, c.show)) c.cover = showCoverUrl(room, c.show); // affiche du dessin animé / film à la place de la pochette d'album
         warm(room);
         return c;
       }
@@ -280,7 +280,14 @@ function warm(room) {
   })().finally(() => { room.warming = false; });
 }
 
-// URL de l'affiche d'un dessin animé dans le dossier de la playlist active (room.coverSet), null si absente
+/**
+ * Indique si la salle utilise un quiz basé sur le champ `show` (dessin animé ou film) plutôt que sur l'artiste.
+ * @param {object} room - État de la salle courante.
+ * @returns {boolean} `true` si le mode de quiz est `'show'` ou `'movie'`.
+ */
+const isShowQuiz = (room) => room.quiz === 'show' || room.quiz === 'movie';
+
+// URL de l'affiche d'un dessin animé ou d'un film dans le dossier de la playlist active (room.coverSet), null si absente
 const showCoverUrl = (room, show) => (room.coverSet && showCoverFile(room.coverSet, showSlug(show)) ? `/cover/show/${room.coverSet}/${showSlug(show)}.jpg` : null);
 
 async function loadPlaylist(room, input) {
@@ -290,8 +297,8 @@ async function loadPlaylist(room, input) {
     const src = await loadSource(input);
     room.tracks = src.tracks;
     room.coverSet = input.replace(/^file:/, '').replace(/\.json$/, ''); // dossier d'affiches : playlists/covers/<nom de la playlist>/
-    // quiz : 'artist' (défaut) ou 'show' (le joueur doit trouver le dessin animé / film, champ "show" des titres)
-    room.quiz = src.quiz === 'show' && src.tracks.every((t) => t.show) ? 'show' : 'artist';
+    // quiz : 'artist' (défaut), 'show' (dessin animé) ou 'movie' (film), utilisant le champ "show" des titres
+    room.quiz = (src.quiz === 'show' || src.quiz === 'movie') && src.tracks.every((t) => t.show) ? src.quiz : 'artist';
     room.playlist = { status: 'ready', title: src.title, count: src.tracks.length, source: input.slice(0, 200), quiz: room.quiz };
   } catch (e) {
     room.playlist = { status: 'error', error: e.message };
@@ -391,9 +398,9 @@ function scheduleReveal(room) {
   }, wait);
 }
 
-// Question « quel est l'artiste ? » (ou « quel est le dessin animé ? » si room.quiz === 'show') : la bonne réponse + 7 autres au hasard de la playlist (noms distincts)
+// Question « quel est l'artiste ? » (ou dessin animé / film si isShowQuiz) : la bonne réponse + 7 autres au hasard de la playlist (noms distincts)
 const ARTIST_CHOICES = 8;
-const answerOf = (room, x) => (room.quiz === 'show' ? x.show : x.artist);
+const answerOf = (room, x) => (isShowQuiz(room) ? x.show : x.artist);
 function artistChoices(room, card) {
   const right = norm(answerOf(room, card));
   const seen = new Set([right]);
@@ -409,7 +416,7 @@ function artistChoices(room, card) {
 
 // Photos des artistes proposés (même ordre que les noms) ; null si la playlist n'en fournit pas
 function artistPictures(room, names) {
-  if (room.quiz === 'show') return names.map((n) => showCoverUrl(room, n)); // affiches des dessins animés proposés
+  if (isShowQuiz(room)) return names.map((n) => showCoverUrl(room, n)); // affiches des dessins animés ou films proposés
   const pics = new Map();
   for (const t of room.tracks) if (t.artistPicture && !pics.has(norm(t.artist))) pics.set(norm(t.artist), t);
   return names.map((n) => {

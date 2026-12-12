@@ -494,7 +494,7 @@ function rulesModal() {
     <h3>À son tour</h3>
     <ol>
       <li>On écoute l’extrait et on place la carte au bon endroit dans sa ligne de temps (du plus ancien au plus récent).</li>
-      <li>On choisit ${quizInfo().show ? 'le dessin animé' : 'l’artiste'} parmi 8 : une bonne réponse rapporte <b>1 jeton</b> (maximum ${r.maxTokens}).</li>
+      <li>On choisit ${quizInfo().thing} parmi 8 : une bonne réponse rapporte <b>1 jeton</b> (maximum ${r.maxTokens}).</li>
       <li>Les autres joueurs ont <b>15 s</b> pour miser ou passer, puis la carte se retourne toute seule.</li>
     </ol>
     <h3>Crier HITSTER</h3>
@@ -502,7 +502,7 @@ function rulesModal() {
     <h3>Jetons</h3>
     <ul>
       <li><b>1 jeton</b> : miser HITSTER sur un autre emplacement (perdu si le pari est faux).</li>
-      <li><b>+1 jeton</b> : trouver ${quizInfo().show ? 'le dessin animé' : 'l’artiste'} de son propre titre.</li>
+      <li><b>+1 jeton</b> : trouver ${quizInfo().thing} de son propre titre.</li>
     </ul>
     <button class="big" data-act="closeRules">Compris</button>
   </div></div>`;
@@ -856,11 +856,15 @@ setInterval(() => {
   if (mc && S.current.nextAt) mc.textContent = `${secs(S.current.nextAt)} s`;
 }, 250);
 
-// Question posée au joueur actif : l'artiste (défaut) ou le dessin animé / film si la playlist le demande (playlist.quiz === 'show')
+/**
+ * Retourne les libellés et l'icône de la question bonus posée au joueur actif selon le mode de la playlist (`artist`, `show` ou `movie`).
+ * @returns {{ show: boolean, question: string, thing: string, badge: string, emoji: string }} Métadonnées d'affichage de la question.
+ */
 function quizInfo() {
-  return S.playlist && S.playlist.quiz === 'show'
-    ? { show: true, question: 'Quel est le dessin animé ?', thing: 'le dessin animé', badge: '📺 Titre & mises', emoji: '📺' }
-    : { show: false, question: 'Quel est l’artiste ?', thing: 'l’artiste', badge: '🎤 Artiste & mises', emoji: '🎤' };
+  const q = S && S.playlist && S.playlist.quiz;
+  if (q === 'movie') return { show: true, question: 'Quel est le film ?', thing: 'le film', badge: '🎬 Film & mises', emoji: '🎬' };
+  if (q === 'show') return { show: true, question: 'Quel est le dessin animé ?', thing: 'le dessin animé', badge: '📺 Titre & mises', emoji: '📺' };
+  return { show: false, question: 'Quel est l’artiste ?', thing: 'l’artiste', badge: '🎤 Artiste & mises', emoji: '🎤' };
 }
 // Ligne affichée sous le titre d'une carte : le dessin animé s'il y en a un, sinon l'artiste
 const cardSub = (c) => c.show || c.artist;
