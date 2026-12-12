@@ -11,8 +11,6 @@ const saveGames = () => localStorage.setItem('hitsterGames', JSON.stringify(game
 let playHere = true;
 let revealClosed = -1;       // seq du tour dont la fenêtre de résultat a été fermée
 let lastSeq = -1;
-let plInput = '';          // contenu du champ playlist (conservé entre les rendus)
-let plEditOpen = false;    // tiroir « Changer de playlist » ouvert (lobby) ?
 let lastRevealSeq = -1;
 let seenBets = null;       // dernier état de mises déjà mis en avant
 let waitingJoin = false; // arrivé en cours de partie : en attente de la fin du tour
@@ -264,41 +262,44 @@ function closeModal() {
 
 /**
  * Génère le bloc HTML de la playlist sélectionnée pour la salle (lobby).
- * Affiche un vinyle stylisé, le titre et le nombre de titres, ainsi qu'un tiroir d'édition pour l'hôte.
+ * Affiche un vinyle stylisé, le titre et le nombre de titres, ainsi que les playlists prédéfinies pour l'hôte.
  * @param {boolean} isHost - Indique si le joueur courant est l'hôte de la salle.
  * @returns {string} Fragment HTML du panneau playlist.
  */
 function playlistPanel(isHost) {
   const pl = S.playlist;
   const loading = pl.status === 'loading';
-  const showEdit = isHost && plEditOpen;
-  let title = 'Aucune playlist', sub = 'Choisissez une source musicale', stateCls = '';
+  const vinyl = (cls) => `<div class="pl-vinyl ${cls}" aria-hidden="true"><span></span></div>`;
+  const state = (on) => !on ? '' : loading ? 'Chargement…' : pl.status === 'error' ? esc(pl.error || 'Erreur de chargement') : '✓ Sélectionnée';
+  const presets = isHost ? (S.presets || []) : [];
+  if (presets.length) {
+    return `<section class="lobby-card lobby-pl">
+      <div class="pl-presets">
+        ${presets.map((p) => {
+          const on = pl.source === 'file:' + p.file;
+          return `<button class="pl-preset ${on ? 'on' : ''} ${on && loading ? 'is-loading' : ''} ${on && pl.status === 'error' ? 'is-error' : ''}" data-act="preset" data-file="${esc(p.file)}" aria-pressed="${on}">
+            ${vinyl(on ? 'spin' : '')}
+            <span class="pl-preset-text"><span class="pl-preset-name">${esc(p.name)}</span>
+            <span class="pl-preset-count">${p.count} titres${on ? ` · ${state(true)}` : ''}</span></span>
+          </button>`;
+        }).join('')}
+      </div>
+    </section>`;
+  }
+  // non-hôte (ou aucune playlist prédéfinie) : simple affichage de la playlist choisie
+  let title = 'Aucune playlist', sub = 'En attente de l’hôte', stateCls = '';
   if (loading) { title = 'Chargement…'; sub = 'Récupération des titres en cours'; stateCls = 'is-loading'; }
   if (pl.status === 'ready') { title = pl.title; sub = `${pl.count} titres prêts à jouer`; stateCls = 'is-ready'; }
   if (pl.status === 'error') { title = 'Erreur de chargement'; sub = pl.error; stateCls = 'is-error'; }
   return `<section class="lobby-card lobby-pl ${stateCls}">
     <div class="pl-row">
-      <div class="pl-vinyl ${loading ? 'spin' : ''}" aria-hidden="true"><span></span></div>
+      ${vinyl(loading ? 'spin' : '')}
       <div class="pl-meta">
-        <div class="pl-kicker">Playlist active</div>
+        <div class="pl-kicker">Playlist</div>
         <div class="pl-title">${esc(title)}</div>
         <div class="pl-sub">${esc(sub)}</div>
       </div>
-      ${isHost ? `<button class="pill-btn pl-toggle" data-act="togglePl" aria-expanded="${showEdit}">${showEdit ? 'Fermer' : 'Lien Deezer'}</button>` : ''}
     </div>
-    ${isHost && (S.presets || []).length ? `<div class="pl-presets">
-      ${S.presets.map((p) => `<button class="pl-preset ${pl.source === 'file:' + p.file ? 'on' : ''}" data-act="preset" data-file="${esc(p.file)}">
-        <span class="pl-preset-name">${esc(p.name)}</span><span class="pl-preset-count">${p.count} titres</span></button>`).join('')}
-    </div>` : ''}
-    ${showEdit ? `<div class="pl-editor">
-      <div class="pl-input-wrap">
-        <input id="pl" placeholder="Lien ou ID de playlist Deezer" value="${esc(plInput)}">
-      </div>
-      <div class="pl-editor-btns">
-        <button class="ghost small" data-act="pastePlaylist" title="Coller depuis le presse-papiers">📋 Coller</button>
-        <button class="small" data-act="setPlaylist">Charger</button>
-      </div>
-    </div>` : ''}
   </section>`;
 }
 
@@ -479,8 +480,6 @@ function renderLobby() {
     </div>
 
     ${rulesOpen ? rulesModal() : ''}${S.startAt ? startOverlay() : ''}`;
-  const ta = document.getElementById('pl');
-  if (ta) ta.addEventListener('input', () => (plInput = ta.value));
 }
 
 function rulesModal() {
@@ -1001,31 +1000,11 @@ $app.addEventListener('click', (e) => {
       form.face = el.dataset.f || null; // '' = photo du service d'auth
       if (form.face) localStorage.setItem('hitsterFace', form.face); else localStorage.removeItem('hitsterFace');
       avatarOpen = false; return render();
-    case 'togglePl':
-      plEditOpen = !plEditOpen;
-      if (!plEditOpen) plInput = '';
-      render();
-      if (plEditOpen) { const inp = document.getElementById('pl'); if (inp) inp.focus(); }
-      return;
-    case 'setPlaylist': {
-      const inp = plInput;
-      plEditOpen = false;
-      return send({ t: 'setPlaylist', input: inp });
-    }
     case 'preset':
-      plEditOpen = false; plInput = '';
       return send({ t: 'setPlaylist', input: 'file:' + el.dataset.file });
     case 'closeReveal': // on peut fermer la fenêtre de résultat (ex. pour acheter une carte) ; elle ne revient pas pour ce tour
       if (e.target !== el && el.classList.contains('modal-bg')) return;
       revealClosed = S.current.seq; return render();
-    case 'pastePlaylist':
-      return (navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText() : Promise.reject())
-        .then((txt) => {
-          plInput = (txt || '').trim();
-          const inp = document.getElementById('pl');
-          if (inp) inp.value = plInput;
-          if (!plInput) toast('Presse-papiers vide.');
-        }, () => toast('Collage impossible : collez à la main dans le champ.'));
     case 'place': case 'hitster': return send({ t: act, slot: +el.dataset.slot });
     case 'guessArtist': return send({ t: 'guessArtist', index: +el.dataset.i });
     case 'dismissArtist': return send({ t: 'passArtist' });
@@ -1058,7 +1037,7 @@ $app.addEventListener('click', (e) => {
       return render();
     case 'leave':
       if (S && ['lobby', 'over'].includes(S.phase)) { games = games.filter((g) => g.code !== S.code); saveGames(); }
-      plEditOpen = false; rulesOpen = false;
+      rulesOpen = false;
       send({ t: 'leave' }); sess = null; S = null; waitingJoin = false; localStorage.removeItem('hitster'); audio.pause(); lastSeq = -1;
       if (games.length) send({ t: 'resume', games });
       return render();

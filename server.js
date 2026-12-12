@@ -507,7 +507,9 @@ async function handle(room, player, m) {
   switch (m.t) {
     case 'setPlaylist':
       if (!isHost || room.phase !== 'lobby' || room.startAt || room.dealing) fail('Réservé à l’hôte, dans le lobby.');
-      await loadPlaylist(room, String(m.input || '').slice(0, 100000));
+      // seules les playlists figées et vérifiées de playlists/ sont acceptées (plus de lien Deezer libre : années peu fiables)
+      if (!/^file:[\w.-]+\.json$/.test(String(m.input || ''))) fail('Playlist non autorisée.');
+      await loadPlaylist(room, String(m.input));
       return;
 
     case 'start': // distribue les cartes, puis décompte de START_DELAY_MS (rang + carte affichés) avant le premier tour

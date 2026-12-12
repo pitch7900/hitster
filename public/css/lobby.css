@@ -259,29 +259,26 @@ body:has(.lobby-dock) #toast { bottom: calc(86px + env(safe-area-inset-bottom));
 .pl-sub { font-size: .78rem; color: var(--muted); font-weight: 600; margin-top: 1px; }
 .lobby-pl.is-ready .pl-sub { color: var(--ok); }
 .lobby-pl.is-error .pl-sub, .lobby-pl.is-error .pl-title { color: var(--bad); }
-.pl-toggle { flex: none; padding: 7px 12px; font-size: .8rem; }
-
-.pl-editor {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, .08);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.pl-editor input { padding: 10px 12px; font-size: .9rem; background: rgba(13, 9, 25, .7); border: 1.5px solid rgba(255, 255, 255, .1); }
-.pl-editor input:focus { border-color: var(--accent); }
-.pl-presets { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.pl-presets { display: flex; flex-direction: column; gap: 10px; }
 .pl-preset {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  padding: 10px 12px; text-align: left; font-size: .9rem; min-height: 0;
-  background: rgba(255, 255, 255, .055); border: 1.5px solid rgba(255, 255, 255, .1); border-radius: 12px;
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  padding: 16px 14px; text-align: left; font-size: 1.05rem; min-height: 76px;
+  background: rgba(255, 255, 255, .05); border: 2px solid rgba(255, 255, 255, .1); border-radius: 16px;
+  opacity: .72; transition: transform .15s, opacity .15s, border-color .15s, background .15s;
 }
-.pl-preset.on { border-color: var(--accent2); background: rgba(255, 200, 61, .12); }
-.pl-preset-name { font-weight: 700; }
-.pl-preset-count { color: var(--muted); font-size: .8rem; flex: none; }
-.pl-editor-btns { display: flex; gap: 8px; }
-.pl-editor-btns button { flex: 1; padding: 9px 12px; font-size: .88rem; }
+.pl-preset .pl-vinyl { width: 52px; height: 52px; }
+.pl-preset.on {
+  opacity: 1; transform: scale(1.02);
+  border-color: var(--accent2);
+  background: linear-gradient(135deg, rgba(255, 200, 61, .22), rgba(255, 61, 129, .12));
+  box-shadow: 0 0 0 3px rgba(255, 200, 61, .22), 0 8px 22px rgba(0, 0, 0, .4);
+}
+.pl-preset.on.is-error { border-color: var(--bad); box-shadow: 0 0 0 3px rgba(255, 80, 80, .2); }
+.pl-preset-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pl-preset-name { font-weight: 800; font-size: 1.1rem; }
+.pl-preset-count { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.pl-preset.on .pl-preset-count { color: var(--accent2); }
+.pl-preset.on.is-error .pl-preset-count { color: var(--bad); }
 
 /* Dock fixe en bas de l'écran (action principale sous le pouce) */
 .lobby-dock {
