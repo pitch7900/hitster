@@ -183,6 +183,8 @@ function shuffle(a) {
   return a;
 }
 const send = (ws, msg) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); };
+// Emplacement jouable : jamais entre deux cartes de même année (le placement y serait indécidable)
+const slotAllowed = (tl, slot) => slot === 0 || slot === tl.length || tl[slot - 1].year !== tl[slot].year;
 const slotOk = (tl, slot, y) => (slot === 0 || tl[slot - 1].year <= y) && (slot === tl.length || y <= tl[slot].year);
 function insertSorted(tl, card) {
   let i = 0;
@@ -344,8 +346,8 @@ const revealAt = (cur) => Math.min(cur.artistGuess ? cur.deadline : Infinity, cu
 const readyEarly = (room) => !!room.cur.artistGuess && undecided(room).length === 0;
 
 function canBet(room, p) {
-  const cur = room.cur, n = room.players[room.turn].timeline.length + 1;
-  const free = Array.from({ length: n }, (_, i) => i).some((s) => s !== cur.slot && !cur.challenges.some((c) => c.slot === s));
+  const cur = room.cur, tl = room.players[room.turn].timeline;
+  const free = Array.from({ length: tl.length + 1 }, (_, i) => i).some((s) => slotAllowed(tl, s) && s !== cur.slot && !cur.challenges.some((c) => c.slot === s));
   return p.tokens >= 1 && free;
 }
 // Joueurs connectés qui n'ont ni misé ni passé et qui pourraient encore miser
@@ -527,6 +529,7 @@ async function handle(room, player, m) {
       if (!isActive || room.phase !== 'placing') fail('Ce n’est pas le moment.');
       const slot = Number(m.slot);
       if (!Number.isInteger(slot) || slot < 0 || slot > active.timeline.length) fail('Emplacement invalide.');
+      if (!slotAllowed(active.timeline, slot)) fail('Impossible entre deux cartes de la même année.');
       room.cur.slot = slot;
       room.cur.hardEnd = Math.max(room.cur.startedAt + CLIP_MS, Date.now() + MIN_BET_MS);
       room.cur.artistOptions = artistChoices(room, room.cur.card);
@@ -551,6 +554,7 @@ async function handle(room, player, m) {
       const slot = Number(m.slot);
       const tl = active.timeline;
       if (!Number.isInteger(slot) || slot < 0 || slot > tl.length) fail('Emplacement invalide.');
+      if (!slotAllowed(tl, slot)) fail('Impossible entre deux cartes de la même année.');
       if (player.tokens < 1) fail('Pas assez de jetons.');
       if (slot === room.cur.slot) fail('Même emplacement que le joueur actif.');
       if (room.cur.challenges.some((c) => c.slot === slot)) fail('Un jeton est déjà posé ici.');

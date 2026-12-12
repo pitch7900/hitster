@@ -344,6 +344,8 @@ body.my-turn .bottom-bar { background: linear-gradient(to top, rgba(9, 31, 21, .
 /* Emplacements de placement validé & de pari HITSTER */
 .slot.wide { width: 76px; }
 .slot-ico { font-size: 1.25rem; line-height: 1; }
+.slot-av .avatar { width: 40px; height: 40px; font-size: 1.1rem; }
+.slot-av .avatar::after { display: none; }
 .slot-who { font-size: .72rem; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slot.mine {
   border: 2px solid var(--accent2);

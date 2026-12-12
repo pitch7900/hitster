@@ -468,7 +468,8 @@ function timelineHtml(owner, opts = {}) {
   const isActiveBoard = opts.board;
   let h = '';
   for (let i = 0; i <= tl.length; i++) {
-    h += slotHtml(i, owner, isActiveBoard);
+    // cartes de même année : affichées à la suite, sans emplacement entre elles
+    if (!(i > 0 && i < tl.length && tl[i - 1].year === tl[i].year)) h += slotHtml(i, owner, isActiveBoard);
     if (i < tl.length) {
       const c = tl[i];
       const hl = cur && cur.card && cur.card.id === c.id && S.phase === 'reveal' ? (cur.result.type === 'lost' ? '' : 'ok') : '';
@@ -495,8 +496,8 @@ function slotHtml(i, owner, board) {
   }
   if (S.phase === 'challenge') {
     const hit = cur.challenges.find((c) => c.slot === i);
-    if (cur.slot === i) return `<div class="slot mine wide" data-focus="${i}"><span class="slot-ico">🎯</span><span class="slot-who">${esc(owner.name)}</span></div>`;
-    if (hit) return `<div class="slot hit wide" data-focus="${i}"><span class="slot-ico">🔥</span><span class="slot-who">${esc(byId(hit.playerId).name)}</span></div>`;
+    if (cur.slot === i) return `<div class="slot mine wide" data-focus="${i}"><span class="slot-av">${avatarHtml(owner)}</span><span class="slot-who">${esc(owner.name)}</span></div>`;
+    if (hit) return `<div class="slot hit wide" data-focus="${i}"><span class="slot-av">${avatarHtml(byId(hit.playerId))}</span><span class="slot-who">${esc(byId(hit.playerId).name)}</span></div>`;
     const can = !imActive && me().tokens >= 1 && !cur.challenges.some((c) => c.playerId === S.you) && !cur.passes.includes(S.you);
     return can
       ? `<button class="slot hitbtn wide" data-act="hitster" data-slot="${i}"><span class="slot-ico">🔥</span><span class="slot-hit-txt">HITSTER</span><span class="slot-cost">−1 🪙</span></button>`
