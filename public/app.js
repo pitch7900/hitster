@@ -815,22 +815,22 @@ function startOverlay() {
   const order = S.startOrder || [];
   const rank = order.indexOf(S.you);
   const me = byId(S.you), card = me && me.timeline[0];
-  const rankTxt = rank < 0 ? '' : `Vous êtes le <b>${ORDINALS[rank] || (rank + 1) + 'ᵉ'}</b> à jouer${rank === 0 ? ' !' : ''}`;
+  const rankTxt = rank < 0 ? '' : `Vous êtes le <b>${ORDINALS[rank] || (rank + 1) + 'ᵉ'}</b> à jouer`;
   const list = order.map((id, i) => {
     const p = byId(id);
     if (!p) return '';
-    return `<li class="${id === S.you ? 'me' : ''}"><span class="n">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="yr">${p.timeline[0] ? p.timeline[0].year : ''}</span></li>`;
+    return `<li class="${id === S.you ? 'me' : ''}"><span class="n">${i + 1}</span>${avatarHtml(p)}<span class="nm">${esc(p.name)}${id === S.you ? ' <small>(vous)</small>' : ''}</span><span class="yr">${p.timeline[0] ? p.timeline[0].year : ''}</span></li>`;
   }).join('');
   const cardHtml = card
     ? `<div class="start-card">${card.cover ? `<img src="${esc(card.cover)}" alt="">` : ''}
-        <div class="start-card-txt"><div class="muted">Votre carte de départ</div><div class="year">${card.year}</div>
+        <div class="start-card-txt"><div class="kick">Votre carte de départ</div><div class="year">${card.year}</div>
         <div class="t">${esc(card.title)}</div><div class="a">${esc(cardSub(card))}</div></div></div>`
     : '';
   return `<div class="overlay"><div class="overlay-box start-box">
-    <div>La partie commence dans</div><div class="bignum" id="startcount">5</div>
+    <div class="start-top"><div class="kick">La partie commence dans</div><div class="bignum" id="startcount">5</div></div>
     ${rankTxt ? `<div class="start-rank">${rankTxt}</div>` : ''}
     ${cardHtml}
-    ${list ? `<ol class="start-order">${list}</ol><div class="muted start-hint">Le plus ancien commence. Soyez prêts !</div>` : '<div class="muted">Soyez prêts !</div>'}
+    ${list ? `<div class="kick start-order-title">Ordre de jeu <span>· le plus ancien commence</span></div><ol class="start-order">${list}</ol>` : ''}
   </div></div>`;
 }
 // Décompte avant le début de la partie (affiché pour tous, un tic sonore par seconde)
