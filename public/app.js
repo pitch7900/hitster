@@ -533,7 +533,7 @@ function phaseHeaderHtml() {
  */
 function statusText() {
   const a = byId(S.turnId), imActive = S.turnId === S.you, cur = S.current;
-  if (S.phase === 'placing') return imActive ? 'Écoutez l’extrait et touchez un emplacement <b>＋</b> dans votre ligne de temps.' : `<b>${esc(a.name)}</b> écoute et place sa carte…`;
+  if (S.phase === 'placing') return imActive ? '' : `<b>${esc(a.name)}</b> écoute et place sa carte…`;
   if (S.phase === 'challenge') {
     const waiting = cur.pending.map((id) => esc(byId(id).name)).join(', ');
     if (!cur.artistAnswered) return imActive ? 'Carte placée ! Choisissez l’artiste pour gagner +1 🪙.'
@@ -649,7 +649,7 @@ function renderGame() {
     <div class="game">
       <section class="game-card game-stage">
         ${phaseHeaderHtml()}
-        <div class="status">${statusText()}</div>
+        ${statusText() ? `<div class="status">${statusText()}</div>` : ''}
         ${mystery ? mysteryPlayerHtml() : ''}
         ${actionsHtml()}
         <div class="tl-head">
@@ -671,7 +671,6 @@ function renderGame() {
       <section class="game-card scoreboard">
         <div class="card-head">
           <h2>🏆 Classement</h2>
-          <span class="goal-pill">Objectif ${S.rules.win} cartes</span>
         </div>
         <div class="score-list">${boardOrder(!!rm).map(scoreItemHtml).join('')}</div>
       </section>
