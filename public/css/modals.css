@@ -108,7 +108,7 @@
   border: 1.5px solid rgba(255, 255, 255, .1);
   transition: transform .12s, border-color .15s, background .15s;
 }
-.artist-choice:hover { border-color: var(--accent2); background: rgba(255, 200, 61, .12); filter: none; }
+/* Pas de :hover ici : sur mobile il reste « collé » et préselectionnerait une case ; le clic ferme la modale de toute façon */
 .artist-choice:active { transform: scale(.96); }
 .artist-photo {
   position: relative;
