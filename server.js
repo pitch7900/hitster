@@ -176,6 +176,22 @@ function newCode() {
     if (!rooms.has(c)) return c;
   }
 }
+// Niveaux de difficulté (choisis par l'hôte au lobby) : la pioche se construit d'après `difficulty` des titres (1 facile … 3 difficile)
+const LEVELS = ['easy', 'normal', 'hard'];
+const EASY_MIN = 30;                       // sous ce nombre de titres faciles, le niveau « simple » retombe sur toute la playlist
+const HARD_WEIGHT = { 1: 1, 2: 2, 3: 3 };  // niveau « difficile » : un titre difficile a 3 fois plus de chances d'être tiré tôt qu'un facile
+function buildDeck(tracks, level) {
+  if (level === 'easy') {
+    const easy = tracks.filter((t) => t.difficulty === 1);
+    if (easy.length >= EASY_MIN) return shuffle(easy);
+  }
+  if (level === 'hard') {
+    // tirage pondéré sans remise (Efraimidis-Spirakis) : clé = u^(1/poids), on pioche par la fin (pop) donc les plus grandes clés d'abord
+    return tracks.map((t) => ({ t, k: Math.pow((crypto.randomInt(1, 2 ** 31)) / 2 ** 31, 1 / (HARD_WEIGHT[t.difficulty] || 2)) }))
+      .sort((a, b) => a.k - b.k).map((x) => x.t);
+  }
+  return shuffle(tracks.slice());
+}
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) {
     const j = crypto.randomInt(i + 1);
@@ -202,7 +218,7 @@ const cleanName = (n) => String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim(
 function createRoom() {
   const room = {
     code: newCode(), invite: crypto.randomBytes(12).toString('base64url'), hostId: null, players: [], phase: 'lobby',
-    playlist: { status: 'none' }, tracks: [], deck: [], waiting: [], drawn: new Set(),
+    playlist: { status: 'none' }, level: 'normal', tracks: [], deck: [], waiting: [], drawn: new Set(),
     turn: 0, cur: null, seq: 0, winnerId: null, queue: Promise.resolve(), touched: Date.now(),
   };
   rooms.set(room.code, room);
@@ -237,7 +253,7 @@ function viewFor(room, pid) {
     code: room.code, you: pid, guest: isGuest, invite: isGuest ? undefined : room.invite, hostId: room.hostId, phase: room.phase, startAt: room.startAt || null, now: Date.now(),
     startOrder: room.startAt && room.startOrder ? room.startOrder.filter((id) => room.players.some((p) => p.id === id)) : null, // ordre de jeu annoncé pendant le décompte
     turnId: active ? active.id : null, current,
-    playlist: room.playlist, presets: room.phase === 'lobby' && pid === room.hostId ? listPresets() : undefined, deckLeft: room.deck.length, winnerId: room.winnerId,
+    playlist: room.playlist, level: room.level, presets: room.phase === 'lobby' && pid === room.hostId ? listPresets() : undefined, deckLeft: room.deck.length, winnerId: room.winnerId,
     rules: { win: WIN_CARDS, maxTokens: MAX_TOKENS, buyCost: BUY_COST, maxPlayers: MAX_PLAYERS },
     players: room.players.map((p) => ({
       id: p.id, name: p.name, tokens: p.tokens, connected: !!p.ws, guest: !!p.guest, avatar: p.avatar ? '/avatar/' + p.avatar + '.jpg' : null, face: p.face || null, timeline: p.timeline.map(pub),
@@ -312,7 +328,7 @@ async function loadPlaylist(room, input) {
 // chacun voie sa carte et son rang pendant ces secondes ; le premier tour ne commence qu'à la fin (beginGame).
 async function dealGame(room) {
   if (room.playlist.status !== 'ready') throw new Error('Chargez une playlist d’abord.');
-  room.deck = shuffle(room.tracks.slice());
+  room.deck = buildDeck(room.tracks, room.level);
   room.drawn = new Set(); room.waiting = [];
   room.winnerId = null; room.cur = null; room.seq = 0;
   const players = room.players.slice(); // la distribution est asynchrone : on travaille sur un instantané
@@ -522,6 +538,12 @@ async function handle(room, player, m) {
       // seules les playlists figées et vérifiées de playlists/ sont acceptées (plus de lien Deezer libre : années peu fiables)
       if (!/^file:[\w.-]+\.json$/.test(String(m.input || ''))) fail('Playlist non autorisée.');
       await loadPlaylist(room, String(m.input));
+      return;
+
+    case 'setLevel':
+      if (!isHost || room.phase !== 'lobby' || room.startAt || room.dealing) fail('Réservé à l’hôte, dans le lobby.');
+      if (!LEVELS.includes(m.level)) fail('Niveau inconnu.');
+      room.level = m.level;
       return;
 
     case 'start': // distribue les cartes, puis décompte de START_DELAY_MS (rang + carte affichés) avant le premier tour

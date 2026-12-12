@@ -296,6 +296,24 @@ function closeModal() {
   </div></div>`;
 }
 
+// Niveau de difficulté du lobby : l'hôte choisit, les autres voient le niveau retenu
+const LEVEL_INFO = {
+  easy: { label: 'Simple', desc: 'Seulement des titres faciles et populaires.' },
+  normal: { label: 'Normal', desc: 'Tous les titres de la playlist.' },
+  hard: { label: 'Difficile', desc: 'Tous les titres, mais les plus difficiles sortent en premier.' },
+};
+function levelPanel(isHost) {
+  const cur = S.level || 'normal';
+  const seg = Object.entries(LEVEL_INFO).map(([k, v]) => isHost
+    ? `<button class="lvl ${k === cur ? 'on' : ''}" data-act="setLevel" data-level="${k}" aria-pressed="${k === cur}">${v.label}</button>`
+    : `<span class="lvl ${k === cur ? 'on' : ''}">${v.label}</span>`).join('');
+  return `<section class="lobby-card lobby-level">
+    <div class="card-head"><h2>Difficulté</h2></div>
+    <div class="lvl-seg" role="group" aria-label="Niveau de difficulté">${seg}</div>
+    <p class="lvl-desc">${LEVEL_INFO[cur].desc}</p>
+  </section>`;
+}
+
 /**
  * Génère le bloc HTML de la playlist sélectionnée pour la salle (lobby).
  * Affiche un vinyle stylisé, le titre et le nombre de titres, ainsi que les playlists prédéfinies pour l'hôte.
@@ -523,6 +541,7 @@ function renderLobby() {
       </section>
 
       ${playlistPanel(isHost)}
+      ${levelPanel(isHost)}
     </div>
 
     <div class="lobby-dock">
@@ -1089,6 +1108,7 @@ $app.addEventListener('click', (e) => {
       form.face = el.dataset.f || null; // '' = photo du service d'auth
       if (form.face) localStorage.setItem('hitsterFace', form.face); else localStorage.removeItem('hitsterFace');
       avatarOpen = false; return render();
+    case 'setLevel': return send({ t: 'setLevel', level: el.dataset.level });
     case 'preset':
       return send({ t: 'setPlaylist', input: 'file:' + el.dataset.file });
     case 'closeReveal': // on peut fermer la fenêtre de résultat (ex. pour acheter une carte) ; elle ne revient pas pour ce tour

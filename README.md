@@ -106,6 +106,7 @@ Room = {
   startOrder: string[] | null,   // ids des joueurs dans l'ordre de jeu, fixé par dealGame et annoncé pendant le décompte ; null sinon
   dealing: boolean,              // distribution des cartes de départ en cours (les join sont refusés)
   drawn: Set<string>             // ids Deezer déjà tirés dans la partie : la pioche n'en redonne jamais deux fois le même
+  level: 'easy' | 'normal' | 'hard'  // difficulté choisie par l'hôte au lobby (défaut 'normal'), appliquée par buildDeck() à chaque dealGame
 }
 
 Player = {
@@ -150,7 +151,7 @@ Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, 
 { t: 'state', s: {
   code, you /* mon playerId */, guest /* suis-je un invité ? */, invite /* jeton d'invitation, absent pour un invité */, hostId, phase, turnId /* id du joueur actif */,
   startAt /* fin du décompte de départ (horloge serveur), null sinon */, startOrder /* ids dans l'ordre de jeu pendant le décompte, null sinon */,
-  playlist, presets /* hôte au lobby seulement : [{file, name, count}] des playlists figées de playlists/ */, deckLeft, winnerId,
+  playlist, level /* 'easy' | 'normal' | 'hard' */, presets /* hôte au lobby seulement : [{file, name, count}] des playlists figées de playlists/ */, deckLeft, winnerId,
   rules: { win, maxTokens, buyCost, maxPlayers },
   players: [{ id, name, tokens, connected, guest, avatar /* '/avatar/<jeton>.jpg' ou null */, face /* id d'avatar illustré ou null */, timeline: pub(Card)[] }],
   current: null | {                     // absent au lobby et à la fin
@@ -180,6 +181,7 @@ Endpoints `/ws` (derrière le SSO Traefik) et `/ws-guest?room=<code>&t=<jeton>` 
 | `rejoin` | `code`, `playerId` | reconnexion (sur `/ws-guest` : seulement pour un joueur invité) | rattache la socket au joueur (état conservé) |
 | `leave` | – | tous | quitte (retiré au lobby, sinon simplement déconnecté) |
 | `setPlaylist` | `input` | hôte, lobby | charge une playlist figée : uniquement `file:nom.json` (boutons « Playlists prêtes à jouer » du lobby), toute autre entrée (lien Deezer…) est refusée |
+| `setLevel` | `level` (`easy`/`normal`/`hard`) | hôte, lobby (pas pendant le décompte) | choisit la difficulté de la pioche (voir `buildDeck`) |
 | `start` | – | hôte, lobby | `dealGame` : mélange, distribue 1 carte chacun, fixe `startOrder` ; puis décompte de `START_DELAY_MS` (cartes et rangs visibles) ; puis `beginGame` démarre le 1er tour |
 | `place` | `slot` | actif, `placing` | fixe l'emplacement, crée `artistOptions`, passe en `challenge` |
 | `skip` | – | actif, `placing` | −1 jeton, nouvelle carte (plus de bouton dans le client) |
@@ -195,6 +197,16 @@ Endpoints `/ws` (derrière le SSO Traefik) et `/ws-guest?room=<code>&t=<jeton>` 
 | `restart` | – | hôte, `over` | retour au lobby, scores remis à zéro |
 
 Routes HTTP : `GET /health` (`ok`), `GET /join/:code/:jeton` (page d'invitation : `index.html` si code + jeton valides, sinon 404), `GET /audio/:token.mp3`, `GET /cover/:id.jpg`, `GET /cover/show/:playlist/:slug.jpg` (affiche d'un dessin animé de `playlists/covers/<playlist>/`, slug `[a-z0-9-]`, sous `/cover/` pour rester couverte par le routeur invité), `GET /avatar/:jeton.jpg` (photo de profil d'un joueur authentifié, en mémoire, jeton aléatoire, type MIME détecté), `GET /artist/:id.jpg` (photo d'artiste : téléchargée une fois depuis le CDN Deezer puis servie depuis le cache disque), statiques de `public/`.
+
+## Difficulté
+
+Au lobby, l'hôte choisit **Simple / Normal / Difficile** (carte « Difficulté », `levelPanel()`, action `setLevel`, `room.level`, visible en lecture seule par les autres joueurs). Le niveau s'applique à la construction de la pioche par `buildDeck(tracks, level)` (`server.js`), d'après le champ `difficulty` (1 facile … 3 difficile, voir [Playlists](#playlists) et `scripts/add-rank.js`) :
+
+- **Simple** : uniquement les titres `difficulty: 1` (faciles et populaires), mélangés. Si la playlist en a moins de `EASY_MIN` (30), repli sur toute la playlist.
+- **Normal** : tous les titres, mélangés (comportement d'origine).
+- **Difficile** : tous les titres, mais tirage pondéré sans remise (poids 3 pour un titre difficile, 2 pour un moyen ou sans difficulté, 1 pour un facile) : les titres difficiles sortent en premier, puis les normaux, puis les simples, sans être exclusifs.
+
+Les 8 choix de la question bonus (artistes, dessins animés…) restent tirés dans toute la playlist, quel que soit le niveau. Le niveau est conservé par la salle d'une partie à l'autre.
 
 ## Machine à états et minuteries
 
