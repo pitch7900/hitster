@@ -1,6 +1,6 @@
 # Hitster Web
 
-Version web multijoueur de Hitster (règles « Original »), pensée pour jouer **à plusieurs en ligne, surtout sur mobile**. Un seul fournisseur de musique : l'**API publique Deezer** (extraits de 30 s uniquement). Interface en français.
+Version web multijoueur de Hitster (règles « Original »), pensée pour jouer **à plusieurs en ligne, surtout sur mobile**. Fournisseur de musique : l'**API publique Deezer** (extraits de 30 s uniquement) ; quelques titres absents de Deezer viennent de l'API publique **iTunes** (même durée d'extrait, voir [Playlists](#playlists)). Interface en français.
 
 Ce document est écrit pour qu'un développeur ou un agent IA puisse comprendre le projet et le modifier sans tout relire. Sections : [Lancer](#lancer) · [Règles](#règles-du-jeu) · [Architecture](#architecture) · [Structures de données](#structures-de-données) · [Protocole WebSocket](#protocole-websocket) · [Machine à états](#machine-à-états-et-minuteries) · [Invités](#invités-liens-dinvitation) · [Client](#client-public) · [Playlists](#playlists) · [Cache](#cache-disque) · [Conventions et pièges](#conventions-et-pièges)
 
@@ -148,7 +148,7 @@ Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, 
 { t: 'state', s: {
   code, you /* mon playerId */, guest /* suis-je un invité ? */, invite /* jeton d'invitation, absent pour un invité */, hostId, phase, turnId /* id du joueur actif */,
   startAt /* fin du décompte de départ (horloge serveur), null sinon */, startOrder /* ids dans l'ordre de jeu pendant le décompte, null sinon */,
-  playlist, deckLeft, winnerId,
+  playlist, presets /* hôte au lobby seulement : [{file, name, count}] des playlists figées de playlists/ */, deckLeft, winnerId,
   rules: { win, maxTokens, buyCost, maxPlayers },
   players: [{ id, name, tokens, connected, guest, avatar /* '/avatar/<jeton>.jpg' ou null */, timeline: pub(Card)[] }],
   current: null | {                     // absent au lobby et à la fin
@@ -177,7 +177,7 @@ Endpoints `/ws` (derrière le SSO Traefik) et `/ws-guest?room=<code>&t=<jeton>` 
 | `closeRoom` | `code`, `playerId` | accueil, joueur authentifié de la salle | ferme la salle (minuteurs neutralisés, joueurs restants notifiés) uniquement si plus aucun utilisateur authentifié n'est en ligne (`authOnline` dans `games`) |
 | `rejoin` | `code`, `playerId` | reconnexion (sur `/ws-guest` : seulement pour un joueur invité) | rattache la socket au joueur (état conservé) |
 | `leave` | – | tous | quitte (retiré au lobby, sinon simplement déconnecté) |
-| `setPlaylist` | `input` | hôte, lobby | charge une playlist (voir `loadSource`) |
+| `setPlaylist` | `input` | hôte, lobby | charge une playlist (voir `loadSource`) ; `file:nom.json` pour une playlist figée (boutons « Playlists prêtes à jouer » du lobby) |
 | `start` | – | hôte, lobby | `dealGame` : mélange, distribue 1 carte chacun, fixe `startOrder` ; puis décompte de `START_DELAY_MS` (cartes et rangs visibles) ; puis `beginGame` démarre le 1er tour |
 | `place` | `slot` | actif, `placing` | fixe l'emplacement, crée `artistOptions`, passe en `challenge` |
 | `skip` | – | actif, `placing` | −1 jeton, nouvelle carte (plus de bouton dans le client) |
@@ -192,7 +192,7 @@ Endpoints `/ws` (derrière le SSO Traefik) et `/ws-guest?room=<code>&t=<jeton>` 
 | `avatar` | `data` (image en base64) **ou** `url` | utilisateur authentifié (pas un invité), toute phase | enregistre sa photo de profil (JPEG/PNG/WebP ≤ 40 Ko, format vérifié sur les octets de tête, une fois / 5 s) ; avec `url`, le serveur télécharge lui-même la photo si l'hôte est en `*.googleusercontent.com` (https, sans redirection), échec silencieux ; visible dans `players[].avatar` |
 | `restart` | – | hôte, `over` | retour au lobby, scores remis à zéro |
 
-Routes HTTP : `GET /health` (`ok`), `GET /join/:code/:jeton` (page d'invitation : `index.html` si code + jeton valides, sinon 404), `GET /audio/:token.mp3`, `GET /cover/:id.jpg`, `GET /avatar/:jeton.jpg` (photo de profil d'un joueur authentifié, en mémoire, jeton aléatoire, type MIME détecté), `GET /artist/:id.jpg` (photo d'artiste : téléchargée une fois depuis le CDN Deezer puis servie depuis le cache disque), statiques de `public/`.
+Routes HTTP : `GET /health` (`ok`), `GET /join/:code/:jeton` (page d'invitation : `index.html` si code + jeton valides, sinon 404), `GET /audio/:token.mp3`, `GET /cover/:id.jpg`, `GET /cover/show/:slug.jpg` (affiche d'un dessin animé de `playlists/covers/`, slug `[a-z0-9-]`, sous `/cover/` pour rester couverte par le routeur invité), `GET /avatar/:jeton.jpg` (photo de profil d'un joueur authentifié, en mémoire, jeton aléatoire, type MIME détecté), `GET /artist/:id.jpg` (photo d'artiste : téléchargée une fois depuis le CDN Deezer puis servie depuis le cache disque), statiques de `public/`.
 
 ## Machine à états et minuteries
 
@@ -228,10 +228,10 @@ Le site est derrière le SSO Traefik (`global-auth`), mais on peut inviter des *
 - Les clics passent par **un seul écouteur délégué** sur `#app` : tout élément avec `data-act="<action>"` envoie `{t: action}` (+ `data-slot`, `data-i`) ; les actions purement locales sont dans le `switch` (`sound`, `replay`, `view`, `copyLink`, `leave`…). Une action inconnue est envoyée telle quelle au serveur.
 - Fond vert (`body.my-turn`) pendant son propre tour ; compte à rebours (`#countdown`, `#nextcount`) rafraîchi par un `setInterval` ; la ligne de temps se recentre (`focusBets`) sur le dernier emplacement placé/misé (`data-focus`).
 - Page de jeu : état du tour, disque de progression de l’extrait avec le logo au centre (`.disc::after`), dont l’anneau montre l’écoute de l’extrait (repart à zéro quand on réécoute en cliquant sur le disque) ; la barre dessous montre la durée du tour (30 s depuis `startedAt`, envoyé dans `current.startedAt`/`clipMs`) et ne se remet jamais à zéro ; aucun temps chiffré n’est affiché, ligne de temps du joueur actif, puis encart **Classement** (trié par cartes, puis jetons ; pastille `avatarHtml` devant chaque nom, comme au lobby ; un clic sur un joueur déplie/replie sa ligne de temps juste dessous, état gardé dans `openTl`) et une **barre fixe en bas de l'écran** (`.bottom-bar`, à l'écart des boutons de jeu) : code de la salle, « Quitter la partie » (rouge) et bouton son 🔊/🔇. « 👑 Passer le tour du joueur » (hôte, hors de son tour) est dans les actions de l'hôte en haut de page, avec « Forcer la révélation ».
-- `revealModal()` : fenêtre de résultat de fin de tour pour tous. `artistModal()` : choix d'artiste avec photos (2 colonnes, repli sur l'initiale si pas de photo ou image en erreur).
+- `revealModal()` : fenêtre de résultat de fin de tour pour tous. `artistModal()` : choix d'artiste avec photos (2 colonnes, repli sur l'initiale si pas de photo ou image en erreur). Avec une playlist `quiz: "show"`, `artistPics` contient les affiches `/cover/show/<slug>.jpg` des 8 dessins animés proposés (affichées en carré au-dessus du nom ; sans affiche, le nom seul).
 - Animation du classement (`boardOrder`, `snapshotBoard`, `animateBoard`) : pendant la fenêtre de résultat l'ancien ordre reste affiché ; à sa disparition, la ligne qui monte glisse et clignote en vert.
 - Le son est activé par défaut sur chaque appareil (`playHere = true`) ; le bouton 🔊/🔇 le coupe localement.
-- Le champ playlist du lobby a un bouton « 📋 Coller » (`navigator.clipboard.readText`).
+- La carte playlist du lobby affiche à l'hôte, en permanence sous la playlist active, les **playlists prêtes à jouer** (`state.presets`, générées par `listPresets()` de `lib/sources.js` : tout `playlists/*.json`, `hitster.json` en premier, la sélection active en surbrillance ; action locale `preset` → `setPlaylist` avec `file:<nom>`) ; le bouton « Lien Deezer » ouvre le tiroir avec le champ de lien et son bouton « 📋 Coller » (`navigator.clipboard.readText`). Pour proposer une nouvelle playlist, il suffit de déposer un JSON dans `playlists/`.
 - Lobby : une pastille par joueur (`lobbyPlayerHtml`, `avatarHtml`) : avatar rond avec point vert (en ligne) ou gris (hors ligne, pastille atténuée), nom, 👑 pour l'hôte, « (vous) » discret ; titre « Joueurs n / max ». Un seul accès aux règles dans le lobby : le bouton « Règles » de l'en-tête (`data-act="rules"`), pas de doublon sous la playlist. L'accueil a aussi un bouton « Règles du jeu » (`.home-rules`) ouvrant la même modale (`rulesModal()`, valeurs par défaut 10/5/3 sans état de salle) ; `keepHomeForm()` garde le pseudo et le code saisis lors du nouveau rendu. L'avatar est la photo de profil si le joueur est authentifié, sinon son initiale sur une couleur dérivée du pseudo.
 - Photo de profil : `ensureAvatar()` / `findMyPhoto()` (joueur authentifié uniquement). Sources dans l'ordre : (1) `profile_picture_url` de `/auth/me.json` — si c'est une URL externe (compte Google), l'action `avatar` avec `url` fait télécharger la photo par le serveur (liste blanche `googleusercontent.com`) ; (2) un chemin du service d'auth, une autre URL externe lisible en CORS, ou à défaut `/auth/me/picture` (photo stockée par l'auth : vraie photo Microsoft récupérée à la connexion, sinon initiales générées), que le navigateur récupère (avec son cookie pour le service d'auth) ; la source retenue s'affiche dans la console du navigateur (`[hitster] photo de profil : …`) (ces routes ne sont lisibles que par leur propriétaire ou un admin, d'où le relais), réduit en JPEG 96×96 et envoie (`data`). Le serveur ne fait confiance qu'au format (octets de tête) et à la taille ; `/avatar/` est dans le routeur invité pour que les invités voient les photos. Sans service d'auth (localhost), on garde l'initiale. Un `avatar` d'invité est refusé.
 - Arrivée d'un joueur : `trackArrivals` suit les nouveaux ids dans toutes les phases (hors fin de partie) ; en jeu, sa ligne du classement clignote et porte le badge « 🆕 vient d'arriver » (`.joined`, `.newbadge`). Écran `renderWaiting()` pour l'arrivant en attente (`waitingJoin`).
@@ -254,15 +254,19 @@ Le site est derrière le SSO Traefik (`global-auth`), mais on peut inviter des *
 
 Le jeu ne lit que des **JSON figés** dans `playlists/` (ou un lien de playlist Deezer saisi par l'hôte). Par défaut : `hitster.json` (1139 titres, 1135 jouables) : 700 titres d’origine (années saisies à la main) + 439 titres issus des favoris Deezer de Pierre (playlist 5571550342, uniquement ceux avec extrait de 30 s ; les reprises ont été supprimées ou remplacées par l’original). Leurs années ont été revérifiées hors Deezer (dont l’année d’album est souvent celle d’une réédition) : `yearSource` vaut `"musicbrainz"` (date de première sortie MusicBrainz, 369 titres), `"wikipedia"` (5), `"manual"` (corrections à la main, vérifiées sur le web) ou `"deezer"` (46 titres non vérifiés, année d’album Deezer à contrôler).
 
+**Question bonus configurable** : par défaut la fenêtre demande l'artiste. Une playlist peut mettre `"quiz": "show"` à sa racine et un champ `"show"` (nom du dessin animé / film) sur **chaque** titre : la question devient « Quel est le dessin animé ? » (8 noms avec leur affiche quand elle existe ; `room.quiz`, `playlist.quiz` dans le `state`, `answerOf()` dans `server.js`, `quizInfo()`/`cardSub()` dans `app.js`) et le dessin animé remplace l'artiste sous le titre des cartes. Si un titre n'a pas de `show`, la playlist retombe sur la question artiste. Exemple : `dessins-animes.json`. Les noms des champs internes (`artistOptions`, `guessArtist`…) restent inchangés.
+
 Forme du fichier :
 
 ```jsonc
-{ "name": "…", "tracks": [{
+{ "name": "…", "quiz": "show", /* optionnel, voir ci-dessus */ "tracks": [{
   "artist": "Cyndi Lauper", "title": "True Colors",          // affichés et utilisés pour la recherche
+  "show": "…",                                                // nom du dessin animé/film (seulement si quiz = "show")
   "year": 1986, "yearSource": "manual",                       // ANNÉE DU JEU, remplie à la main : jamais écrasée par les scripts
   "album": "…", "durationSec": 226,
   "id": 608820,                                               // id Deezer (renseigné par resolve-deezer.js)
   "deezerStatus": "ok",                                       // ok | no_preview | not_found | error
+  "previewUrl": "https://…m4a", "cover": "https://…600x600bb.jpg", "source": "itunes",   // titre hors Deezer (scripts/itunes-track.js) : id = 1e13 + id iTunes ; extrait et pochette téléchargés puis mis en cache comme les autres
   "playable": false,                                          // présent seulement si injouable : le jeu ignore ces titres
   "artistId": 2025, "artistPicture": "https://cdn-images.dzcdn.net/images/artist/…/250x250-000000-80-0-0.jpg",  // photo de l'artiste (add-artist-pictures.js), null si aucune
   "link", "cover", "deezerTitle", "deezerArtist", "deezerAlbum", "deezerYear", "rank", "matchNote"  // métadonnées Deezer
@@ -281,6 +285,8 @@ Scripts (Node 20+) :
 - `node scripts/resolve-deezer.js [fichier.json] [--force]` : retrouve chaque titre sur Deezer, ajoute `id`, `cover`, `deezerStatus`… sans toucher à `year`, `yearSource`, `album`. Reprenable (écrit tous les 25 titres). Cherche d'abord exactement, puis en approché (`matchNote` signale les correspondances à vérifier).
 - `node scripts/add-artist-pictures.js [fichier.json] [--force]` : ajoute `artistId` et `artistPicture` (via `/track/{id}`) sans toucher aux autres champs ; reprenable, écrit tous les 25 titres. Pour une playlist Deezer saisie par l'hôte, ces champs viennent directement de la liste.
 - `node scripts/build-multi-playlist.js --name "Titre" --out fichier.json <lien> [<lien> …]` : fusionne plusieurs playlists Deezer (doublons d'id retirés, titres sans extrait ignorés) dans `playlists/fichier.json`, avec `artistId`/`artistPicture`. Années = celles de Deezer, à relire (surtout pour les génériques, souvent réenregistrés) ; `yearSource: "manual"` protège une année corrigée lors d'une régénération. Exemple : `playlists/dessins-animes.json`.
+- `node scripts/itunes-track.js search "terme"` puis `add <idiTunes> --year AAAA [--show …] [--file …]` : ajoute à une playlist un titre absent de Deezer, avec l'extrait de 30 s d'iTunes (`resolveExternal` dans `lib/sources.js`, sans appel Deezer, **année obligatoire** car iTunes ne donne que la date de l'album). Quota iTunes ≈ 20 requêtes/min.
+- `node scripts/fetch-show-covers.js [fichier.json] [--force]` : télécharge l'affiche de chaque `show` (image principale de l'article Wikipédia) dans `playlists/covers/<slug>.jpg` ; ne remplace jamais un fichier existant (sans `--force`), donc on peut y déposer ses propres images. Dans une playlist `quiz: "show"`, `drawCard` remplace la pochette d'album de la carte par `/cover/show/<slug>.jpg` si l'affiche existe (`showSlug`/`showCoverFile` de `lib/sources.js`) ; sinon la pochette d'album est conservée. Images redimensionnées à 500 px max (≈ 50 Ko) : en déposer de plus grosses ralentit le chargement sur mobile.
 - `node scripts/build-playlist.js [lien-playlist-deezer]` : génère `playlists/hitster.json` (fichier supprimé du dépôt, à recréer à la demande) depuis une playlist Deezer (respecte `yearSource: "manual"`) ; sans objet pour la liste par défaut, déjà figée.
 
 ## Cache disque

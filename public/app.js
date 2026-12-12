@@ -243,8 +243,12 @@ function playlistPanel(isHost) {
         <div class="pl-title">${esc(title)}</div>
         <div class="pl-sub">${esc(sub)}</div>
       </div>
-      ${isHost ? `<button class="pill-btn pl-toggle" data-act="togglePl" aria-expanded="${showEdit}">${showEdit ? 'Fermer' : 'Changer'}</button>` : ''}
+      ${isHost ? `<button class="pill-btn pl-toggle" data-act="togglePl" aria-expanded="${showEdit}">${showEdit ? 'Fermer' : 'Lien Deezer'}</button>` : ''}
     </div>
+    ${isHost && (S.presets || []).length ? `<div class="pl-presets">
+      ${S.presets.map((p) => `<button class="pl-preset ${pl.source === 'file:' + p.file ? 'on' : ''}" data-act="preset" data-file="${esc(p.file)}">
+        <span class="pl-preset-name">${esc(p.name)}</span><span class="pl-preset-count">${p.count} titres</span></button>`).join('')}
+    </div>` : ''}
     ${showEdit ? `<div class="pl-editor">
       <div class="pl-input-wrap">
         <input id="pl" placeholder="Lien ou ID de playlist Deezer" value="${esc(plInput)}">
@@ -439,7 +443,7 @@ function rulesModal() {
     <h3>À son tour</h3>
     <ol>
       <li>On écoute l’extrait et on place la carte au bon endroit dans sa ligne de temps (du plus ancien au plus récent).</li>
-      <li>On choisit l’artiste parmi 8 : une bonne réponse rapporte <b>1 jeton</b> (maximum ${r.maxTokens}).</li>
+      <li>On choisit ${quizInfo().show ? 'le dessin animé' : 'l’artiste'} parmi 8 : une bonne réponse rapporte <b>1 jeton</b> (maximum ${r.maxTokens}).</li>
       <li>Les autres joueurs ont <b>15 s</b> pour miser ou passer, puis la carte se retourne toute seule.</li>
     </ol>
     <h3>Crier HITSTER</h3>
@@ -447,7 +451,7 @@ function rulesModal() {
     <h3>Jetons</h3>
     <ul>
       <li><b>1 jeton</b> : miser HITSTER sur un autre emplacement (perdu si le pari est faux).</li>
-      <li><b>+1 jeton</b> : trouver l’artiste de son propre titre.</li>
+      <li><b>+1 jeton</b> : trouver ${quizInfo().show ? 'le dessin animé' : 'l’artiste'} de son propre titre.</li>
     </ul>
     <button class="big" data-act="closeRules">Compris</button>
   </div></div>`;
@@ -468,7 +472,7 @@ function timelineHtml(owner, opts = {}) {
     if (i < tl.length) {
       const c = tl[i];
       const hl = cur && cur.card && cur.card.id === c.id && S.phase === 'reveal' ? (cur.result.type === 'lost' ? '' : 'ok') : '';
-      h += `<div class="card ${hl}"><img src="${esc(c.cover || '')}" alt="" loading="lazy"><div class="year">${c.year}</div><div class="t">${esc(c.title)}</div><div class="a">${esc(c.artist)}</div></div>`;
+      h += `<div class="card ${hl}"><img src="${esc(c.cover || '')}" alt="" loading="lazy"><div class="year">${c.year}</div><div class="t">${esc(c.title)}</div><div class="a">${esc(cardSub(c))}</div></div>`;
     }
   }
   return `<div class="timeline ${opts.mini ? 'mini' : ''}">${h}</div>`;
@@ -512,7 +516,7 @@ function phaseHeaderHtml() {
     badge = imActive ? '🎧 À vous de jouer' : '🎧 Écoute en cours';
     cls = imActive ? 'is-me' : 'is-listen';
   } else if (S.phase === 'challenge') {
-    badge = imActive ? '🎤 Artiste & mises' : '🔥 Phase de mise';
+    badge = imActive ? quizInfo().badge : '🔥 Phase de mise';
     cls = 'is-bet';
   } else if (S.phase === 'reveal') {
     badge = '✨ Révélation';
@@ -531,7 +535,7 @@ function statusText() {
   if (S.phase === 'placing') return imActive ? '' : `<b>${esc(a.name)}</b> écoute et place sa carte…`;
   if (S.phase === 'challenge') {
     const waiting = cur.pending.map((id) => esc(byId(id).name)).join(', ');
-    if (!cur.artistAnswered) return imActive ? 'Carte placée ! Choisissez l’artiste pour gagner +1 🪙.'
+    if (!cur.artistAnswered) return imActive ? `Carte placée ! Choisissez ${quizInfo().thing} pour gagner +1 🪙.`
       : `<b>${esc(a.name)}</b> a placé sa carte. Criez <b>HITSTER</b> (1 🪙) ou passez !`;
     const guessed = cur.myGuess ? ` <span class="guess-pill">🎤 ${esc(cur.myGuess)}</span>` : '';
     if (!cur.pending.length) return 'Tout le monde a décidé : la carte se retourne…';
@@ -549,15 +553,15 @@ function statusText() {
     const g = r.artist;
     if (g) {
       const who = esc(byId(S.turnId).name);
-      if (g.correct) res += `<div class="result good">🎤 ${who} a trouvé l’artiste !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}</div>`;
-      else res += `<div class="result badr">🎤 ${who} a répondu « ${esc(g.guess)} » : raté.</div>`;
+      if (g.correct) res += `<div class="result good">${quizInfo().emoji} ${who} a trouvé ${quizInfo().thing} !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}</div>`;
+      else res += `<div class="result badr">${quizInfo().emoji} ${who} a répondu « ${esc(g.guess)} » : raté.</div>`;
     }
     return `<div class="reveal">
       ${c.cover ? `<img class="reveal-cover" src="${esc(c.cover)}" alt="Pochette de ${esc(c.title)}">` : ''}
       <div class="reveal-info">
         <div class="reveal-year">${c.year}</div>
         <div class="reveal-title">${esc(c.title)}</div>
-        <div class="reveal-artist">${esc(c.artist)}</div>
+        <div class="reveal-artist">${esc(cardSub(c))}</div>
         ${res}
       </div></div>`;
   }
@@ -768,7 +772,7 @@ function startOverlay() {
   const cardHtml = card
     ? `<div class="start-card">${card.cover ? `<img src="${esc(card.cover)}" alt="">` : ''}
         <div class="start-card-txt"><div class="muted">Votre carte de départ</div><div class="year">${card.year}</div>
-        <div class="t">${esc(card.title)}</div><div class="a">${esc(card.artist)}</div></div></div>`
+        <div class="t">${esc(card.title)}</div><div class="a">${esc(cardSub(card))}</div></div></div>`
     : '';
   return `<div class="overlay"><div class="overlay-box start-box">
     <div>La partie commence dans</div><div class="bignum" id="startcount">5</div>
@@ -800,6 +804,15 @@ setInterval(() => {
   if (mc && S.current.nextAt) mc.textContent = `${secs(S.current.nextAt)} s`;
 }, 250);
 
+// Question posée au joueur actif : l'artiste (défaut) ou le dessin animé / film si la playlist le demande (playlist.quiz === 'show')
+function quizInfo() {
+  return S.playlist && S.playlist.quiz === 'show'
+    ? { show: true, question: 'Quel est le dessin animé ?', thing: 'le dessin animé', badge: '📺 Titre & mises', emoji: '📺' }
+    : { show: false, question: 'Quel est l’artiste ?', thing: 'l’artiste', badge: '🎤 Artiste & mises', emoji: '🎤' };
+}
+// Ligne affichée sous le titre d'une carte : le dessin animé s'il y en a un, sinon l'artiste
+const cardSub = (c) => c.show || c.artist;
+
 // Fenêtre « Quel est l'artiste ? » : s'ouvre pour le joueur actif juste après le placement de sa carte
 function artistModal() {
   const cur = S.current;
@@ -808,12 +821,12 @@ function artistModal() {
   const full = me().tokens >= S.rules.maxTokens;
   return `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="artist-title">
     <div class="modal-box">
-      <h2 id="artist-title">🎤 Quel est l’artiste ?</h2>
+      <h2 id="artist-title">${quizInfo().emoji} ${quizInfo().question}</h2>
       <p class="muted">${full ? 'Vos jetons sont au maximum : la bonne réponse ne rapportera rien.' : 'Bonne réponse : +1 🪙, même si la carte est mal placée.'}</p>
       <div class="artist-grid">${cur.artistOptions.map((a, i) => {
     const pic = cur.artistPics && cur.artistPics[i];
     return `<button class="artist-choice" data-act="guessArtist" data-i="${i}">
-          <span class="artist-photo" data-initial="${esc([...a][0] || '?')}">${pic ? `<img src="${esc(pic)}" alt="" onerror="this.remove()">` : ''}</span>
+          ${quizInfo().show ? (pic ? `<span class="show-poster"><img src="${esc(pic)}" alt="" onerror="this.parentNode.remove()"></span>` : '') : `<span class="artist-photo" data-initial="${esc([...a][0] || '?')}">${pic ? `<img src="${esc(pic)}" alt="" onerror="this.remove()">` : ''}</span>`}
           <span class="artist-name">${esc(a)}</span></button>`;
   }).join('')}</div>
     </div></div>`;
@@ -842,14 +855,14 @@ function revealModal() {
   }
   const g = r.artist;
   if (g) {
-    if (g.correct) h += line('good', `🎤 ${who(active)}${you(active)} a trouvé l’artiste !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}`);
-    else h += line('badr', `🎤 ${who(active)}${you(active)} a répondu « ${esc(g.guess)} » : raté.`);
-  } else if (!r.timeout) h += line('muted', `🎤 L’artiste n’a pas été choisi.`);
+    if (g.correct) h += line('good', `${quizInfo().emoji} ${who(active)}${you(active)} a trouvé ${quizInfo().thing} !${g.rewarded ? ' <b>+1 🪙</b>' : ' (jetons déjà au maximum)'}`);
+    else h += line('badr', `${quizInfo().emoji} ${who(active)}${you(active)} a répondu « ${esc(g.guess)} » : raté.`);
+  } else if (!r.timeout) h += line('muted', `${quizInfo().emoji} ${quizInfo().show ? 'Le dessin animé n’a pas été choisi.' : 'L’artiste n’a pas été choisi.'}`);
   return `<div class="modal modal-bg" data-act="closeReveal"><div class="modal-box reveal-modal ${tone}" role="dialog" aria-modal="true">
     ${c.cover ? `<img class="reveal-cover" src="${esc(c.cover)}" alt="">` : ''}
     <div class="reveal-year">${c.year}</div>
     <div class="reveal-title">${esc(c.title)}</div>
-    <div class="reveal-artist">${esc(c.artist)}</div>
+    <div class="reveal-artist">${esc(cardSub(c))}</div>
     <div class="reveal-results">${h}</div>
     <div class="reveal-foot"><span class="reveal-timer">Tour suivant dans <b id="modalcount"></b></span><span class="reveal-dismiss">Toucher autour pour fermer</span></div>
   </div></div>`;
@@ -939,6 +952,9 @@ $app.addEventListener('click', (e) => {
       plEditOpen = false;
       return send({ t: 'setPlaylist', input: inp });
     }
+    case 'preset':
+      plEditOpen = false; plInput = '';
+      return send({ t: 'setPlaylist', input: 'file:' + el.dataset.file });
     case 'closeReveal': // on peut fermer la fenêtre de résultat (ex. pour acheter une carte) ; elle ne revient pas pour ce tour
       if (e.target !== el && el.classList.contains('modal-bg')) return;
       revealClosed = S.current.seq; return render();

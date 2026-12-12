@@ -271,6 +271,15 @@ body:has(.lobby-dock) #toast { bottom: calc(86px + env(safe-area-inset-bottom));
 }
 .pl-editor input { padding: 10px 12px; font-size: .9rem; background: rgba(13, 9, 25, .7); border: 1.5px solid rgba(255, 255, 255, .1); }
 .pl-editor input:focus { border-color: var(--accent); }
+.pl-presets { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.pl-preset {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 12px; text-align: left; font-size: .9rem; min-height: 0;
+  background: rgba(255, 255, 255, .055); border: 1.5px solid rgba(255, 255, 255, .1); border-radius: 12px;
+}
+.pl-preset.on { border-color: var(--accent2); background: rgba(255, 200, 61, .12); }
+.pl-preset-name { font-weight: 700; }
+.pl-preset-count { color: var(--muted); font-size: .8rem; flex: none; }
 .pl-editor-btns { display: flex; gap: 8px; }
 .pl-editor-btns button { flex: 1; padding: 9px 12px; font-size: .88rem; }
 

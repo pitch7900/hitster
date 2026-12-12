@@ -5,7 +5,7 @@ const path = require('path');
 const crypto = require('crypto');
 const fs = require('fs');
 const { WebSocketServer } = require('ws');
-const { loadSource, resolveTrack, norm } = require('./lib/sources');
+const { loadSource, listPresets, resolveTrack, showSlug, showCoverFile, norm } = require('./lib/sources');
 const cache = require('./lib/cache');
 
 cache.init();
@@ -39,6 +39,15 @@ app.get('/cover/:id.jpg', (req, res) => {
   const f = cache.coverFile(req.params.id);
   if (!f) return res.sendStatus(404);
   res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  res.type('image/jpeg');
+  res.sendFile(f);
+});
+// Affiches des dessins animés (playlists à question « show ») : sous /cover/ pour rester accessibles aux invités (routeur Traefik hitster-guest).
+// Comme les pochettes, leur URL n'est donnée aux clients qu'avec la carte révélée.
+app.get('/cover/show/:slug.jpg', (req, res) => {
+  const f = showCoverFile(req.params.slug);
+  if (!f) return res.sendStatus(404);
+  res.set('Cache-Control', 'public, max-age=86400');
   res.type('image/jpeg');
   res.sendFile(f);
 });
@@ -180,7 +189,7 @@ function insertSorted(tl, card) {
   while (i < tl.length && tl[i].year <= card.year) i++;
   tl.splice(i, 0, card);
 }
-const pub = (c) => ({ id: c.id, title: c.title, artist: c.artist, year: c.year, cover: c.cover });
+const pub = (c) => ({ id: c.id, title: c.title, artist: c.artist, show: c.show, year: c.year, cover: c.cover });
 const cleanName = (n) => String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
 
 // ---------- Salles ----------
@@ -222,7 +231,7 @@ function viewFor(room, pid) {
     code: room.code, you: pid, guest: isGuest, invite: isGuest ? undefined : room.invite, hostId: room.hostId, phase: room.phase, startAt: room.startAt || null, now: Date.now(),
     startOrder: room.startAt && room.startOrder ? room.startOrder.filter((id) => room.players.some((p) => p.id === id)) : null, // ordre de jeu annoncé pendant le décompte
     turnId: active ? active.id : null, current,
-    playlist: room.playlist, deckLeft: room.deck.length, winnerId: room.winnerId,
+    playlist: room.playlist, presets: room.phase === 'lobby' && pid === room.hostId ? listPresets() : undefined, deckLeft: room.deck.length, winnerId: room.winnerId,
     rules: { win: WIN_CARDS, maxTokens: MAX_TOKENS, buyCost: BUY_COST, maxPlayers: MAX_PLAYERS },
     players: room.players.map((p) => ({
       id: p.id, name: p.name, tokens: p.tokens, connected: !!p.ws, guest: !!p.guest, avatar: p.avatar ? '/avatar/' + p.avatar + '.jpg' : null, timeline: p.timeline.map(pub),
@@ -245,6 +254,7 @@ async function drawCard(room) {
       if (c) {
         room.drawn.add(String(t.deezerId));
         c.preview = c.localAudio ? `/audio/${audioToken(c.id)}.mp3` : c.preview;
+        if (room.quiz === 'show' && c.show && showCoverFile(showSlug(c.show))) c.cover = `/cover/show/${showSlug(c.show)}.jpg`; // affiche du dessin animé à la place de la pochette d'album
         warm(room);
         return c;
       }
@@ -270,7 +280,9 @@ async function loadPlaylist(room, input) {
   try {
     const src = await loadSource(input);
     room.tracks = src.tracks;
-    room.playlist = { status: 'ready', title: src.title, count: src.tracks.length, source: input.slice(0, 200) };
+    // quiz : 'artist' (défaut) ou 'show' (le joueur doit trouver le dessin animé / film, champ "show" des titres)
+    room.quiz = src.quiz === 'show' && src.tracks.every((t) => t.show) ? 'show' : 'artist';
+    room.playlist = { status: 'ready', title: src.title, count: src.tracks.length, source: input.slice(0, 200), quiz: room.quiz };
   } catch (e) {
     room.playlist = { status: 'error', error: e.message };
   }
@@ -369,30 +381,32 @@ function scheduleReveal(room) {
   }, wait);
 }
 
-// Question « quel est l'artiste ? » : le bon + 7 artistes au hasard de la playlist (noms distincts)
+// Question « quel est l'artiste ? » (ou « quel est le dessin animé ? » si room.quiz === 'show') : la bonne réponse + 7 autres au hasard de la playlist (noms distincts)
 const ARTIST_CHOICES = 8;
+const answerOf = (room, x) => (room.quiz === 'show' ? x.show : x.artist);
 function artistChoices(room, card) {
-  const right = norm(card.artist);
+  const right = norm(answerOf(room, card));
   const seen = new Set([right]);
   const pool = [];
   for (const t of room.tracks) {
-    const n = norm(t.artist);
-    if (!n || seen.has(n) || n.includes(right) || right.includes(n)) continue; // pas de doublon ni de duo contenant le bon artiste
+    const n = norm(answerOf(room, t));
+    if (!n || seen.has(n) || n.includes(right) || right.includes(n)) continue; // pas de doublon ni de duo contenant la bonne réponse
     seen.add(n);
-    pool.push(t.artist);
+    pool.push(answerOf(room, t));
   }
-  return shuffle([card.artist, ...shuffle(pool).slice(0, ARTIST_CHOICES - 1)]);
+  return shuffle([answerOf(room, card), ...shuffle(pool).slice(0, ARTIST_CHOICES - 1)]);
 }
 
 // Photos des artistes proposés (même ordre que les noms) ; null si la playlist n'en fournit pas
 function artistPictures(room, names) {
+  if (room.quiz === 'show') return names.map((n) => (showCoverFile(showSlug(n)) ? `/cover/show/${showSlug(n)}.jpg` : null)); // affiches des dessins animés proposés
   const pics = new Map();
   for (const t of room.tracks) if (t.artistPicture && !pics.has(norm(t.artist))) pics.set(norm(t.artist), t);
   return names.map((n) => {
     const t = pics.get(norm(n));
     if (!t) return null;
     const id = String(t.artistId || '');
-    if (!cache.isEnabled() || !/^d{1,15}$/.test(id)) return t.artistPicture; // sans cache : URL Deezer directe
+    if (!cache.isEnabled() || !/^\d{1,15}$/.test(id)) return t.artistPicture; // sans cache : URL Deezer directe
     artistUrls.set(id, t.artistPicture);
     cache.downloadArtist(id, t.artistPicture); // préchauffe le cache (dédoublonné) ; ignoré si déjà présent
     return `/artist/${id}.jpg`;
@@ -571,7 +585,7 @@ async function handle(room, player, m) {
       const i = Number(m.index);
       if (!Number.isInteger(i) || i < 0 || i >= room.cur.artistOptions.length) fail('Choix invalide.');
       const choice = room.cur.artistOptions[i];
-      room.cur.artistGuess = { choice, correct: norm(choice) === norm(room.cur.card.artist) };
+      room.cur.artistGuess = { choice, correct: norm(choice) === norm(answerOf(room, room.cur.card)) };
       room.cur.deadline = Date.now() + BET_WINDOW_MS;
       return;
     }
