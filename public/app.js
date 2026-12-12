@@ -411,12 +411,7 @@ function renderLobby() {
       ${playlistPanel(isHost)}
 
       <button class="lobby-quick-rules" data-act="rules" aria-label="Ouvrir les règles du jeu">
-        <span>🎯 ${S.rules.win} cartes</span>
-        <span class="dot" aria-hidden="true">·</span>
-        <span>🪙 2 jetons</span>
-        <span class="dot" aria-hidden="true">·</span>
-        <span>⏱ 30 s / titre</span>
-        <span class="chev" aria-hidden="true">›</span>
+        Règles du jeu
       </button>
     </div>
 
