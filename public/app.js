@@ -835,6 +835,7 @@ function renderGame() {
       <section class="game-card game-stage">
         ${phaseHeaderHtml()}
         ${statusText() ? `<div class="status">${statusText()}</div>` : ''}
+        ${betStrip()}
         ${mystery ? mysteryPlayerHtml() : ''}
         ${actionsHtml()}
         <div class="tl-head">
@@ -933,18 +934,28 @@ function focusBets() {
   const key = cur.seq + ':' + n;
   if (key === seenBets) return;
   seenBets = key;
-  const slot = cur.challenges.length ? cur.challenges[cur.challenges.length - 1].slot : cur.slot;
+  // on privilège la dernière mise d'un AUTRE joueur : sa propre mise ne doit pas faire perdre de vue celles des autres
+  const others = cur.challenges.filter((c) => c.playerId !== S.you);
+  const last = others.length ? others[others.length - 1] : cur.challenges[cur.challenges.length - 1];
+  const slot = last ? last.slot : cur.slot;
   const el = document.querySelector(`.timeline [data-focus="${slot}"]`);
   if (el) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 }
-// Icône d'état pendant la phase de mise
-function chipStatus(p) {
+// Bandeau des mises (phase de mise) : qui a misé, passé ou doit encore décider, visible quel que soit le défilement de la ligne de temps
+// (les emplacements joués peuvent être hors de l'écran, surtout une fois ses propres boutons HITSTER disparus)
+function betStrip() {
   const cur = S.current;
   if (S.phase !== 'challenge' || !cur) return '';
-  if (p.id === S.turnId) return cur.artistAnswered ? `<span title="a répondu">${ic('checkCircle', 'ico-ok')}</span>` : `<span title="choisit l’artiste">${ic('hourglass', 'ico-gold')}</span>`;
-  if (cur.challenges.some((c) => c.playerId === p.id)) return `<span title="a misé">${ic('flame', 'ico-hot')}</span>`;
-  if (cur.passes.includes(p.id)) return `<span title="a passé">${ic('skip')}</span>`;
-  return cur.pending.includes(p.id) || !cur.artistAnswered ? `<span title="en attente">${ic('hourglass', 'ico-gold')}</span>` : '';
+  const chips = S.players.filter((p) => p.id !== S.turnId).map((p) => {
+    const bet = cur.challenges.some((c) => c.playerId === p.id);
+    const pass = cur.passes.includes(p.id);
+    if (!bet && !pass && !cur.pending.includes(p.id)) return ''; // ne peut pas miser (hors ligne, sans jeton, aucun emplacement libre)
+    const st = bet ? 'bet' : pass ? 'pass' : 'wait';
+    const ico = bet ? ic('flame', 'ico-hot') : pass ? ic('skip') : ic('hourglass', 'ico-gold');
+    const txt = bet ? 'a misé' : pass ? 'a passé' : 'décide…';
+    return `<span class="bet-chip ${st}" title="${esc(p.name)} : ${txt}">${avatarHtml(p)}<b>${esc(p.name)}</b>${ico}</span>`;
+  }).join('');
+  return chips ? `<div class="bet-strip" aria-label="Mises des joueurs">${chips}</div>` : '';
 }
 // Écran de décompte avant le début de la partie : rang de jeu du joueur, sa carte de départ et l'ordre de tous les joueurs
 const ORDINALS = ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième', 'neuvième', 'dixième'];
