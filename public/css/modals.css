@@ -218,7 +218,7 @@
   box-shadow: 0 14px 44px #000b;
 }
 .rules-modal h2 { font-size: 1.35rem; color: var(--text); margin: 0 28px 10px 0; }
-.rules-modal h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 16px 0 4px; }
+.rules-modal h3 { font-size: .84rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--accent2); margin: 16px 0 4px; }
 .rules-modal p, .rules-modal ol, .rules-modal ul { margin: 0; }
 .rules-modal ol, .rules-modal ul { padding-left: 1.3em; }
 .rules-modal li { margin-bottom: 4px; }
