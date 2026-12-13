@@ -572,8 +572,10 @@ function plInfoModal() {
     const max = Math.max(...Object.values(p.decades));
     for (let d = lo; d <= hi; d += 10) {
       const n = p.decades[d] || 0;
+      const lv = (p.levels && p.levels[d]) || [0, 0, 0];
+      const segs = lv.map((c, k) => c ? `<s class="lv${k + 1}" style="flex:${c}" title="${['Facile', 'Moyen', 'Difficile'][k]} : ${c}"></s>` : '').join('');
       const med = p.median && p.median >= d && p.median < d + 10;
-      rows += `<div class="dec-row${med ? ' med' : ''}"><span class="dec-label">${d}s</span><span class="dec-bar"><i style="width:${(n / max * 100).toFixed(1)}%"></i>${med ? `<b class="dec-med" style="left:${((p.median - d) * 10).toFixed(0)}%" title="Année médiane : ${p.median}"></b>` : ''}</span><span class="dec-n">${n}</span></div>`;
+      rows += `<div class="dec-row${med ? ' med' : ''}"><span class="dec-label">${d}s</span><span class="dec-bar"><i style="width:${(n / max * 100).toFixed(1)}%">${segs}</i>${med ? `<b class="dec-med" style="left:${((p.median - d) * 10).toFixed(0)}%" title="Année médiane : ${p.median}"></b>` : ''}</span><span class="dec-n">${n}</span></div>`;
     }
   }
   return `<div class="overlay modal-bg" data-act="closePlInfo"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="plinfo-title">
@@ -581,6 +583,7 @@ function plInfoModal() {
     <h2 id="plinfo-title">${esc(p.name)}</h2>
     <p class="muted">${p.count} titres${p.median ? ` · <span class="dec-legend">◆ année médiane ${p.median}</span>` : ''}</p>
     <h3>Répartition par décennie</h3>
+    <p class="dec-key"><span class="lv1"></span>Facile <span class="lv2"></span>Moyen <span class="lv3"></span>Difficile</p>
     ${rows || '<p class="muted">Années inconnues.</p>'}
     <button class="big" data-act="closePlInfo">Fermer</button>
   </div></div>`;

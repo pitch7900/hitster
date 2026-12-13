@@ -13,6 +13,9 @@
   --ok: #3ddc97;
   --bad: #ff5c5c;
   --hot: #ff8a2b; /* flamme / HITSTER */
+  --lvl1: #3ddc84; /* difficulté 1 : facile */
+  --lvl2: #ff9f2b; /* difficulté 2 : moyen */
+  --lvl3: #ff4d5e; /* difficulté 3 : difficile */
   --radius: 14px;
 }
 

@@ -241,7 +241,14 @@
 .dec-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; font-size: .82rem; }
 .dec-label { width: 42px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .dec-bar { position: relative; flex: 1; height: 10px; background: rgba(255, 255, 255, .07); border-radius: 5px; }
-.dec-bar i { display: block; overflow: hidden; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 5px; }
+.dec-bar i { display: flex; overflow: hidden; height: 100%; border-radius: 5px; }
+.dec-bar s { display: block; height: 100%; min-width: 1px; }
+.dec-bar s.lv1, .dec-key .lv1 { background: var(--lvl1); }
+.dec-bar s.lv2, .dec-key .lv2 { background: var(--lvl2); }
+.dec-bar s.lv3, .dec-key .lv3 { background: var(--lvl3); }
+.dec-key { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .78rem; color: var(--muted); margin-bottom: 8px; }
+.dec-key span { width: 10px; height: 10px; border-radius: 3px; margin-left: 6px; }
+.dec-key span:first-child { margin-left: 0; }
 .dec-n { width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
 .confirm-btns { display: flex; gap: 10px; margin-top: 18px; }
 .confirm-btns button { flex: 1; }
