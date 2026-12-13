@@ -373,8 +373,22 @@ const BET_WINDOW_MS = 15000, REVEAL_DELAY_MS = 1500;
 // Butoir : on n'attend jamais au-delà de la fin de l'extrait (30 s après le début du tour), avec au moins MIN_BET_MS après le placement.
 // À cette échéance la carte se retourne, même si l'artiste n'a pas été choisi (aucune récompense) ou si des joueurs n'ont ni misé ni passé.
 const CLIP_MS = 30000, MIN_BET_MS = 10000;
+// Joueur actif déconnecté pendant le placement : on ne lui laisse que ABSENT_MS (au lieu des 30 s de l'extrait) avant de défausser sa carte,
+// tant qu'au moins un autre joueur est en ligne. L'instant de départ (cur.absentAt) est mémorisé pour que les rappels de scheduleReveal ne le repoussent pas.
+const ABSENT_MS = 5000;
+const anyoneOnline = (room) => room.players.some((p) => p.ws);
+function placingDeadline(room, cur) {
+  const active = room.players[room.turn];
+  if (active && !active.ws && anyoneOnline(room)) {
+    if (!cur.absentAt) cur.absentAt = Date.now();
+    return Math.min(cur.startedAt + CLIP_MS, cur.absentAt + ABSENT_MS);
+  }
+  cur.absentAt = null;
+  return cur.startedAt + CLIP_MS;
+}
 const revealAt = (cur) => Math.min(cur.artistGuess ? cur.deadline : Infinity, cur.hardEnd);
-const readyEarly = (room) => !!room.cur.artistGuess && undecided(room).length === 0;
+// Joueur actif absent : on n'attend plus sa réponse sur l'artiste (elle ne viendra pas), seulement les paris des autres
+const readyEarly = (room) => (!!room.cur.artistGuess || (!room.players[room.turn].ws && anyoneOnline(room))) && undecided(room).length === 0;
 
 function canBet(room, p) {
   const cur = room.cur, tl = room.players[room.turn].timeline;
@@ -396,10 +410,10 @@ function scheduleReveal(room) {
       cur.timer = null;
       room.queue = room.queue.then(() => {
         if (room.cur !== cur || room.phase !== 'placing') return;
-        if (Date.now() >= cur.startedAt + CLIP_MS - 50) resolveTimeout(room);
+        if (Date.now() >= placingDeadline(room, cur) - 50) resolveTimeout(room);
         else scheduleReveal(room);
       }).catch((e) => console.warn('temps écoulé:', e.message)).then(() => broadcast(room));
-    }, Math.max(0, cur.startedAt + CLIP_MS - Date.now()));
+    }, Math.max(0, placingDeadline(room, cur) - Date.now()));
     return;
   }
   if (room.phase !== 'challenge') return;
@@ -488,7 +502,8 @@ function endGame(room) {
 
 // Le joueur actif n'a pas placé la carte avant la fin de l'extrait : carte défaussée, tour perdu
 function resolveTimeout(room) {
-  room.cur.result = { type: 'lost', timeout: true, artist: null };
+  const absent = !room.players[room.turn].ws; // joueur actif déconnecté (sinon : trop lent)
+  room.cur.result = { type: 'lost', timeout: true, ...(absent ? { absent: true } : {}), artist: null };
   room.phase = 'reveal';
   scheduleNext(room);
 }
@@ -563,6 +578,16 @@ async function handle(room, player, m) {
       if (!LEVELS.includes(m.level)) fail('Niveau inconnu.');
       room.level = m.level;
       return;
+
+    case 'kick': { // l'hôte retire du lobby un joueur déconnecté (sinon il serait inclus dans la partie)
+      if (!isHost || room.phase !== 'lobby' || room.startAt || room.dealing) fail('Réservé à l’hôte, dans le lobby.');
+      const target = room.players.find((x) => x.id === m.id);
+      if (!target) fail('Joueur introuvable.');
+      if (target.id === player.id) fail('Vous ne pouvez pas vous retirer vous-même.');
+      if (target.ws) fail('Ce joueur est connecté.');
+      room.players = room.players.filter((x) => x !== target);
+      return;
+    }
 
     case 'start': // distribue les cartes, puis décompte de START_DELAY_MS (rang + carte affichés) avant le premier tour
       if (!isHost || room.phase !== 'lobby') fail('Réservé à l’hôte, dans le lobby.');

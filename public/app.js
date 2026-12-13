@@ -383,12 +383,14 @@ function lobbyPlayerHtml(p) {
   if (isMe) tags.push('<span class="role-tag me">Vous</span>');
   if (!p.connected) tags.push('<span class="role-tag off">Hors ligne</span>');
   else if (!isHost && !isMe) tags.push(`<span class="role-tag ready">${p.guest ? 'Invité' : 'Prêt'}</span>`);
+  const kick = S.hostId === S.you && !p.connected && !isMe
+    ? `<button class="lp-kick" data-act="kick" data-id="${esc(p.id)}" title="Retirer ${esc(p.name)} de la partie" aria-label="Retirer ${esc(p.name)}">${ic('close')}</button>` : '';
   return `<li class="lobby-player ${p.connected ? '' : 'off'} ${isMe ? 'is-me' : ''} ${isHost ? 'is-host' : ''} ${freshIds.has(p.id) ? 'pop' : ''}" title="${p.connected ? 'En ligne' : 'Hors ligne'}">
     <div class="lp-av">${avatarHtml(p)}${isHost ? `<span class="crown-badge" title="Hôte" aria-label="Hôte">${ic('crown', 'ico-gold')}</span>` : ''}</div>
     <div class="lp-info">
       <div class="pl-name">${esc(p.name)}</div>
       <div class="lp-tags">${tags.join('')}</div>
-    </div>
+    </div>${kick}
   </li>`;
 }
 
@@ -1020,7 +1022,7 @@ function revealModal() {
   let h = '';
   if (r.type === 'kept') h += line('good', active, ic('checkCircle', 'ico-ok') + ' Garde la carte');
   else if (r.type === 'stolen') h += line('good', byId(r.by), ic('flame', 'ico-hot') + ' Vole la carte');
-  else if (r.timeout) h += line('badr', active, ic('clock') + ' Trop lent');
+  else if (r.timeout) h += line('badr', active, r.absent ? ic('xCircle', 'ico-bad') + ' Déconnecté' : ic('clock') + ' Trop lent');
   else h += line('badr', active, ic('xCircle', 'ico-bad') + ' Carte perdue');
   for (const ch of cur.challenges) {
     if (r.type === 'stolen' && ch.playerId === r.by) continue;
@@ -1185,6 +1187,7 @@ $app.addEventListener('click', (e) => {
       if (!g) return;
       sess = { code: g.code, playerId: g.playerId }; return send({ t: 'rejoin', code: g.code, playerId: g.playerId });
     }
+    case 'kick': return send({ t: 'kick', id: el.dataset.id });
     default: return send({ t: act });
   }
 });
