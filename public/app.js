@@ -591,6 +591,7 @@ function rulesModal() {
   return `<div class="overlay modal-bg" data-act="closeRules"><div class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
     <button class="modal-x" data-act="closeRules" aria-label="Fermer">${ic('close')}</button>
     <h2 id="rules-title">Règles du jeu</h2>
+    <div class="rules-body">
     <h3>But</h3>
     <p>Le premier à posséder <b>${r.win} cartes</b> dans sa ligne de temps gagne.</p>
     <h3>Au départ</h3>
@@ -608,6 +609,14 @@ function rulesModal() {
       <li><b>1 jeton</b> : miser HITSTER sur un autre emplacement (perdu si le pari est faux).</li>
       <li><b>+1 jeton</b> : trouver ${quizInfo().thing} de son propre titre.</li>
     </ul>
+    <h3>Difficulté</h3>
+    <p>L’hôte choisit le niveau au salon :</p>
+    <ul>
+      <li><b>Simple</b> : seulement des titres très connus ; les 7 autres choix sont très éloignés dans le temps (plus de 20 ans).</li>
+      <li><b>Normal</b> : tous les titres, choix tirés au hasard.</li>
+      <li><b>Difficile</b> : on tombe plus souvent sur des titres peu connus ; les autres choix sont de la même décennie que la bonne réponse.</li>
+    </ul>
+    </div>
     <button class="big" data-act="closeRules">Compris</button>
   </div></div>`;
 }

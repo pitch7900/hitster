@@ -204,7 +204,9 @@
   position: relative;
   width: min(480px, 100%);
   max-height: 88vh;
-  overflow-y: auto;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(160deg, #251c3d, #19132b);
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 20px;
@@ -220,7 +222,20 @@
 .rules-modal p, .rules-modal ol, .rules-modal ul { margin: 0; }
 .rules-modal ol, .rules-modal ul { padding-left: 1.3em; }
 .rules-modal li { margin-bottom: 4px; }
-.rules-modal .big { width: 100%; margin-top: 18px; }
+.rules-modal .big { width: 100%; margin-top: 14px; flex: none; }
+/* Corps défilant : titre et bouton « Compris » restent visibles */
+.rules-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .3) transparent;
+}
+.rules-body::-webkit-scrollbar { width: 6px; }
+.rules-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .3); border-radius: 3px; }
+.rules-body h3:first-child { margin-top: 4px; }
 
 /* Répartition des titres par décennie (lobby, « Informations ») */
 .dec-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; font-size: .82rem; }
