@@ -162,7 +162,7 @@ button.small { padding: 6px 10px; font-size: .85rem; }
   .code { font-size: 2.2rem; }
 }
 
-/* Icônes « line icons » (voir ICONS / ic() dans app.js) : suivent la taille et la couleur du texte, teintes optionnelles */
+/* Icônes « line icons » (voir ic() dans app.js et public/img/icons/) : suivent la taille et la couleur du texte, teintes optionnelles */
 .ico { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; }
 .ico-ok { color: var(--ok); }
 .ico-bad { color: var(--bad); }
