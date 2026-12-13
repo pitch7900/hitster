@@ -15,7 +15,8 @@
    "show": "Vaiana",
    "link": "https://www.deezer.com/track/598064342",
    "rank": 401151,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598064262,
@@ -30,7 +31,8 @@
    "show": "Raiponce",
    "link": "https://www.deezer.com/track/598064262",
    "rank": 315041,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 598064242,
@@ -105,7 +107,8 @@
    "show": "Le Roi Lion",
    "link": "https://www.deezer.com/track/598064052",
    "rank": 369710,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063972,
@@ -120,7 +123,8 @@
    "show": "Aladdin",
    "link": "https://www.deezer.com/track/598063972",
    "rank": 353889,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063882,
@@ -163,7 +167,8 @@
    "show": "Les Aristochats",
    "link": "https://www.deezer.com/track/598063802",
    "rank": 390771,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063712,
@@ -267,7 +272,8 @@
    "show": "Dragons",
    "link": "https://www.deezer.com/track/119437660",
    "rank": 495040,
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 430264202,
@@ -297,7 +303,8 @@
    "show": "Le Roi Lion",
    "link": "https://www.deezer.com/track/598064022",
    "rank": 396024,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063652,
@@ -399,7 +406,8 @@
    "show": "Fantasia",
    "link": "https://www.deezer.com/track/3853833",
    "rank": 373335,
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 598064252,
@@ -638,7 +646,8 @@
    "show": "Alerte rouge",
    "link": "https://www.deezer.com/track/1675161847",
    "rank": 578328,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 84363763,
@@ -683,7 +692,8 @@
    "show": "Wish : Asha et la bonne étoile",
    "link": "https://www.deezer.com/track/2542777201",
    "rank": 607346,
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2542777151,
@@ -698,7 +708,8 @@
    "show": "Wish : Asha et la bonne étoile",
    "link": "https://www.deezer.com/track/2542777151",
    "rank": 533938,
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2542777171,
@@ -713,7 +724,8 @@
    "show": "Wish : Asha et la bonne étoile",
    "link": "https://www.deezer.com/track/2542777171",
    "rank": 525481,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2325898835,
@@ -728,7 +740,8 @@
    "show": "Élémentaire",
    "link": "https://www.deezer.com/track/2325898835",
    "rank": 577673,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1173679662,
@@ -743,7 +756,8 @@
    "show": "Soul",
    "link": "https://www.deezer.com/track/1173679662",
    "rank": 359368,
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 430264222,
@@ -758,7 +772,8 @@
    "show": "Coco",
    "link": "https://www.deezer.com/track/430264222",
    "rank": 502207,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 595453822,
@@ -787,7 +802,8 @@
    "show": "Les Simpson",
    "link": "https://www.deezer.com/track/3773401",
    "rank": 315535,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 81670578,
@@ -802,7 +818,8 @@
    "show": "Goldorak",
    "link": "https://www.deezer.com/track/81670578",
    "rank": 494616,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 81670604,
@@ -847,7 +864,8 @@
    "show": "Ulysse 31",
    "link": "https://www.deezer.com/track/81670602",
    "rank": 447632,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 81670572,
@@ -907,7 +925,8 @@
    "show": "Signé Cat’s Eyes",
    "link": "https://www.deezer.com/track/38892111",
    "rank": 480712,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 37224071,
@@ -937,7 +956,8 @@
    "show": "Candy",
    "link": "https://www.deezer.com/track/3744570",
    "rank": 379181,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 73451938,
@@ -982,7 +1002,8 @@
    "show": "Dragon Ball",
    "link": "https://www.deezer.com/track/96808638",
    "rank": 311735,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 66114627,
@@ -997,7 +1018,8 @@
    "show": "Capitaine Flam",
    "link": "https://www.deezer.com/track/66114627",
    "rank": 433192,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 6473904,
@@ -1027,7 +1049,8 @@
    "show": "Goldorak",
    "link": "https://www.deezer.com/track/77387395",
    "rank": 446336,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 38892081,
@@ -1042,7 +1065,8 @@
    "show": "Albator",
    "link": "https://www.deezer.com/track/38892081",
    "rank": 411452,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 97792162,
@@ -1057,7 +1081,8 @@
    "show": "Nicky Larson",
    "link": "https://www.deezer.com/track/97792162",
    "rank": 451987,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 84793863,
@@ -1087,7 +1112,8 @@
    "show": "Les Chevaliers du Zodiaque",
    "link": "https://www.deezer.com/track/621951702",
    "rank": 319507,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 97642096,
@@ -1102,7 +1128,8 @@
    "show": "Dragon Ball Z",
    "link": "https://www.deezer.com/track/97642096",
    "rank": 354570,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 13277558,
@@ -1132,7 +1159,8 @@
    "show": "Le Roi Lion II : L’Honneur de la tribu",
    "link": "https://www.deezer.com/track/13277562",
    "rank": 722281,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3117952,
@@ -1177,7 +1205,8 @@
    "show": "La Reine des neiges 2",
    "link": "https://www.deezer.com/track/804009272",
    "rank": 628834,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 647233702,
@@ -1237,7 +1266,8 @@
    "show": "Tarzan",
    "link": "https://www.deezer.com/track/598064162",
    "rank": 376039,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 3118025,
@@ -1282,7 +1312,8 @@
    "show": "Encanto",
    "link": "https://www.deezer.com/track/1550795102",
    "rank": 712878,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3117875,
@@ -1327,7 +1358,8 @@
    "show": "Barbapapa",
    "link": "https://www.deezer.com/track/108479560",
    "rank": 215890,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 81670596,
@@ -1417,7 +1449,8 @@
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2112992bd2245eed9a3d41e96fce5e76/250x250-000000-80-0-0.jpg",
    "link": "https://www.deezer.com/track/96808652",
    "rank": 294473,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 38892121,
@@ -1462,7 +1495,8 @@
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5485a333d60974761cd20c69ef501744/250x250-000000-80-0-0.jpg",
    "link": "https://www.deezer.com/track/97879734",
    "rank": 316736,
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 77893585,
@@ -1505,7 +1539,9 @@
    "source": "itunes",
    "show": "Bioman",
    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music3/v4/0a/de/33/0ade3328-6049-6655-6618-fd9b280c78fc/mzaf_1908322085737117358.plus.aac.p.m4a",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/f1/29/49/f1294938-e5b0-9593-d526-80857b2d6a13/cover.jpg/600x600bb.jpg"
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/f1/29/49/f1294938-e5b0-9593-d526-80857b2d6a13/cover.jpg/600x600bb.jpg",
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 96808620,
@@ -1535,7 +1571,8 @@
    "show": "Blanche-Neige et les sept nains",
    "link": "https://www.deezer.com/track/598063402",
    "rank": 343227,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063422,
@@ -1550,7 +1587,8 @@
    "show": "Blanche-Neige et les sept nains",
    "link": "https://www.deezer.com/track/598063422",
    "rank": 266899,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063592,
@@ -1565,7 +1603,8 @@
    "show": "Cendrillon",
    "link": "https://www.deezer.com/track/598063592",
    "rank": 289181,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063632,
@@ -1610,7 +1649,8 @@
    "show": "Le Livre de la jungle",
    "link": "https://www.deezer.com/track/598063762",
    "rank": 242488,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063792,
@@ -1655,7 +1695,8 @@
    "show": "La Belle et la Bête",
    "link": "https://www.deezer.com/track/598063922",
    "rank": 322152,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063982,
@@ -1670,7 +1711,8 @@
    "show": "Aladdin",
    "link": "https://www.deezer.com/track/598063982",
    "rank": 311214,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598064032,
@@ -1685,7 +1727,8 @@
    "show": "Le Roi Lion",
    "link": "https://www.deezer.com/track/598064032",
    "rank": 364487,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598064042,
@@ -1700,7 +1743,8 @@
    "show": "Le Roi Lion",
    "link": "https://www.deezer.com/track/598064042",
    "rank": 367379,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598064132,
@@ -1790,7 +1834,8 @@
    "show": "Raiponce",
    "link": "https://www.deezer.com/track/598064282",
    "rank": 298800,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 598064332,
@@ -1805,7 +1850,8 @@
    "show": "La Reine des neiges",
    "link": "https://www.deezer.com/track/598064332",
    "rank": 247471,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 598064352,
@@ -1865,7 +1911,8 @@
    "show": "Pinocchio",
    "link": "https://www.deezer.com/track/598063432",
    "rank": 312866,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063542,
@@ -1984,7 +2031,8 @@
    "show": "Mon voisin Totoro",
    "link": "https://www.deezer.com/track/1120340092",
    "rank": 545017,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 598064002,
@@ -2014,7 +2062,8 @@
    "show": "Pocahontas",
    "link": "https://www.deezer.com/track/598064062",
    "rank": 348390,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 6493927,
@@ -2089,7 +2138,8 @@
    "show": "Monstres et Cie",
    "link": "https://www.deezer.com/track/4588784",
    "rank": 315960,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 879780582,
@@ -2164,7 +2214,8 @@
    "show": "Kung Fu Panda",
    "link": "https://www.deezer.com/track/913518",
    "rank": 250186,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 598064292,
@@ -2269,7 +2320,8 @@
    "show": "La Panthère rose",
    "link": "https://www.deezer.com/track/13163276",
    "rank": 491020,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 97891482,
@@ -2284,7 +2336,8 @@
    "show": "Heidi",
    "link": "https://www.deezer.com/track/97891482",
    "rank": 164210,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 428745442,
@@ -2329,7 +2382,8 @@
    "show": "Lucky Luke",
    "link": "https://www.deezer.com/track/81670564",
    "rank": 203021,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 391122162,
@@ -2344,7 +2398,8 @@
    "show": "Les Maîtres de l’univers",
    "link": "https://www.deezer.com/track/391122162",
    "rank": 305886,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 28937861,
@@ -2389,7 +2444,8 @@
    "show": "Il était une fois… la Vie",
    "link": "https://www.deezer.com/track/1181039152",
    "rank": 472880,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 3267439321,
@@ -2419,7 +2475,8 @@
    "show": "Princesse Sarah",
    "link": "https://www.deezer.com/track/84793893",
    "rank": 148563,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 6473917,
@@ -2449,7 +2506,8 @@
    "show": "Olive et Tom",
    "link": "https://www.deezer.com/track/84793883",
    "rank": 211407,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 16576217,
@@ -2464,7 +2522,8 @@
    "show": "Juliette, je t’aime",
    "link": "https://www.deezer.com/track/16576217",
    "rank": 160969,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 84793909,
@@ -2554,7 +2613,8 @@
    "show": "Ranma 1/2",
    "link": "https://www.deezer.com/track/95460102",
    "rank": 308702,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 96816986,
@@ -2569,7 +2629,8 @@
    "show": "Sailor Moon",
    "link": "https://www.deezer.com/track/96816986",
    "rank": 196554,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 417705542,
@@ -2599,7 +2660,8 @@
    "show": "Bob l’éponge",
    "link": "https://www.deezer.com/track/625706632",
    "rank": 111100,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 3033808841,
@@ -2629,7 +2691,8 @@
    "show": "Totally Spies!",
    "link": "https://www.deezer.com/track/2683029722",
    "rank": 315388,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 121134202,
@@ -2749,7 +2812,8 @@
    "show": "La Bande à Picsou",
    "link": "https://www.deezer.com/track/4222467052",
    "rank": 280131,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 64387204,
@@ -2794,7 +2858,8 @@
    "show": "Tic et Tac, les rangers du risque",
    "link": "https://www.deezer.com/track/3731420852",
    "rank": 138196,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1761801637,
@@ -2899,7 +2964,8 @@
    "show": "La Planète au trésor",
    "link": "https://www.deezer.com/track/1762551507",
    "rank": 506316,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3153721,
@@ -2974,7 +3040,8 @@
    "show": "Phinéas et Ferb",
    "link": "https://www.deezer.com/track/434555252",
    "rank": 147278,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 668947072,
@@ -3034,7 +3101,8 @@
    "show": "Souvenirs de Gravity Falls",
    "link": "https://www.deezer.com/track/2608999752",
    "rank": 505660,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 101112858,
@@ -3049,7 +3117,8 @@
    "show": "Vice-Versa",
    "link": "https://www.deezer.com/track/101112858",
    "rank": 502232,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 135365006,
@@ -3139,7 +3208,8 @@
    "show": "Blanche-Neige et les sept nains",
    "link": "https://www.deezer.com/track/598063392",
    "rank": 294539,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063482,
@@ -3154,7 +3224,8 @@
    "show": "Fantasia",
    "link": "https://www.deezer.com/track/598063482",
    "rank": 221833,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 598063522,
@@ -3199,7 +3270,8 @@
    "show": "Le Livre de la jungle",
    "link": "https://www.deezer.com/track/598063752",
    "rank": 293306,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063772,
@@ -3214,7 +3286,8 @@
    "show": "Les Aristochats",
    "link": "https://www.deezer.com/track/598063772",
    "rank": 313182,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063812,
@@ -3244,7 +3317,8 @@
    "show": "La Belle et la Bête",
    "link": "https://www.deezer.com/track/598063932",
    "rank": 315172,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 598063952,
@@ -3409,7 +3483,8 @@
    "show": "Dragons",
    "link": "https://www.deezer.com/track/119437636",
    "rank": 657312,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 598064302,
@@ -3424,7 +3499,8 @@
    "show": "Rebelle",
    "link": "https://www.deezer.com/track/598064302",
    "rank": 510352,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3981938711,
@@ -3529,7 +3605,8 @@
    "show": "Cars 2",
    "link": "https://www.deezer.com/track/12206983",
    "rank": 553798,
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 12245306,
@@ -3604,7 +3681,8 @@
    "show": "Le Monde de Dory",
    "link": "https://www.deezer.com/track/126847165",
    "rank": 362429,
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 371635501,
@@ -3619,7 +3697,8 @@
    "show": "Cars 3",
    "link": "https://www.deezer.com/track/371635501",
    "rank": 481546,
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 371635551,
@@ -3634,7 +3713,8 @@
    "show": "Cars 3",
    "link": "https://www.deezer.com/track/371635551",
    "rank": 409212,
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 511041972,
@@ -3679,7 +3759,8 @@
    "show": "En avant",
    "link": "https://www.deezer.com/track/885908922",
    "rank": 332185,
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1790767957,
@@ -3709,7 +3790,8 @@
    "show": "Vice-Versa 2",
    "link": "https://www.deezer.com/track/2841116822",
    "rank": 519109,
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 5167350,
@@ -3739,7 +3821,8 @@
    "show": "Les Indestructibles",
    "link": "https://www.deezer.com/track/24185421",
    "rank": 312426,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 128948760,
@@ -3754,7 +3837,8 @@
    "show": "Cars",
    "link": "https://www.deezer.com/track/128948760",
    "rank": 497609,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 602439992,
@@ -3784,7 +3868,8 @@
    "show": "Alerte rouge",
    "link": "https://www.deezer.com/track/1675161867",
    "rank": 442955,
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1173673022,
@@ -3799,7 +3884,8 @@
    "show": "Soul",
    "link": "https://www.deezer.com/track/1173673022",
    "rank": 472220,
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 794969812,
@@ -3844,7 +3930,8 @@
    "show": "Le Petit Prince",
    "link": "https://www.deezer.com/track/445805412",
    "rank": 561383,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3923077311,
@@ -3859,7 +3946,8 @@
    "show": "Les Aventures de Tintin",
    "link": "https://www.deezer.com/track/3923077311",
    "rank": 125393,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2066645207,
@@ -3979,7 +4067,8 @@
    "show": "Le Pôle Express",
    "link": "https://www.deezer.com/track/788266",
    "rank": 599741,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2309928745,
@@ -3994,7 +4083,8 @@
    "show": "Spider-Man : Across the Spider-Verse",
    "link": "https://www.deezer.com/track/2309928745",
    "rank": 736701,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1535046792,
@@ -4039,7 +4129,8 @@
    "show": "Les Pierrafeu",
    "link": "https://www.deezer.com/track/6172498",
    "rank": 105889,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2443769155,
@@ -4084,7 +4175,8 @@
    "show": "Tortues Ninja",
    "link": "https://www.deezer.com/track/126104947",
    "rank": 230770,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 648243962,
@@ -4189,7 +4281,8 @@
    "show": "Le Château dans le ciel",
    "link": "https://www.deezer.com/track/1120345482",
    "rank": 546735,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1120333032,
@@ -4234,7 +4327,8 @@
    "show": "Cowboy Bebop",
    "link": "https://www.deezer.com/track/1006888182",
    "rank": 542796,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2665292502,
@@ -4249,7 +4343,8 @@
    "show": "Death Note",
    "link": "https://www.deezer.com/track/2665292502",
    "rank": 537994,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1120339352,
@@ -4279,7 +4374,8 @@
    "show": "Fullmetal Alchemist: Brotherhood",
    "link": "https://www.deezer.com/track/975952742",
    "rank": 611553,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2665358992,
@@ -4309,7 +4405,8 @@
    "show": "Your Name.",
    "link": "https://www.deezer.com/track/545599342",
    "rank": 553142,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 543429922,
@@ -4324,7 +4421,8 @@
    "show": "My Hero Academia",
    "link": "https://www.deezer.com/track/543429922",
    "rank": 611431,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1143848452,
@@ -4339,7 +4437,8 @@
    "show": "Jujutsu Kaisen",
    "link": "https://www.deezer.com/track/1143848452",
    "rank": 675968,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1701852587,
@@ -4369,7 +4468,8 @@
    "show": "Chainsaw Man",
    "link": "https://www.deezer.com/track/1946911957",
    "rank": 706285,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1186037482,
@@ -4414,7 +4514,8 @@
    "show": "Rémi sans famille",
    "link": "https://www.deezer.com/track/2159706397",
    "rank": 148442,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2654708672,
@@ -4459,7 +4560,8 @@
    "show": "Bleach",
    "link": "https://www.deezer.com/track/975900332",
    "rank": 513938,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 976093112,
@@ -4474,7 +4576,8 @@
    "show": "Bleach",
    "link": "https://www.deezer.com/track/976093112",
    "rank": 515991,
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2665324252,
@@ -4489,7 +4592,8 @@
    "show": "Death Note",
    "link": "https://www.deezer.com/track/2665324252",
    "rank": 506624,
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 6493924,
@@ -4547,7 +4651,8 @@
    "show": "Bioman",
    "link": "https://www.deezer.com/track/4363308011",
    "rank": 48623,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 6173114,
@@ -4562,7 +4667,8 @@
    "show": "San Ku Kaï",
    "link": "https://www.deezer.com/track/6173114",
    "rank": 119459,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 6173117,
@@ -4592,7 +4698,8 @@
    "show": "L’Île aux enfants",
    "link": "https://www.deezer.com/track/6173118",
    "rank": 119113,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 6173119,
@@ -4787,7 +4894,8 @@
    "show": "Bonne nuit les petits",
    "link": "https://www.deezer.com/track/6173135",
    "rank": 117641,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 6173139,
@@ -4832,7 +4940,8 @@
    "show": "Le Muppet Show",
    "link": "https://www.deezer.com/track/6173145",
    "rank": 75693,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 76278124,
@@ -4861,7 +4970,8 @@
    "show": "Encanto",
    "link": "https://www.deezer.com/track/1550795122",
    "rank": 689082,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2542777191,
@@ -4876,7 +4986,8 @@
    "show": "Wish : Asha et la bonne étoile",
    "link": "https://www.deezer.com/track/2542777191",
    "rank": 506186,
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2542777181,
@@ -4890,7 +5001,8 @@
    "show": "Wish : Asha et la bonne étoile",
    "link": "https://www.deezer.com/track/2542777181",
    "rank": 497186,
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 6043251,
@@ -4905,7 +5017,8 @@
    "show": "Les Schtroumpfs",
    "link": "https://www.deezer.com/track/6043251",
    "rank": 298344,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2773444211,
@@ -4920,7 +5033,8 @@
    "show": "Les Histoires du Père Castor",
    "link": "https://www.deezer.com/track/2773444211",
    "rank": 208605,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2650079192,
@@ -4935,7 +5049,8 @@
    "show": "Petit Ours Brun",
    "link": "https://www.deezer.com/track/2650079192",
    "rank": 575051,
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 4363307991,
@@ -4950,7 +5065,8 @@
    "show": "Jeanne et Serge",
    "link": "https://www.deezer.com/track/4363307991",
    "rank": 38276,
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 4363308031,
@@ -4965,7 +5081,8 @@
    "show": "L’École des champions",
    "link": "https://www.deezer.com/track/4363308031",
    "rank": 21094,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 4363308051,

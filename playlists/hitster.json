@@ -79,7 +79,8 @@
    "deezerStatus": "ok",
    "artistId": 27,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/638e69b9caaf9f9f3f8826febea7b543/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 309174,
@@ -99,7 +100,8 @@
    "deezerStatus": "ok",
    "artistId": 440,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97abe2c73b08e2bbdbb05ef70a17c73c/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 1583148,
@@ -199,7 +201,8 @@
    "deezerStatus": "ok",
    "artistId": 1560,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4996bc1c839c7e5edc29627cf36dec93/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 65728152,
@@ -259,7 +262,8 @@
    "deezerStatus": "ok",
    "artistId": 423,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5e6b2f6440af7436b8152aff0d2b9c3e/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 116348668,
@@ -339,7 +343,8 @@
    "deezerStatus": "ok",
    "artistId": 6749,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/393b5fcbf498278424249e595f7ba9fd/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 604840,
@@ -399,7 +404,8 @@
    "deezerStatus": "ok",
    "artistId": 75491,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7565262f7661b0d762621a8d69ba6f49/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 15645746,
@@ -419,7 +425,8 @@
    "deezerStatus": "ok",
    "artistId": 13204,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cacdbfdf5fa8c600eadc3e1c2b6ac8c8/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 86391911,
@@ -599,7 +606,8 @@
    "deezerStatus": "ok",
    "artistId": 6075,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c4ecc141dc278d16acf0d567c2d1ab1f/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1184309,
@@ -679,7 +687,8 @@
    "deezerStatus": "ok",
    "artistId": 5646,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d9c947bdf448fc2173486b5d807857c9/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3518231,
@@ -719,7 +728,8 @@
    "deezerStatus": "ok",
    "artistId": 5885,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ee7a66b68eb2c55a35aa9c37bc23defd/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1045565,
@@ -739,7 +749,8 @@
    "deezerStatus": "ok",
    "artistId": 1125,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/935d35a45e061e7640a0becfa42cef6e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 655095912,
@@ -779,7 +790,8 @@
    "deezerStatus": "ok",
    "artistId": 4312,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/de264094f933f64855f83d8a84c1d261/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2466262,
@@ -819,7 +831,8 @@
    "deezerStatus": "ok",
    "artistId": 2202,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67c3fa09abe368ed5b3996b5b8b9a1a8/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 4288159,
@@ -1059,7 +1072,8 @@
    "deezerStatus": "ok",
    "artistId": 997,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8301a6a09a24f4bb35950c59717defa0/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 15586246,
@@ -1119,7 +1133,8 @@
    "deezerStatus": "ok",
    "artistId": 174,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7d7916383f536969db91430a2707d3c0/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 953606,
@@ -1199,7 +1214,8 @@
    "deezerStatus": "ok",
    "artistId": 405,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97b9a6e85e0efc1e6a991a033a1e25bf/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 959183,
@@ -1299,7 +1315,8 @@
    "deezerStatus": "ok",
    "artistId": 1181430,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cce89f3297e257613eea9c090bab6b02/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3366332,
@@ -1339,7 +1356,8 @@
    "deezerStatus": "ok",
    "artistId": 261241391,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d41d8cd98f00b204e9800998ecf8427e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 725850,
@@ -1459,7 +1477,8 @@
    "deezerStatus": "ok",
    "artistId": 2640,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/19006a6782f189451696525b4709e37d/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 3142379,
@@ -1539,7 +1558,8 @@
    "deezerStatus": "ok",
    "artistId": 1981,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5b4796f1d81da41fa45db0eda8d51b04/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 393460732,
@@ -1579,7 +1599,8 @@
    "deezerStatus": "ok",
    "artistId": 4699,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ebe2c56e022f8ab92bbe03a6f936785d/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 582254,
@@ -1599,7 +1620,8 @@
    "deezerStatus": "ok",
    "artistId": 483,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/caea45732bb52679494602c60430435a/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 70179720,
@@ -1659,7 +1681,8 @@
    "deezerStatus": "ok",
    "artistId": 14998,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b150d51a13d919d416bc1cf37e7eb28b/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 846327,
@@ -1819,7 +1842,8 @@
    "deezerStatus": "ok",
    "artistId": 685,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/dba281b87682fc5bacda66e35d611909/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2176852,
@@ -1859,7 +1883,8 @@
    "deezerStatus": "ok",
    "artistId": 308,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8f99753cb83e8cb5142295ea08ed70be/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 980106,
@@ -1879,7 +1904,8 @@
    "deezerStatus": "ok",
    "artistId": 72519,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/63bfc5fc61bfaa761139acea7907786b/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 17135111,
@@ -1899,7 +1925,8 @@
    "deezerStatus": "ok",
    "artistId": 144227,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9c144bd1ed91b2a59c826cf1d1cde633/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 676954,
@@ -1979,7 +2006,8 @@
    "deezerStatus": "ok",
    "artistId": 1890,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/363ed6e0b9716cac65d1d0cfd3091ae5/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 4188437,
@@ -2340,7 +2368,8 @@
    "deezerStatus": "ok",
    "artistId": 8909272,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c8bca3e6aed3da8de8cbe0edd91bc156/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 908604612,
@@ -2400,7 +2429,8 @@
    "deezerStatus": "ok",
    "artistId": 2908,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/242534322478decb42a2df37f712bbac/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 29190691,
@@ -2440,7 +2470,8 @@
    "deezerStatus": "ok",
    "artistId": 2908,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/242534322478decb42a2df37f712bbac/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 58837701,
@@ -2860,7 +2891,8 @@
    "deezerStatus": "ok",
    "artistId": 5953,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/dfbd87df1cc778eb2f55fca6f9006081/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3484535,
@@ -3000,7 +3032,8 @@
    "deezerStatus": "ok",
    "artistId": 2337,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4183bdf530dc33a0c3d82af440bb6f8d/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 62882810,
@@ -3160,7 +3193,8 @@
    "deezerStatus": "ok",
    "artistId": 11731,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a4ffe8cb6c65f51e1ae23603feffc5cd/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 964938,
@@ -3300,7 +3334,8 @@
    "deezerStatus": "ok",
    "artistId": 613,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c6946bb47d4e0d7539a62d966022f381/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 17479889,
@@ -3323,24 +3358,25 @@
    "difficulty": 2
   },
   {
-   "id": 104952372,
+   "id": 7675088,
    "artist": "Elvis Presley",
    "title": "Love Me Tender",
    "album": "Love Me Tender",
-   "durationSec": 205,
+   "durationSec": 165,
    "year": 1956,
    "yearSource": "manual",
-   "deezerYear": 2015,
-   "link": "https://www.deezer.com/track/104952372",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/134d8488c00bd4cf1d832e5fcd59e19b/250x250-000000-80-0-0.jpg",
+   "deezerYear": 2002,
+   "link": "https://www.deezer.com/track/7675088",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d2b30238ed68100edc919aa204b02af6/250x250-000000-80-0-0.jpg",
    "deezerTitle": "Love Me Tender",
    "deezerArtist": "Elvis Presley",
-   "deezerAlbum": "If I Can Dream: Elvis Presley with the Royal Philharmonic Orchestra",
-   "rank": 556139,
+   "deezerAlbum": "Elvis 30 #1 Hits",
+   "rank": 554482,
    "deezerStatus": "ok",
    "artistId": 1125,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/935d35a45e061e7640a0becfa42cef6e/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1055776,
@@ -3380,7 +3416,8 @@
    "deezerStatus": "ok",
    "artistId": 1060,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a8cbf6cc9d2808237b23b1159b56afba/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2178419,
@@ -3460,7 +3497,8 @@
    "deezerStatus": "ok",
    "artistId": 1060,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a8cbf6cc9d2808237b23b1159b56afba/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2254111,
@@ -3580,7 +3618,8 @@
    "deezerStatus": "ok",
    "artistId": 306,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bcde29a688202bb95fd38ae65759c6de/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 535660,
@@ -3620,7 +3659,8 @@
    "deezerStatus": "ok",
    "artistId": 306,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bcde29a688202bb95fd38ae65759c6de/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 743754,
@@ -3660,7 +3700,8 @@
    "deezerStatus": "ok",
    "artistId": 306,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bcde29a688202bb95fd38ae65759c6de/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 540002,
@@ -3760,7 +3801,8 @@
    "deezerStatus": "ok",
    "artistId": 4675,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/53b44171f3b21d4f0c0d5bf5e7efb934/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 46307001,
@@ -3860,7 +3902,8 @@
    "deezerStatus": "ok",
    "artistId": 2881,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/93473487cc4045d016aaa69c6bb91804/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 740773,
@@ -4100,7 +4143,8 @@
    "deezerStatus": "ok",
    "artistId": 447,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d7851123601951baed7fe84fb49f3e83/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 539703,
@@ -4220,7 +4264,8 @@
    "deezerStatus": "ok",
    "artistId": 1007,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/40e6ae825b053b13a20c60f13f2109d4/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 89572411,
@@ -4963,24 +5008,25 @@
    "difficulty": 2
   },
   {
-   "id": 6066262,
+   "id": 3155135,
    "artist": "The Animals",
    "title": "The House of the Rising Sun",
    "album": "The Animals",
-   "durationSec": 270,
+   "durationSec": 269,
    "year": 1964,
    "yearSource": "manual",
-   "deezerYear": 2009,
-   "link": "https://www.deezer.com/track/6066262",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/de5c0662ac1acf2f93eecc4d13b596aa/250x250-000000-80-0-0.jpg",
-   "deezerTitle": "The House of the Rising Sun (Rerecorded)",
+   "deezerYear": 1996,
+   "link": "https://www.deezer.com/track/3155135",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fcfd5b42f95e8e1e87e717a64b8d2fdb/250x250-000000-80-0-0.jpg",
+   "deezerTitle": "House of the Rising Sun",
    "deezerArtist": "The Animals",
-   "deezerAlbum": "The Animals: All-Time Greatest Hits (Rerecorded Version)",
-   "rank": 623178,
+   "deezerAlbum": "The Best of the Animals",
+   "rank": 930182,
    "deezerStatus": "ok",
    "artistId": 3350,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1233cddd435ae668c5ab1aa2ac73e9e4/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2319655705,
@@ -5500,7 +5546,8 @@
    "deezerStatus": "ok",
    "artistId": 2900,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fd14950a8e6158099dee2e700526269e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3105622,
@@ -5720,7 +5767,8 @@
    "deezerStatus": "ok",
    "artistId": 10852,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d87654e31631957eace17348463ac6f4/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3121388,
@@ -5780,7 +5828,8 @@
    "deezerStatus": "ok",
    "artistId": 17147,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7f4c8603aad5bb8c14d9329606c1cf66/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 886301,
@@ -5981,7 +6030,8 @@
    "deezerStatus": "ok",
    "artistId": 1017,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/52dc22345d192486a544ac537ab8560f/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 983903,
@@ -6041,7 +6091,8 @@
    "deezerStatus": "ok",
    "artistId": 1029,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/515ab34a37147cc6ba275294b58bb3c8/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 3256397,
@@ -6244,24 +6295,25 @@
    "difficulty": 1
   },
   {
-   "id": 10774720,
+   "id": 3809086042,
    "artist": "Village People",
    "title": "Y.M.C.A.",
    "album": "Cruisin'",
-   "durationSec": 214,
+   "durationSec": 284,
    "year": 1978,
    "yearSource": "manual",
-   "deezerYear": 2009,
-   "link": "https://www.deezer.com/track/10774720",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/53fa07ac3b736ba33f52effc50ef17ac/250x250-000000-80-0-0.jpg",
-   "deezerTitle": "Y.M.C.A.",
-   "deezerArtist": "Village People Tribute Band",
-   "deezerAlbum": "Karaoke Hits Mania! Vol 2 - 50 Vocal and Non vocal specially recorded Karaoke versions of the top hits!",
-   "rank": 64934,
+   "deezerYear": 2026,
+   "link": "https://www.deezer.com/track/3809086042",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8752281bbdf1731cd7e1f4c90c4f96f5/250x250-000000-80-0-0.jpg",
+   "deezerTitle": "YMCA (Original Version 1978)",
+   "deezerArtist": "Village People",
+   "deezerAlbum": "YMCA (Original Version 1978)",
+   "rank": 804402,
    "deezerStatus": "ok",
-   "artistId": 1240587,
-   "artistPicture": null,
-   "difficulty": 3
+   "artistId": 1089,
+   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b1c555525ead7a72f865c3d9152e48b9/250x250-000000-80-0-0.jpg",
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 3809085952,
@@ -6284,24 +6336,25 @@
    "difficulty": 2
   },
   {
-   "id": 975366,
+   "id": 1421635422,
    "artist": "Gloria Gaynor",
    "title": "I Will Survive",
    "album": "Love Tracks",
-   "durationSec": 250,
+   "durationSec": 198,
    "year": 1978,
    "yearSource": "manual",
-   "deezerYear": 1982,
-   "link": "https://www.deezer.com/track/975366",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/9087e3caed31dabf7d60cb07bb18354c/250x250-000000-80-0-0.jpg",
-   "deezerTitle": "I Will Survive",
+   "deezerYear": 2021,
+   "link": "https://www.deezer.com/track/1421635422",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7281e24f40a1323a6f9298d2a1a21143/250x250-000000-80-0-0.jpg",
+   "deezerTitle": "I Will Survive (Original 7\" Version)",
    "deezerArtist": "Gloria Gaynor",
-   "deezerAlbum": "I Will Survive (Rerecorded)",
-   "rank": 836922,
+   "deezerAlbum": "I Will Survive (Phil Kelsey Remix)",
+   "rank": 753323,
    "deezerStatus": "ok",
    "artistId": 303,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cffc00c4b0d8fab9028bf189256332c5/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 538706952,
@@ -7741,7 +7794,8 @@
    "deezerStatus": "ok",
    "artistId": 21,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7fb8883264e8b6f598a55e3d88aacc04/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 5151905,
@@ -8181,7 +8235,8 @@
    "deezerStatus": "ok",
    "artistId": 1088,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7eeee09b04d58bdc104062a2b5696eac/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3099813,
@@ -8241,7 +8296,8 @@
    "deezerStatus": "ok",
    "artistId": 57,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cc3ff3b44a3b05152d2d33023f067559/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 3923721831,
@@ -8261,7 +8317,8 @@
    "deezerStatus": "ok",
    "artistId": 11728,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4f13c92b86f418b0ab6aeb44a9320aef/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 99056370,
@@ -8301,7 +8358,8 @@
    "deezerStatus": "ok",
    "artistId": 4593,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/631a2985e14daac02f593b4686b7496b/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 127364653,
@@ -8801,7 +8859,8 @@
    "deezerStatus": "ok",
    "artistId": 290,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/62896581ffe80588d00fdf89667adb02/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 723861,
@@ -9541,7 +9600,8 @@
    "deezerStatus": "ok",
    "artistId": 6160,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6759ecf77a12ffbd9b642ce4b2c53ef0/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 3785971252,
@@ -9741,7 +9801,8 @@
    "deezerStatus": "ok",
    "artistId": 723,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cf928290e63e7b570c6fbc0c4a9f8e72/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 958716392,
@@ -9801,7 +9862,8 @@
    "deezerStatus": "ok",
    "artistId": 75354,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/483c469efb0d772f1aca7359739c80ce/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 745829972,
@@ -9861,7 +9923,8 @@
    "deezerStatus": "ok",
    "artistId": 1127,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/31655524a3b9b0e668cc2ebcfc1df274/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2330323,
@@ -9981,7 +10044,8 @@
    "deezerStatus": "ok",
    "artistId": 1782,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cd7cf8822a7dbc236bc18cb34d570cdb/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 600886,
@@ -10021,7 +10085,8 @@
    "deezerStatus": "ok",
    "artistId": 1782,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cd7cf8822a7dbc236bc18cb34d570cdb/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 602705,
@@ -10145,25 +10210,16 @@
    "difficulty": 1
   },
   {
-   "id": 2034695587,
+   "id": null,
    "artist": "Émile & Images",
    "title": "Jusqu'au bout de la nuit",
    "album": "Jusqu'au bout de la nuit",
-   "durationSec": 229,
+   "durationSec": null,
    "year": 1999,
    "yearSource": "manual",
-   "deezerYear": 2022,
-   "deezerStatus": "ok",
-   "link": "https://www.deezer.com/track/2034695587",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/ea26f876d4d38d5b20455acb996ae268/250x250-000000-80-0-0.jpg",
-   "deezerTitle": "Protégés jusqu'au bout de la nuit",
-   "deezerArtist": "Emile & Images",
-   "deezerAlbum": "Protégés jusqu'au bout de la nuit",
-   "rank": 241022,
-   "matchNote": "titre approché : « Emile & Images - Protégés jusqu'au bout de la nuit » (à vérifier)",
-   "artistId": 304,
-   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/46656233ae0c1a0db02af4b6f695cd0a/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "deezerYear": null,
+   "deezerStatus": "not_found",
+   "playable": false
   },
   {
    "id": 13025822,
@@ -10201,10 +10257,10 @@
    "deezerArtist": "La Compagnie Créole",
    "deezerAlbum": "Best Of: C'est bon pour le moral !",
    "rank": 709113,
-   "matchNote": "titre approché : « La Compagnie Créole - Le bal masqué » (à vérifier)",
    "artistId": 4667,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/70d473ff8773303f1b5d8dd9a016a764/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 915362462,
@@ -10424,7 +10480,8 @@
    "deezerStatus": "ok",
    "artistId": 5685,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/27c33b494f66cdaa0ad58bbd29be8fe6/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 14352333,
@@ -10547,24 +10604,25 @@
    "difficulty": 2
   },
   {
-   "id": 110150520,
+   "id": 66675153,
    "artist": "M (Matthieu Chedid)",
    "title": "Machistador",
    "album": "Le Baptême",
-   "durationSec": 235,
+   "durationSec": 226,
    "year": 1997,
    "yearSource": "manual",
-   "deezerYear": 2015,
-   "link": "https://www.deezer.com/track/110150520",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/fe1373832362332452a8f77c141ffe00/250x250-000000-80-0-0.jpg",
-   "deezerTitle": "Machistador",
-   "deezerArtist": "Louis, Matthieu, Joseph & Anna Chedid",
-   "deezerAlbum": "Louis, Matthieu, Joseph & Anna Chedid (Deluxe)",
-   "rank": 343823,
+   "deezerYear": 2013,
+   "link": "https://www.deezer.com/track/66675153",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/62f1a97a0b42f07e2fd15936d9f9d3ac/250x250-000000-80-0-0.jpg",
+   "deezerTitle": "Matchistador",
+   "deezerArtist": "-M-",
+   "deezerAlbum": "Le baptême",
+   "rank": 702430,
    "deezerStatus": "ok",
-   "artistId": 8881494,
-   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/26c492e4f97285bbf6e78958ad4a29da/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "artistId": 867,
+   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f62385c89d9ea32a2b8fe165eaba5219/250x250-000000-80-0-0.jpg",
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 811201692,
@@ -10607,25 +10665,16 @@
    "difficulty": 1
   },
   {
-   "id": 2170521,
+   "id": null,
    "artist": "Souchon & Voulzy",
    "title": "Belle-Île-en-Mer",
    "album": "Le Concert",
-   "durationSec": 211,
+   "durationSec": null,
    "year": 1995,
    "yearSource": "manual",
-   "deezerYear": 1989,
-   "deezerStatus": "ok",
-   "link": "https://www.deezer.com/track/2170521",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/07aef1b810308fa46eec0ba9e9becfa7/250x250-000000-80-0-0.jpg",
-   "deezerTitle": "Belle-Île-en-Mer, Marie-Galante",
-   "deezerArtist": "Laurent Voulzy",
-   "deezerAlbum": "Belle Ile En Mer",
-   "rank": 712771,
-   "matchNote": "titre approché : « Laurent Voulzy - Belle-Île-en-Mer, Marie-Galante » (à vérifier)",
-   "artistId": 439,
-   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9a192f8992241c642eb8d11506e3cd68/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "deezerYear": null,
+   "deezerStatus": "not_found",
+   "playable": false
   },
   {
    "id": 3471092231,
@@ -10829,7 +10878,8 @@
    "deezerStatus": "ok",
    "artistId": 728,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7b65a1cd14b556ad77b3607fa126992c/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 907396,
@@ -10869,7 +10919,8 @@
    "deezerStatus": "ok",
    "artistId": 17076,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fa812c4482dd91fd599018cef2f1c1d3/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 16635238,
@@ -10889,7 +10940,8 @@
    "deezerStatus": "ok",
    "artistId": 131165,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b3a2161e98dfee66118077f24214cb8f/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3068705921,
@@ -11242,7 +11294,8 @@
    "deezerStatus": "ok",
    "artistId": 3062,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3d9b7ca7b448d4ab4fff7500bebb4855/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 7035328,
@@ -11402,7 +11455,8 @@
    "deezerStatus": "ok",
    "artistId": 2789,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d1f0759714219db995124470310ad665/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 82241402,
@@ -12022,7 +12076,8 @@
    "deezerStatus": "ok",
    "artistId": 869,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/75f8103b1810e1f4bc70edb415b6cc39/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 138547415,
@@ -12422,7 +12477,8 @@
    "deezerStatus": "ok",
    "artistId": 157,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6f5b029c7a977b6ccdc8f5843208f04c/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2633773772,
@@ -12882,7 +12938,8 @@
    "deezerStatus": "ok",
    "artistId": 846,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2e1192d1d516dee94ea90d409ebaabef/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 3092637,
@@ -13042,7 +13099,8 @@
    "deezerStatus": "ok",
    "artistId": 11972,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/78869fe5987f161579da9698e3682ca0/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 901194,
@@ -13062,7 +13120,8 @@
    "deezerStatus": "ok",
    "artistId": 15887,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5babc2cbae6487ea9fe87899801a92eb/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 70785260,
@@ -13463,7 +13522,8 @@
    "deezerStatus": "ok",
    "artistId": 11963,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a806757d5c8ed0d34a8ff0d24b5b8496/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 27465061,
@@ -13635,7 +13695,8 @@
    "deezerStatus": "ok",
    "artistId": 9009,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9f53c7a8e5d5d31b26d8912fdda0af40/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 10284847,
@@ -13875,7 +13936,8 @@
    "deezerStatus": "ok",
    "artistId": 145,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0aa9d669be4e7310b8647afae37ffaab/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2485118,
@@ -14443,8 +14505,8 @@
    "title": "Fight For Your Right",
    "album": "Licensed To Ill",
    "durationSec": 207,
-   "year": 1988,
-   "yearSource": "musicbrainz",
+   "year": 1986,
+   "yearSource": "manual",
    "deezerYear": 1995,
    "link": "https://www.deezer.com/track/1085495",
    "cover": "https://cdn-images.dzcdn.net/images/cover/aa589618a8503edacfa8e341b1ef485c/250x250-000000-80-0-0.jpg",
@@ -14535,7 +14597,8 @@
    "deezerStatus": "ok",
    "artistId": 47,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/979737d7f35c3321476ca368d344a7e7/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 4952963,
@@ -14543,8 +14606,8 @@
    "title": "Little Wing",
    "album": "Voodoo Child: The Jimi Hendrix Collection",
    "durationSec": 144,
-   "year": 1982,
-   "yearSource": "musicbrainz",
+   "year": 1967,
+   "yearSource": "manual",
    "deezerYear": 2010,
    "link": "https://www.deezer.com/track/4952963",
    "cover": "https://cdn-images.dzcdn.net/images/cover/897f6401062f3356767d0cd40c28e9d5/250x250-000000-80-0-0.jpg",
@@ -14555,7 +14618,8 @@
    "deezerStatus": "ok",
    "artistId": 849,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2deec542fc75d5691434c407ee077ff7/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 4969003,
@@ -14563,8 +14627,8 @@
    "title": "Hey Joe",
    "album": "Are You Experienced",
    "durationSec": 210,
-   "year": 1978,
-   "yearSource": "musicbrainz",
+   "year": 1966,
+   "yearSource": "manual",
    "deezerYear": 2010,
    "link": "https://www.deezer.com/track/4969003",
    "cover": "https://cdn-images.dzcdn.net/images/cover/b83888148da4c3978b9c3870d8cb3166/250x250-000000-80-0-0.jpg",
@@ -14575,7 +14639,8 @@
    "deezerStatus": "ok",
    "artistId": 849,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2deec542fc75d5691434c407ee077ff7/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 7677799,
@@ -14615,7 +14680,8 @@
    "deezerStatus": "ok",
    "artistId": 569,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/88e8ecd06aae5cd69d414af57a67f339/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 5169799,
@@ -14655,7 +14721,8 @@
    "deezerStatus": "ok",
    "artistId": 416239,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1ba025c23cae3dee14b51152990285fc/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 435821682,
@@ -14675,7 +14742,8 @@
    "deezerStatus": "ok",
    "artistId": 416239,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1ba025c23cae3dee14b51152990285fc/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 546578,
@@ -14695,7 +14763,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 561753,
@@ -14715,7 +14784,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 70177130,
@@ -14735,7 +14805,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 70177136,
@@ -14755,7 +14826,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 136338506,
@@ -14763,8 +14835,8 @@
    "title": "Fade To Black",
    "album": "Ride The Lightning (Remastered)",
    "durationSec": 417,
-   "year": 2006,
-   "yearSource": "musicbrainz",
+   "year": 1984,
+   "yearSource": "manual",
    "deezerYear": 2016,
    "link": "https://www.deezer.com/track/136338506",
    "cover": "https://cdn-images.dzcdn.net/images/cover/6d5f397660c6ec7a445f386edac05b9e/250x250-000000-80-0-0.jpg",
@@ -14775,7 +14847,8 @@
    "deezerStatus": "ok",
    "artistId": 119,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/056578a9c2007f69ce198c81875eca41/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 630595142,
@@ -14795,7 +14868,8 @@
    "deezerStatus": "ok",
    "artistId": 464,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f22cac6a41e838f54d2c7b4ea47b5f94/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 14381640,
@@ -14855,7 +14929,8 @@
    "deezerStatus": "ok",
    "artistId": 464,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f22cac6a41e838f54d2c7b4ea47b5f94/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 630594462,
@@ -14875,7 +14950,8 @@
    "deezerStatus": "ok",
    "artistId": 464,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f22cac6a41e838f54d2c7b4ea47b5f94/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 14381637,
@@ -14923,8 +14999,8 @@
    "title": "Pussy",
    "album": "Liebe ist für alle da (Special Edition)",
    "durationSec": 240,
-   "year": 2008,
-   "yearSource": "musicbrainz",
+   "year": 2009,
+   "yearSource": "manual",
    "deezerYear": 2014,
    "link": "https://www.deezer.com/track/4585800",
    "cover": "https://cdn-images.dzcdn.net/images/cover/8ce27e55842f8f5eb1fe1100814fad0f/250x250-000000-80-0-0.jpg",
@@ -14995,7 +15071,8 @@
    "deezerStatus": "ok",
    "artistId": 412289372,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 89077407,
@@ -15015,7 +15092,8 @@
    "deezerStatus": "ok",
    "artistId": 1007,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/40e6ae825b053b13a20c60f13f2109d4/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 119875198,
@@ -15055,7 +15133,8 @@
    "deezerStatus": "ok",
    "artistId": 3233,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/077ea2a7a0e05d7ec0fb5a792a5e94a7/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1015879,
@@ -15075,7 +15154,8 @@
    "deezerStatus": "ok",
    "artistId": 1222,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f144a9ad6702752986ebb5185aa0fc07/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 85912323,
@@ -15143,8 +15223,8 @@
    "title": "Whole Lotta Shakin' Goin' On",
    "album": "Great Balls Of Fire",
    "durationSec": 237,
-   "year": 1987,
-   "yearSource": "musicbrainz",
+   "year": 1957,
+   "yearSource": "manual",
    "deezerYear": 1989,
    "link": "https://www.deezer.com/track/2298335",
    "cover": "https://cdn-images.dzcdn.net/images/cover/831da9b26ce6532829049eaff739932b/250x250-000000-80-0-0.jpg",
@@ -15155,7 +15235,8 @@
    "deezerStatus": "ok",
    "artistId": 2705,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/62e3e0bfe966f2787b09ae8725b323da/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2298337,
@@ -15163,8 +15244,8 @@
    "title": "Breathless",
    "album": "Great Balls Of Fire",
    "durationSec": 170,
-   "year": 2016,
-   "yearSource": "wikipedia",
+   "year": 1958,
+   "yearSource": "manual",
    "deezerYear": 1989,
    "link": "https://www.deezer.com/track/2298337",
    "cover": "https://cdn-images.dzcdn.net/images/cover/831da9b26ce6532829049eaff739932b/250x250-000000-80-0-0.jpg",
@@ -15275,7 +15356,8 @@
    "deezerStatus": "ok",
    "artistId": 893222,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7b626fd854d98dc1d98b7062ff8b4b0b/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 14701882,
@@ -15283,8 +15365,8 @@
    "title": "Barbra Streisand",
    "album": "Barbra Streisand",
    "durationSec": 294,
-   "year": 2009,
-   "yearSource": "musicbrainz",
+   "year": 2010,
+   "yearSource": "manual",
    "deezerYear": 2010,
    "link": "https://www.deezer.com/track/14701882",
    "cover": "https://cdn-images.dzcdn.net/images/cover/27f96308241f7476e7ec899856a51a6c/250x250-000000-80-0-0.jpg",
@@ -15295,7 +15377,8 @@
    "deezerStatus": "ok",
    "artistId": 305579,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e1715999734ab3cd597bcc128e78b16b/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 7705885,
@@ -15395,7 +15478,8 @@
    "deezerStatus": "ok",
    "artistId": 515697,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6b99408f3ab24fa8f280a5004f6851d4/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 7706008,
@@ -15443,8 +15527,8 @@
    "title": "Hermetico",
    "album": "Nu Med",
    "durationSec": 314,
-   "year": 2005,
-   "yearSource": "musicbrainz",
+   "year": 2007,
+   "yearSource": "manual",
    "deezerYear": 2007,
    "link": "https://www.deezer.com/track/3785880",
    "cover": "https://cdn-images.dzcdn.net/images/cover/295bfce4fe0c311ecaf3baf9b89c07f7/250x250-000000-80-0-0.jpg",
@@ -15495,7 +15579,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 10199904,
@@ -15515,7 +15600,8 @@
    "deezerStatus": "ok",
    "artistId": 2978,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2ffbb6971279cc57ba1c029178ac6ed3/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 96461322,
@@ -15535,7 +15621,8 @@
    "deezerStatus": "ok",
    "artistId": 2978,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2ffbb6971279cc57ba1c029178ac6ed3/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 65444691,
@@ -15555,7 +15642,8 @@
    "deezerStatus": "ok",
    "artistId": 5846,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d77ec8321316aa8bfbf4b25581b7224d/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 69183275,
@@ -15563,8 +15651,8 @@
    "title": "I Know You Want Me (Calle Ocho)",
    "album": "I Know You Want Me (Calle Ocho)",
    "durationSec": 220,
-   "year": 2007,
-   "yearSource": "musicbrainz",
+   "year": 2009,
+   "yearSource": "manual",
    "deezerYear": 2013,
    "link": "https://www.deezer.com/track/69183275",
    "cover": "https://cdn-images.dzcdn.net/images/cover/d59c46747484fb8b2dc35084c476d3f0/250x250-000000-80-0-0.jpg",
@@ -15575,7 +15663,8 @@
    "deezerStatus": "ok",
    "artistId": 776,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f755bcad19948129e670598a52d3f874/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 12565421,
@@ -15675,7 +15764,8 @@
    "deezerStatus": "ok",
    "artistId": 542,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2d527fa03e106ed82a28f161694278d3/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 4764905,
@@ -15755,7 +15845,8 @@
    "deezerStatus": "ok",
    "artistId": 75491,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7565262f7661b0d762621a8d69ba6f49/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 4709948,
@@ -15855,7 +15946,8 @@
    "deezerStatus": "ok",
    "artistId": 705,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cd7c5861be0009d3b75d4d3c069317a7/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 6970162,
@@ -15955,7 +16047,8 @@
    "deezerStatus": "ok",
    "artistId": 17032,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/aabd4b5a1ffc104956fc6cd3eab506a0/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 126884459,
@@ -15995,7 +16088,8 @@
    "deezerStatus": "ok",
    "artistId": 48,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b9c2f09d7fd9dc2fd0030048b897cdeb/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 73956354,
@@ -16055,7 +16149,8 @@
    "deezerStatus": "ok",
    "artistId": 48,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b9c2f09d7fd9dc2fd0030048b897cdeb/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2120901,
@@ -16075,7 +16170,8 @@
    "deezerStatus": "ok",
    "artistId": 3233,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/077ea2a7a0e05d7ec0fb5a792a5e94a7/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3276713,
@@ -16315,7 +16411,8 @@
    "deezerStatus": "ok",
    "artistId": 81,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5294e68e9ef4f0359237935a4b8388f2/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 3130293,
@@ -16575,7 +16672,8 @@
    "deezerStatus": "ok",
    "artistId": 789285,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bc2d91a6dc0a8f8a381ffbbae956745b/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 129313094,
@@ -16695,7 +16793,8 @@
    "deezerStatus": "ok",
    "artistId": 4570,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3c9b70cd05e8258b0d61ccf5eeffd273/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 1087777,
@@ -16703,8 +16802,8 @@
    "title": "Mon Coeur, Mon Amour",
    "album": "The Cheap Show",
    "durationSec": 191,
-   "year": 2008,
-   "yearSource": "deezer",
+   "year": 2005,
+   "yearSource": "manual",
    "deezerYear": 2008,
    "link": "https://www.deezer.com/track/1087777",
    "cover": "https://cdn-images.dzcdn.net/images/cover/45ab288416fab6e4b958560372de3970/250x250-000000-80-0-0.jpg",
@@ -16735,7 +16834,8 @@
    "deezerStatus": "ok",
    "artistId": 163,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2a13256599a2420233433ee13f77d4be/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 94753846,
@@ -16875,7 +16975,8 @@
    "deezerStatus": "ok",
    "artistId": 2048,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0acbb71c44e4ecdefd102630f4cfc808/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2802852,
@@ -16915,7 +17016,8 @@
    "deezerStatus": "ok",
    "artistId": 69627,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0260c3e6e76812d73f50719292985f01/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 106095102,
@@ -16995,7 +17097,8 @@
    "deezerStatus": "ok",
    "artistId": 535,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a4fab59f82dc48f2c636ce8497282e67/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 937039,
@@ -17035,7 +17138,8 @@
    "deezerStatus": "ok",
    "artistId": 4218210,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8d64c7619db425980c7e6b34db4921a3/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 4585793,
@@ -17043,8 +17147,8 @@
    "title": "Rammlied",
    "album": "Liebe ist für alle da (Special Edition)",
    "durationSec": 319,
-   "year": 2008,
-   "yearSource": "musicbrainz",
+   "year": 2009,
+   "yearSource": "manual",
    "deezerYear": 2014,
    "link": "https://www.deezer.com/track/4585793",
    "cover": "https://cdn-images.dzcdn.net/images/cover/8ce27e55842f8f5eb1fe1100814fad0f/250x250-000000-80-0-0.jpg",
@@ -17115,7 +17219,8 @@
    "deezerStatus": "ok",
    "artistId": 6785,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d023ed98542b7b53bc9d31628aebf1d8/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 13158212,
@@ -17195,7 +17300,8 @@
    "deezerStatus": "ok",
    "artistId": 45,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2fa1c95948cf111e38aed58b64b49556/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 599205,
@@ -17295,7 +17401,8 @@
    "deezerStatus": "ok",
    "artistId": 5951582,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4081ad8f96b9b8215a1a42e45ae7d17b/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 380698221,
@@ -17323,8 +17430,8 @@
    "title": "Welcome To The Jungle",
    "album": "Appetite For Destruction (Super Deluxe Edition)",
    "durationSec": 271,
-   "year": 1986,
-   "yearSource": "musicbrainz",
+   "year": 1987,
+   "yearSource": "manual",
    "deezerYear": 2018,
    "link": "https://www.deezer.com/track/518458092",
    "cover": "https://cdn-images.dzcdn.net/images/cover/8bfe7b3b0985d9ff0751090fb2b6f73f/250x250-000000-80-0-0.jpg",
@@ -17583,8 +17690,8 @@
    "title": "Firestarter",
    "album": "The Fat of the Land - Expanded Edition",
    "durationSec": 279,
-   "year": 1995,
-   "yearSource": "musicbrainz",
+   "year": 1996,
+   "yearSource": "manual",
    "deezerYear": 2012,
    "link": "https://www.deezer.com/track/62126191",
    "cover": "https://cdn-images.dzcdn.net/images/cover/566d28d32080a6d82a2d4d145ea5ea7e/250x250-000000-80-0-0.jpg",
@@ -17763,8 +17870,8 @@
    "title": "Fear of the Dark",
    "album": "Fear of the Dark (2015 Remaster)",
    "durationSec": 438,
-   "year": 1996,
-   "yearSource": "musicbrainz",
+   "year": 1992,
+   "yearSource": "manual",
    "deezerYear": 2017,
    "link": "https://www.deezer.com/track/585608872",
    "cover": "https://cdn-images.dzcdn.net/images/cover/f0a2bbd32cdc42b5bf13f3344797bf94/250x250-000000-80-0-0.jpg",
@@ -17775,7 +17882,8 @@
    "deezerStatus": "ok",
    "artistId": 931,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/497e5e47668e13a3fb1312a4754eaa65/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1105733,
@@ -17783,8 +17891,8 @@
    "title": "About A Girl",
    "album": "MTV Unplugged In New York",
    "durationSec": 217,
-   "year": 1992,
-   "yearSource": "musicbrainz",
+   "year": 1994,
+   "yearSource": "manual",
    "deezerYear": 1994,
    "link": "https://www.deezer.com/track/1105733",
    "cover": "https://cdn-images.dzcdn.net/images/cover/fe1082c5ef54876802146897e76b592e/250x250-000000-80-0-0.jpg",
@@ -17983,8 +18091,8 @@
    "title": "The Trooper",
    "album": "Ed Hunter",
    "durationSec": 250,
-   "year": 1984,
-   "yearSource": "musicbrainz",
+   "year": 1983,
+   "yearSource": "manual",
    "deezerYear": 1999,
    "link": "https://www.deezer.com/track/3155089",
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4df1d0cc2d586cefd98dde8da717acd/250x250-000000-80-0-0.jpg",
@@ -18043,8 +18151,8 @@
    "title": "Brown Sugar",
    "album": "Sticky Fingers (Remastered)",
    "durationSec": 229,
-   "year": 1982,
-   "yearSource": "musicbrainz",
+   "year": 1971,
+   "yearSource": "manual",
    "deezerYear": 2009,
    "link": "https://www.deezer.com/track/4125582",
    "cover": "https://cdn-images.dzcdn.net/images/cover/cf61e42ee4036325e8d151489e6f38f7/250x250-000000-80-0-0.jpg",
@@ -18055,7 +18163,8 @@
    "deezerStatus": "ok",
    "artistId": 11,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cac467bef484959b4ad503c4cb7ef83d/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 293192,
@@ -18075,7 +18184,8 @@
    "deezerStatus": "ok",
    "artistId": 14364,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/89272413ceaaf7006b96f0fcd4b8df8f/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 270153,
@@ -18083,8 +18193,8 @@
    "title": "La Carioca",
    "album": "Les Nuls - La Cité de la Peur (Une comédie familiale)",
    "durationSec": 211,
-   "year": 1995,
-   "yearSource": "deezer",
+   "year": 1994,
+   "yearSource": "manual",
    "deezerYear": 1995,
    "link": "https://www.deezer.com/track/270153",
    "cover": "https://cdn-images.dzcdn.net/images/cover/6393e39bcb58aaf809a1214f5fb8f037/250x250-000000-80-0-0.jpg",
@@ -18095,7 +18205,8 @@
    "deezerStatus": "ok",
    "artistId": 1003690,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6393e39bcb58aaf809a1214f5fb8f037/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 91943944,
@@ -18103,8 +18214,8 @@
    "title": "L'incendie à Rio",
    "album": "Sacha Distel: La belle vie (22 chansons essentielles)",
    "durationSec": 186,
-   "year": 1968,
-   "yearSource": "musicbrainz",
+   "year": 1966,
+   "yearSource": "manual",
    "deezerYear": 2014,
    "link": "https://www.deezer.com/track/91943944",
    "cover": "https://cdn-images.dzcdn.net/images/cover/d56619884a7f0784ed0daca475dab324/250x250-000000-80-0-0.jpg",
@@ -18115,7 +18226,8 @@
    "deezerStatus": "ok",
    "artistId": 79555,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/208af16baed7bec0fa3999c8746811fb/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3114311,
@@ -18143,8 +18255,8 @@
    "title": "Whatever You Want",
    "album": "Whatever You Want",
    "durationSec": 243,
-   "year": 1980,
-   "yearSource": "musicbrainz",
+   "year": 1979,
+   "yearSource": "manual",
    "deezerYear": 2005,
    "link": "https://www.deezer.com/track/1181897",
    "cover": "https://cdn-images.dzcdn.net/images/cover/766c7acca10a3ef6605e6bf6a59e02a9/250x250-000000-80-0-0.jpg",
@@ -18195,7 +18307,8 @@
    "deezerStatus": "ok",
    "artistId": 47,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/979737d7f35c3321476ca368d344a7e7/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 3116315,
@@ -18243,8 +18356,8 @@
    "title": "American Woman",
    "album": "Greatest Hits",
    "durationSec": 261,
-   "year": 1998,
-   "yearSource": "musicbrainz",
+   "year": 1999,
+   "yearSource": "manual",
    "deezerYear": 2000,
    "link": "https://www.deezer.com/track/3129595",
    "cover": "https://cdn-images.dzcdn.net/images/cover/b45b7a2c24f8481a976a15d98bb39784/250x250-000000-80-0-0.jpg",
@@ -18275,7 +18388,8 @@
    "deezerStatus": "ok",
    "artistId": 9158808,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bdba42dedcbe23db914f8c565fee282b/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1157017172,
@@ -18403,8 +18517,8 @@
    "title": "Do the Swamp",
    "album": "Clones Live in Berlin",
    "durationSec": 213,
-   "year": 2005,
-   "yearSource": "musicbrainz",
+   "year": 2003,
+   "yearSource": "manual",
    "deezerYear": 2007,
    "link": "https://www.deezer.com/track/145084966",
    "cover": "https://cdn-images.dzcdn.net/images/cover/46e465f03b6d60e2e0f50a05a44373ae/250x250-000000-80-0-0.jpg",
@@ -18455,7 +18569,8 @@
    "deezerStatus": "ok",
    "artistId": 1259,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c76a97147fddbc16203d9161a6811e86/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1352360622,
@@ -18463,8 +18578,8 @@
    "title": "Save Your Tears",
    "album": "Save Your Tears (Remix)",
    "durationSec": 191,
-   "year": 2019,
-   "yearSource": "musicbrainz",
+   "year": 2020,
+   "yearSource": "manual",
    "deezerYear": 2021,
    "link": "https://www.deezer.com/track/1352360622",
    "cover": "https://cdn-images.dzcdn.net/images/cover/4acc3760e12996fe21a77115fc67760b/250x250-000000-80-0-0.jpg",
@@ -18635,7 +18750,8 @@
    "deezerStatus": "ok",
    "artistId": 5722,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0d014deeae08ebbc2849041e8c844563/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2443317,
@@ -18815,7 +18931,8 @@
    "deezerStatus": "ok",
    "artistId": 1327,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/77c9598025a4f29d7c4d070fbde6a0c8/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 89077555,
@@ -18895,7 +19012,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 678687262,
@@ -18915,7 +19033,8 @@
    "deezerStatus": "ok",
    "artistId": 464,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f22cac6a41e838f54d2c7b4ea47b5f94/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 15523793,
@@ -18935,7 +19054,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 15523781,
@@ -18975,7 +19095,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 70177137,
@@ -18995,7 +19116,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 559730,
@@ -19015,7 +19137,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 3248376,
@@ -19023,8 +19146,8 @@
    "title": "My Sharona",
    "album": "Get The Knack",
    "durationSec": 240,
-   "year": 1980,
-   "yearSource": "musicbrainz",
+   "year": 1979,
+   "yearSource": "manual",
    "deezerYear": 2008,
    "link": "https://www.deezer.com/track/3248376",
    "cover": "https://cdn-images.dzcdn.net/images/cover/14c4093d20e4147cb1b07d001239eba5/250x250-000000-80-0-0.jpg",
@@ -19055,7 +19178,8 @@
    "deezerStatus": "ok",
    "artistId": 248,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0be4c99a97b1073be467961c5d02acc6/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 105765234,
@@ -19075,7 +19199,8 @@
    "deezerStatus": "ok",
    "artistId": 2127,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a085c12d41604321611dac74bd770add/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3029346,
@@ -19155,7 +19280,8 @@
    "deezerStatus": "ok",
    "artistId": 636,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/aa559e3743497b4433758c6709fb7a78/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 1164738492,
@@ -19243,8 +19369,8 @@
    "title": "Get It On",
    "album": "Electric Warrior",
    "durationSec": 264,
-   "year": 1978,
-   "yearSource": "musicbrainz",
+   "year": 1971,
+   "yearSource": "manual",
    "deezerYear": 2012,
    "link": "https://www.deezer.com/track/25003811",
    "cover": "https://cdn-images.dzcdn.net/images/cover/a62a4b277759f16a2c962472213f6aea/250x250-000000-80-0-0.jpg",
@@ -19255,7 +19381,8 @@
    "deezerStatus": "ok",
    "artistId": 1206,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/986052e5f5a60a89d132c7e6da81b861/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 128743587,
@@ -19275,7 +19402,8 @@
    "deezerStatus": "ok",
    "artistId": 763,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5af98b093efb7b818e4e084621c76b85/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1217037082,
@@ -19295,7 +19423,8 @@
    "deezerStatus": "ok",
    "artistId": 5072975,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f56cc3f880786fac19a4eefa5eb564b6/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 61057255,
@@ -19355,7 +19484,8 @@
    "deezerStatus": "ok",
    "artistId": 935,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/15460f9743f16e42b1e9a1209a83e978/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 740289,
@@ -19375,7 +19505,8 @@
    "deezerStatus": "ok",
    "artistId": 1443214,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/05d1a8bc2f7be753cb1e091d41167b31/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2809780,
@@ -19503,8 +19634,8 @@
    "title": "Un jour en France",
    "album": "666.667 Club",
    "durationSec": 192,
-   "year": 2020,
-   "yearSource": "wikipedia",
+   "year": 1996,
+   "yearSource": "manual",
    "deezerYear": 2014,
    "link": "https://www.deezer.com/track/85986305",
    "cover": "https://cdn-images.dzcdn.net/images/cover/feb2b367b05b4701600c50e707b90b0b/250x250-000000-80-0-0.jpg",
@@ -19515,7 +19646,8 @@
    "deezerStatus": "ok",
    "artistId": 656,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/097cc24347a4a421ff4d3b0d4e18d36b/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 90270095,
@@ -19535,7 +19667,8 @@
    "deezerStatus": "ok",
    "artistId": 4437965,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d24d498af970c6feda6c2069cfdff56b/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1761029737,
@@ -19575,7 +19708,8 @@
    "deezerStatus": "ok",
    "artistId": 125722472,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b0e3818ef24fa20e3170814d6a763e59/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1748828657,
@@ -19583,8 +19717,8 @@
    "title": "SUPERMODEL",
    "album": "SUPERMODEL",
    "durationSec": 148,
-   "year": 2021,
-   "yearSource": "musicbrainz",
+   "year": 2022,
+   "yearSource": "manual",
    "deezerYear": 2022,
    "link": "https://www.deezer.com/track/1748828657",
    "cover": "https://cdn-images.dzcdn.net/images/cover/bf544547e608046f6c4f1f9681a6d068/250x250-000000-80-0-0.jpg",
@@ -19595,7 +19729,8 @@
    "deezerStatus": "ok",
    "artistId": 13612387,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b5ee25137476918b7660f80529981436/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 360302001,
@@ -19663,8 +19798,8 @@
    "title": "Gonna Make You Sweat (Everybody Dance Now) (feat. Freedom Williams)",
    "album": "Gonna Make You Sweat (Everybody Dance Now)",
    "durationSec": 246,
-   "year": 2019,
-   "yearSource": "wikipedia",
+   "year": 1990,
+   "yearSource": "manual",
    "deezerYear": 2009,
    "link": "https://www.deezer.com/track/13203719",
    "cover": "https://cdn-images.dzcdn.net/images/cover/1641ef4078db356e433de3606954c094/250x250-000000-80-0-0.jpg",
@@ -19675,7 +19810,8 @@
    "deezerStatus": "ok",
    "artistId": 3863,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ca8c3fa85ecba1cf51564371b4b24bd0/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 1226867,
@@ -19683,8 +19819,8 @@
    "title": "Heigh-Ho",
    "album": "BBC Sessions & Other Polished Turds",
    "durationSec": 145,
-   "year": 2008,
-   "yearSource": "musicbrainz",
+   "year": 2002,
+   "yearSource": "manual",
    "deezerYear": 2008,
    "link": "https://www.deezer.com/track/1226867",
    "cover": "https://cdn-images.dzcdn.net/images/cover/5a8c50a0ee256b5ea68912776f0b14cf/250x250-000000-80-0-0.jpg",
@@ -19975,7 +20111,8 @@
    "deezerStatus": "ok",
    "artistId": 9315,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/83844740b5f8dca80a562041398cb79a/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 129345066,
@@ -19995,7 +20132,8 @@
    "deezerStatus": "ok",
    "artistId": 9315,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/83844740b5f8dca80a562041398cb79a/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1522724122,
@@ -20095,7 +20233,8 @@
    "deezerStatus": "ok",
    "artistId": 416239,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1ba025c23cae3dee14b51152990285fc/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 14932098,
@@ -20135,7 +20274,8 @@
    "deezerStatus": "ok",
    "artistId": 318164,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6bcb0975c5c2273250ad1af84eeb5868/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1003870512,
@@ -20163,8 +20303,8 @@
    "title": "Lucille",
    "album": "The Very Best Of \"Little Richard\"",
    "durationSec": 142,
-   "year": 1988,
-   "yearSource": "musicbrainz",
+   "year": 1957,
+   "yearSource": "manual",
    "deezerYear": 2008,
    "link": "https://www.deezer.com/track/2203637",
    "cover": "https://cdn-images.dzcdn.net/images/cover/7a8845af9cf95048268afed67b180932/250x250-000000-80-0-0.jpg",
@@ -20175,7 +20315,8 @@
    "deezerStatus": "ok",
    "artistId": 4237,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c53b7d18669a0fef856fc2ef5b6cb8f5/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 4210322,
@@ -20195,7 +20336,8 @@
    "deezerStatus": "ok",
    "artistId": 2641,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/be365ecc9aebbd28d8c165689320813e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3148811,
@@ -20203,8 +20345,8 @@
    "title": "Miserlou",
    "album": "Ultra-Surf Presents: Hit The Surf!",
    "durationSec": 137,
-   "year": 1987,
-   "yearSource": "musicbrainz",
+   "year": 1962,
+   "yearSource": "manual",
    "deezerYear": 2009,
    "link": "https://www.deezer.com/track/3148811",
    "cover": "https://cdn-images.dzcdn.net/images/cover/dd5b034e7ebd047dc7a02a8ab5e5d7a8/250x250-000000-80-0-0.jpg",
@@ -20215,7 +20357,8 @@
    "deezerStatus": "ok",
    "artistId": 2345,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4bf8455ecba1ddc92a4722a10bde0261/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3124340,
@@ -20295,7 +20438,8 @@
    "deezerStatus": "ok",
    "artistId": 6784,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/adfd50eb13d973e433951c3e72c49f27/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1504424602,
@@ -20635,7 +20779,8 @@
    "deezerStatus": "ok",
    "artistId": 1462230,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5a4f593c65c71292b4389e871f76c023/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 13378870,
@@ -20815,7 +20960,8 @@
    "deezerStatus": "ok",
    "artistId": 13,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0f30bbd33a680030054af004d698d6ac/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1787655567,
@@ -20895,7 +21041,8 @@
    "deezerStatus": "ok",
    "artistId": 464,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f22cac6a41e838f54d2c7b4ea47b5f94/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 4727553,
@@ -20975,7 +21122,8 @@
    "deezerStatus": "ok",
    "artistId": 5062414,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4970da41372f40bb2d85b71d41c359e8/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1981458467,
@@ -21015,7 +21163,8 @@
    "deezerStatus": "ok",
    "artistId": 56659692,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/96d9db27febe333d4ef1b786a7dd10e8/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1793301757,
@@ -21215,7 +21364,8 @@
    "deezerStatus": "ok",
    "artistId": 6603,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/411304c08d869b93327388d4c4e6bf38/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 546573,
@@ -21235,7 +21385,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 922058,
@@ -21263,8 +21414,8 @@
    "title": "Karma Police",
    "album": "OK Computer",
    "durationSec": 264,
-   "year": 1996,
-   "yearSource": "musicbrainz",
+   "year": 1997,
+   "yearSource": "manual",
    "deezerYear": 1997,
    "link": "https://www.deezer.com/track/138539981",
    "cover": "https://cdn-images.dzcdn.net/images/cover/05a186e0a859a36f9cd51cdae2158fe1/250x250-000000-80-0-0.jpg",
@@ -21323,8 +21474,8 @@
    "title": "Madness",
    "album": "The 2nd Law",
    "durationSec": 281,
-   "year": 2010,
-   "yearSource": "musicbrainz",
+   "year": 2012,
+   "yearSource": "manual",
    "deezerYear": 2012,
    "link": "https://www.deezer.com/track/60946207",
    "cover": "https://cdn-images.dzcdn.net/images/cover/dffef0ec67705fdca2b1dd9f55a5abb3/250x250-000000-80-0-0.jpg",
@@ -21555,7 +21706,8 @@
    "deezerStatus": "ok",
    "artistId": 259467,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cb21b6617783e6050240ba76ca9b3034/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1597253432,
@@ -21595,7 +21747,8 @@
    "deezerStatus": "ok",
    "artistId": 458,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/67460cdb0b52bfde1b807650958058d6/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 38084861,
@@ -21675,7 +21828,8 @@
    "deezerStatus": "ok",
    "artistId": 11136812,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c37aef262a5f3a7900826caee9fac4a7/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 134948092,
@@ -21755,7 +21909,8 @@
    "deezerStatus": "ok",
    "artistId": 210763227,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/17951f91321ab833ce20b9d71d1f5b0c/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2307304,
@@ -21775,7 +21930,8 @@
    "deezerStatus": "ok",
    "artistId": 856,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0ed1272cac2b53098b088b165789434c/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2610754072,
@@ -21815,7 +21971,8 @@
    "deezerStatus": "ok",
    "artistId": 858,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2626f4d1b3d6f93e9a598dbd3ecd502a/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 3110784461,
@@ -21875,7 +22032,8 @@
    "deezerStatus": "ok",
    "artistId": 8898108,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b18545270ea0a7996ef06156297f0f82/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3370929451,
@@ -22215,7 +22373,8 @@
    "deezerStatus": "ok",
    "artistId": 4315395,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d67a3aec61c76864090e12c305489459/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 677264,
@@ -22255,7 +22414,8 @@
    "deezerStatus": "ok",
    "artistId": 17008,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/83e3c5365a7710d6ce8c113e2e1979ec/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3222974651,
@@ -22275,7 +22435,8 @@
    "deezerStatus": "ok",
    "artistId": 82018452,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7a62065cd47110d8e7cab634bcdee9ec/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3460170781,
@@ -22303,8 +22464,8 @@
    "title": "The First Rebirth",
    "album": "The First Rebirth",
    "durationSec": 358,
-   "year": 2016,
-   "yearSource": "deezer",
+   "year": 1993,
+   "yearSource": "manual",
    "deezerYear": 2016,
    "link": "https://www.deezer.com/track/133301700",
    "cover": "https://cdn-images.dzcdn.net/images/cover/04ac92df16fc7103e12e84c97dcf222f/250x250-000000-80-0-0.jpg",
@@ -22315,7 +22476,8 @@
    "deezerStatus": "ok",
    "artistId": 243562371,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/04ac92df16fc7103e12e84c97dcf222f/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2629591512,
@@ -22415,7 +22577,8 @@
    "deezerStatus": "ok",
    "artistId": 14175163,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ee622eb8af3748a4e56c53c20f99a651/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 14539929,
@@ -22435,7 +22598,8 @@
    "deezerStatus": "ok",
    "artistId": 159449,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a392cee4a01fb5b601c9c9769f3dc9f5/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 536481,
@@ -22443,8 +22607,8 @@
    "title": "Time to Pretend",
    "album": "Oracular Spectacular",
    "durationSec": 261,
-   "year": 2005,
-   "yearSource": "musicbrainz",
+   "year": 2007,
+   "yearSource": "manual",
    "deezerYear": 2007,
    "link": "https://www.deezer.com/track/536481",
    "cover": "https://cdn-images.dzcdn.net/images/cover/751372bcbd63a38e6ec6ef8bd448d687/250x250-000000-80-0-0.jpg",
@@ -22455,7 +22619,8 @@
    "deezerStatus": "ok",
    "artistId": 69627,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0260c3e6e76812d73f50719292985f01/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 4283830192,
@@ -22475,7 +22640,8 @@
    "deezerStatus": "ok",
    "artistId": 1346116,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fe5bb6ce3b5b3b7501c56b68efef1ddb/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1176209,
@@ -22535,7 +22701,8 @@
    "deezerStatus": "ok",
    "artistId": 93020622,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/907ce153f71f8387a0be52cb762f5a4c/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 611035422,
@@ -22555,7 +22722,8 @@
    "deezerStatus": "ok",
    "artistId": 149010,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3eaaec788f6552a1785dd4542450447d/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2124683037,
@@ -22675,7 +22843,8 @@
    "deezerStatus": "ok",
    "artistId": 5945602,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bed6d1fa54f66554bf046f6b9c85f079/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 366455951,
@@ -22683,8 +22852,8 @@
    "title": "Lust For Life",
    "album": "Lust For Life",
    "durationSec": 311,
-   "year": 1990,
-   "yearSource": "musicbrainz",
+   "year": 1977,
+   "yearSource": "manual",
    "deezerYear": 2017,
    "link": "https://www.deezer.com/track/366455951",
    "cover": "https://cdn-images.dzcdn.net/images/cover/124180120beef77fc4949e6b68b64fae/250x250-000000-80-0-0.jpg",
@@ -22695,7 +22864,8 @@
    "deezerStatus": "ok",
    "artistId": 868,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6556dcaa03841f5cfa95cdefbd561cfe/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 378350101,
@@ -22735,7 +22905,8 @@
    "deezerStatus": "ok",
    "artistId": 765,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a0344756c4c3e1fa6f7cacd8be742ed5/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 813868,
@@ -22815,7 +22986,8 @@
    "deezerStatus": "ok",
    "artistId": 144227,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9c144bd1ed91b2a59c826cf1d1cde633/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2961498,
@@ -22955,7 +23127,8 @@
    "deezerStatus": "ok",
    "artistId": 413107701,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/366400481f8195dc6992dbde22467f14/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 937332,
@@ -23015,7 +23188,8 @@
    "deezerStatus": "ok",
    "artistId": 6603,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/411304c08d869b93327388d4c4e6bf38/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 13839055,
@@ -23055,7 +23229,8 @@
    "deezerStatus": "ok",
    "artistId": 305,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7e54d1367eead3e16f435e6d088c9269/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 900428,
@@ -23115,7 +23290,8 @@
    "deezerStatus": "ok",
    "artistId": 3156,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9a958ac5c45361acf68918c0db5834e8/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3119534,
@@ -23155,7 +23331,8 @@
    "deezerStatus": "ok",
    "artistId": 69638,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d2f7d4f9db7e69baae5894f57bfdfcfb/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 904784,
@@ -23215,7 +23392,8 @@
    "deezerStatus": "ok",
    "artistId": 1020109,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4230c9807b45b78df8ce1255ca5ca594/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 7303270,
@@ -23355,7 +23533,8 @@
    "deezerStatus": "ok",
    "artistId": 116,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3ccd1f43e9ff3cfd2f7dda86419414e7/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 37027991,
@@ -23455,7 +23634,8 @@
    "deezerStatus": "ok",
    "artistId": 2708,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d756baef3c4fa016fc2a634e0522e8c1/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 20508461,
@@ -23563,8 +23743,8 @@
    "title": "Moves Like Jagger",
    "album": "Hands All Over (Revised International Deluxe)",
    "durationSec": 201,
-   "year": 2010,
-   "yearSource": "musicbrainz",
+   "year": 2011,
+   "yearSource": "manual",
    "deezerYear": 2011,
    "link": "https://www.deezer.com/track/12724819",
    "cover": "https://cdn-images.dzcdn.net/images/cover/86fb42ca017f0266d0885c1bede988bf/250x250-000000-80-0-0.jpg",
@@ -23695,7 +23875,8 @@
    "deezerStatus": "ok",
    "artistId": 12108,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/28cf231d723c13d408d86d505953aedd/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 17135121,
@@ -23895,7 +24076,8 @@
    "deezerStatus": "ok",
    "artistId": 75491,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7565262f7661b0d762621a8d69ba6f49/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 17479909,
@@ -23915,7 +24097,8 @@
    "deezerStatus": "ok",
    "artistId": 1139,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b3f0807c3f61031d9ccdb53dd7800847/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 72208034,
@@ -24063,8 +24246,8 @@
    "title": "Just Dance",
    "album": "The Fame Monster (International Deluxe)",
    "durationSec": 244,
-   "year": 2009,
-   "yearSource": "musicbrainz",
+   "year": 2008,
+   "yearSource": "manual",
    "deezerYear": 2009,
    "link": "https://www.deezer.com/track/4709947",
    "cover": "https://cdn-images.dzcdn.net/images/cover/62f368993ddb68c5364cd03221d07ac6/250x250-000000-80-0-0.jpg",
@@ -24535,7 +24718,8 @@
    "deezerStatus": "ok",
    "artistId": 267400462,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f3c301d3f74b7d28f791030ecbeeb752/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 80077244,
@@ -24655,7 +24839,8 @@
    "deezerStatus": "ok",
    "artistId": 75491,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7565262f7661b0d762621a8d69ba6f49/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 68854195,
@@ -24835,7 +25020,8 @@
    "deezerStatus": "ok",
    "artistId": 75491,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7565262f7661b0d762621a8d69ba6f49/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 82199334,
@@ -24875,7 +25061,8 @@
    "deezerStatus": "ok",
    "artistId": 193875,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ed77e3a8268b3ae1e0b73183da3896e7/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1076432,
@@ -25015,7 +25202,8 @@
    "deezerStatus": "ok",
    "artistId": 311820,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e3611824a11b28e07bc5a363c629dcb4/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 90248143,
@@ -25075,7 +25263,8 @@
    "deezerStatus": "ok",
    "artistId": 292185,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/26b3660183a4a626bb185a7089f090b4/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 128220631,
@@ -25255,7 +25444,8 @@
    "deezerStatus": "ok",
    "artistId": 74004812,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d41d8cd98f00b204e9800998ecf8427e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 102533256,
@@ -25315,7 +25505,8 @@
    "deezerStatus": "ok",
    "artistId": 525307,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1abcb392fffc4efe16df65801ccd5212/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 100598486,
@@ -25435,7 +25626,8 @@
    "deezerStatus": "ok",
    "artistId": 4390053,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e874033338b645f174694ba024a14557/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 14998962,
@@ -25795,7 +25987,8 @@
    "deezerStatus": "ok",
    "artistId": 11121304,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c084e3976c4ce171c8997a764636bf3c/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 103996098,
@@ -25835,7 +26028,8 @@
    "deezerStatus": "ok",
    "artistId": 1181430,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cce89f3297e257613eea9c090bab6b02/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 121178776,
@@ -25915,7 +26109,8 @@
    "deezerStatus": "ok",
    "artistId": 4331004,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6858acaacf2fd005e37f7d68e625b44c/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 137727683,
@@ -26243,8 +26438,8 @@
    "title": "Shape of You",
    "album": "Shape of You",
    "durationSec": 233,
-   "year": 2015,
-   "yearSource": "musicbrainz",
+   "year": 2017,
+   "yearSource": "manual",
    "deezerYear": 2017,
    "link": "https://www.deezer.com/track/139470659",
    "cover": "https://cdn-images.dzcdn.net/images/cover/107c2b43f10c249077c1f7618563bb63/250x250-000000-80-0-0.jpg",
@@ -26295,7 +26490,8 @@
    "deezerStatus": "ok",
    "artistId": 14632,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/219e4863ed96f28bc6ffbba8a05417dd/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 128948072,
@@ -26535,7 +26731,8 @@
    "deezerStatus": "ok",
    "artistId": 1188,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bbb526b9666c7e31dee295bcabbbdd8e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 529165041,
@@ -26803,8 +27000,8 @@
    "title": "Nice For What",
    "album": "Scorpion",
    "durationSec": 210,
-   "year": 2016,
-   "yearSource": "musicbrainz",
+   "year": 2018,
+   "yearSource": "manual",
    "deezerYear": 2018,
    "link": "https://www.deezer.com/track/533609342",
    "cover": "https://cdn-images.dzcdn.net/images/cover/b69d3bcbd130ad4cc9259de543889e30/250x250-000000-80-0-0.jpg",
@@ -26815,7 +27012,8 @@
    "deezerStatus": "ok",
    "artistId": 246791,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/eb0ed5b21d1ea5af021fc074ded0e91f/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 64848628,
@@ -26875,7 +27073,8 @@
    "deezerStatus": "ok",
    "artistId": 816,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d5dfdbe7783133afa602a591bbe6c4e3/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2303729,
@@ -26895,7 +27094,8 @@
    "deezerStatus": "ok",
    "artistId": 5229,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d56e4db5f7971fe2075f5fd77afe3fdc/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2522288451,
@@ -27018,26 +27218,6 @@
    "difficulty": 1
   },
   {
-   "id": 3155135,
-   "artist": "The Animals",
-   "title": "House of the Rising Sun",
-   "album": "The Best of the Animals",
-   "durationSec": 269,
-   "year": 1964,
-   "yearSource": "manual",
-   "deezerYear": 1996,
-   "link": "https://www.deezer.com/track/3155135",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/fcfd5b42f95e8e1e87e717a64b8d2fdb/250x250-000000-80-0-0.jpg",
-   "deezerTitle": "House of the Rising Sun",
-   "deezerArtist": "The Animals",
-   "deezerAlbum": "The Best of the Animals",
-   "rank": 930182,
-   "deezerStatus": "ok",
-   "artistId": 3350,
-   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1233cddd435ae668c5ab1aa2ac73e9e4/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
-  },
-  {
    "id": 63480992,
    "artist": "Fleetwood Mac",
    "title": "The Chain",
@@ -27095,7 +27275,8 @@
    "deezerStatus": "ok",
    "artistId": 1319,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3e279f4e0269fdb2733474ddfa074a91/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 116348614,
@@ -27215,7 +27396,8 @@
    "deezerStatus": "ok",
    "artistId": 4,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/457f2a9a9b2c4717a6ebf7ff4237a9c7/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 624823,
@@ -27415,7 +27597,8 @@
    "deezerStatus": "ok",
    "artistId": 4435,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a33898522587a8e6bb627481ff34f739/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1101200,
@@ -27595,7 +27778,8 @@
    "deezerStatus": "ok",
    "artistId": 808,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b8a57d58ceced56e2222ea8d6e6c4a85/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1057261,
@@ -27643,8 +27827,8 @@
    "title": "Werewolves of London",
    "album": "Excitable Boy",
    "durationSec": 209,
-   "year": 1990,
-   "yearSource": "musicbrainz",
+   "year": 1978,
+   "yearSource": "manual",
    "deezerYear": 1978,
    "link": "https://www.deezer.com/track/773638",
    "cover": "https://cdn-images.dzcdn.net/images/cover/b3919aa2fdbf02d73a507fff115f2a63/250x250-000000-80-0-0.jpg",
@@ -27655,7 +27839,8 @@
    "deezerStatus": "ok",
    "artistId": 2560,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c62aac94c78ad983c6b3db32725916ca/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1026283,
@@ -27663,8 +27848,8 @@
    "title": "Gimme Danger [2023 Remaster]",
    "album": "Raw Power (Iggy Mix - 2023 Remaster)",
    "durationSec": 213,
-   "year": 1991,
-   "yearSource": "musicbrainz",
+   "year": 1973,
+   "yearSource": "manual",
    "deezerYear": 1973,
    "link": "https://www.deezer.com/track/1026283",
    "cover": "https://cdn-images.dzcdn.net/images/cover/671f4095d86c68b8b27136aabadfdc8f/250x250-000000-80-0-0.jpg",
@@ -27683,8 +27868,8 @@
    "title": "All Right Now",
    "album": "Fire And Water (Deluxe Edition)",
    "durationSec": 332,
-   "year": 1972,
-   "yearSource": "musicbrainz",
+   "year": 1970,
+   "yearSource": "manual",
    "deezerYear": 2008,
    "link": "https://www.deezer.com/track/929222",
    "cover": "https://cdn-images.dzcdn.net/images/cover/e5e0668f3e3620d4983f018083678bc6/250x250-000000-80-0-0.jpg",
@@ -27723,8 +27908,8 @@
    "title": "More Than a Feeling",
    "album": "Boston",
    "durationSec": 284,
-   "year": 1993,
-   "yearSource": "musicbrainz",
+   "year": 1976,
+   "yearSource": "manual",
    "deezerYear": 2014,
    "link": "https://www.deezer.com/track/84340025",
    "cover": "https://cdn-images.dzcdn.net/images/cover/7e09ecb0a9944d65cc3902d60c0677f6/250x250-000000-80-0-0.jpg",
@@ -27735,7 +27920,8 @@
    "deezerStatus": "ok",
    "artistId": 3339,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7e09ecb0a9944d65cc3902d60c0677f6/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2503284,
@@ -27763,8 +27949,8 @@
    "title": "Tangled up in Blue",
    "album": "Blood On The Tracks",
    "durationSec": 342,
-   "year": 1984,
-   "yearSource": "musicbrainz",
+   "year": 1975,
+   "yearSource": "manual",
    "deezerYear": 1975,
    "link": "https://www.deezer.com/track/15188933",
    "cover": "https://cdn-images.dzcdn.net/images/cover/7ee9e4f89dba0f743a6b24e428e7f6ab/250x250-000000-80-0-0.jpg",
@@ -27783,8 +27969,8 @@
    "title": "I Can Help",
    "album": "The Best Of Billy Swan",
    "durationSec": 240,
-   "year": 1976,
-   "yearSource": "musicbrainz",
+   "year": 1974,
+   "yearSource": "manual",
    "deezerYear": 1998,
    "link": "https://www.deezer.com/track/15273580",
    "cover": "https://cdn-images.dzcdn.net/images/cover/ac5284cbd2c5521182dd1150de0896a7/250x250-000000-80-0-0.jpg",
@@ -27803,8 +27989,8 @@
    "title": "Godzilla",
    "album": "Spectres",
    "durationSec": 221,
-   "year": 1982,
-   "yearSource": "musicbrainz",
+   "year": 1977,
+   "yearSource": "manual",
    "deezerYear": 1986,
    "link": "https://www.deezer.com/track/15740554",
    "cover": "https://cdn-images.dzcdn.net/images/cover/a837be3c1a2d45e923306e49f3d08dc2/250x250-000000-80-0-0.jpg",
@@ -27903,8 +28089,8 @@
    "title": "Raw Power [2023 Remaster]",
    "album": "Raw Power (Iggy Mix - 2023 Remaster)",
    "durationSec": 256,
-   "year": 1990,
-   "yearSource": "musicbrainz",
+   "year": 1973,
+   "yearSource": "manual",
    "deezerYear": 1973,
    "link": "https://www.deezer.com/track/1030391",
    "cover": "https://cdn-images.dzcdn.net/images/cover/671f4095d86c68b8b27136aabadfdc8f/250x250-000000-80-0-0.jpg",
@@ -27923,8 +28109,8 @@
    "title": "Band On The Run",
    "album": "Band On The Run",
    "durationSec": 311,
-   "year": 2010,
-   "yearSource": "deezer",
+   "year": 1973,
+   "yearSource": "manual",
    "deezerYear": 2010,
    "link": "https://www.deezer.com/track/7340163",
    "cover": "https://cdn-images.dzcdn.net/images/cover/d3d46f426c75362741fff61a238abcc9/250x250-000000-80-0-0.jpg",
@@ -27935,7 +28121,8 @@
    "deezerStatus": "ok",
    "artistId": 1446,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/870984f223d5311f04e7791732a9f366/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2528498,
@@ -28075,7 +28262,8 @@
    "deezerStatus": "ok",
    "artistId": 6243,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f96879bdec0dd6f20c76d53fd38ebf52/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 4677575,
@@ -28235,7 +28423,8 @@
    "deezerStatus": "ok",
    "artistId": 180,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1cd9c41f13f3114367692383758be3c1/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 106027090,
@@ -28315,7 +28504,8 @@
    "deezerStatus": "ok",
    "artistId": 2640,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/19006a6782f189451696525b4709e37d/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 12580474,
@@ -28355,7 +28545,8 @@
    "deezerStatus": "ok",
    "artistId": 3521,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b3271556a1d2663709d30a16265eb4da/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 29741071,
@@ -28415,7 +28606,8 @@
    "deezerStatus": "ok",
    "artistId": 34,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e5ed16bbba821c452cc3bd09cb3c2e31/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 854570,
@@ -28495,7 +28687,8 @@
    "deezerStatus": "ok",
    "artistId": 2640,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/19006a6782f189451696525b4709e37d/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3237395,
@@ -28535,7 +28728,8 @@
    "deezerStatus": "ok",
    "artistId": 4929,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/85960bbcd45dd7165201eab2a9b9932b/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3923714001,
@@ -28555,7 +28749,8 @@
    "deezerStatus": "ok",
    "artistId": 8710,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2138c20aaee05a1a3188fbf9abf332d3/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2425914,
@@ -28575,7 +28770,8 @@
    "deezerStatus": "ok",
    "artistId": 4664,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d5c914022967384236485a398c90c1ec/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 742375952,
@@ -28695,7 +28891,8 @@
    "deezerStatus": "ok",
    "artistId": 670,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/86f9cb01fec4d49be7df74c2cd7ee9cb/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 109252118,
@@ -28715,7 +28912,8 @@
    "deezerStatus": "ok",
    "artistId": 5196,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fd048da692de51c3a4c295157eb77b5e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 142785622,
@@ -28795,7 +28993,8 @@
    "deezerStatus": "ok",
    "artistId": 439,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9a192f8992241c642eb8d11506e3cd68/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2465156,
@@ -28835,7 +29034,8 @@
    "deezerStatus": "ok",
    "artistId": 1063,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c35e71a623c486a6b93cf90258ebffdc/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3786102682,
@@ -28915,7 +29115,8 @@
    "deezerStatus": "ok",
    "artistId": 6784,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/adfd50eb13d973e433951c3e72c49f27/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3785416142,
@@ -29515,7 +29716,8 @@
    "deezerStatus": "ok",
    "artistId": 6266,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9348bff0ae12a0325a54cb12a362d631/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 625721022,
@@ -29535,7 +29737,8 @@
    "deezerStatus": "ok",
    "artistId": 1001,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9cb3ce4b3b8e3f13466a7c51cff155dd/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 561696,
@@ -29575,7 +29778,8 @@
    "deezerStatus": "ok",
    "artistId": 447,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d7851123601951baed7fe84fb49f3e83/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 71483071,
@@ -29683,8 +29887,8 @@
    "title": "Mr. Jones",
    "album": "Films About Ghosts (The Best Of Counting Crows)",
    "durationSec": 271,
-   "year": 1991,
-   "yearSource": "musicbrainz",
+   "year": 1993,
+   "yearSource": "manual",
    "deezerYear": 2003,
    "link": "https://www.deezer.com/track/1138006",
    "cover": "https://cdn-images.dzcdn.net/images/cover/819a381af9372f741787144848278399/250x250-000000-80-0-0.jpg",
@@ -29695,7 +29899,8 @@
    "deezerStatus": "ok",
    "artistId": 321,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5aca1298d3aaf62c566caf34bf6f647e/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 985721152,
@@ -29715,7 +29920,8 @@
    "deezerStatus": "ok",
    "artistId": 927,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4bf3bc8291361eb562d188c2b92b7b86/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 993629,
@@ -29803,8 +30009,8 @@
    "title": "Teenage Dirtbag",
    "album": "Wheatus",
    "durationSec": 241,
-   "year": 1999,
-   "yearSource": "deezer",
+   "year": 2000,
+   "yearSource": "manual",
    "deezerYear": 1999,
    "link": "https://www.deezer.com/track/870041",
    "cover": "https://cdn-images.dzcdn.net/images/cover/d49aa5d2e2917a46f6d1ad1fb7c2584b/250x250-000000-80-0-0.jpg",
@@ -29875,7 +30081,8 @@
    "deezerStatus": "ok",
    "artistId": 1136,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ea59acaf42114671be15573e8ddec71b/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3166602,
@@ -30035,7 +30242,8 @@
    "deezerStatus": "ok",
    "artistId": 3308,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/107894219802d093f3d8ee46b0b460ec/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2953323,
@@ -30075,7 +30283,8 @@
    "deezerStatus": "ok",
    "artistId": 3782,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a0b932e6e61257053b3e21824c6cb5e2/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2441438,
@@ -30143,8 +30352,8 @@
    "title": "Runaway Train (2022 Remaster)",
    "album": "Grave Dancers Union (2022 Remaster)",
    "durationSec": 265,
-   "year": 1991,
-   "yearSource": "musicbrainz",
+   "year": 1992,
+   "yearSource": "manual",
    "deezerYear": 1992,
    "link": "https://www.deezer.com/track/1057312",
    "cover": "https://cdn-images.dzcdn.net/images/cover/518b3872eb41d98ca9c78edf4e55c8f7/250x250-000000-80-0-0.jpg",
@@ -30155,7 +30364,8 @@
    "deezerStatus": "ok",
    "artistId": 6134,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0f2e08dc183a53c353bb9ebab038ad96/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2193499,
@@ -30183,8 +30393,8 @@
    "title": "There She Goes",
    "album": "The La's",
    "durationSec": 162,
-   "year": 1999,
-   "yearSource": "musicbrainz",
+   "year": 1988,
+   "yearSource": "manual",
    "deezerYear": 2001,
    "link": "https://www.deezer.com/track/2518361",
    "cover": "https://cdn-images.dzcdn.net/images/cover/173dda41a54b7ab5872ba308c7013646/250x250-000000-80-0-0.jpg",
@@ -30395,7 +30605,8 @@
    "deezerStatus": "ok",
    "artistId": 9153,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c77def8ca8801910e36d9fe270bd47a3/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 730170002,
@@ -30463,8 +30674,8 @@
    "title": "Suavemente",
    "album": "Pintame",
    "durationSec": 267,
-   "year": 1999,
-   "yearSource": "deezer",
+   "year": 1998,
+   "yearSource": "manual",
    "deezerYear": 1999,
    "link": "https://www.deezer.com/track/557093",
    "cover": "https://cdn-images.dzcdn.net/images/cover/7e919b8e2e44b7fd91ab30f7ebca1b7a/250x250-000000-80-0-0.jpg",
@@ -30535,7 +30746,8 @@
    "deezerStatus": "ok",
    "artistId": 1801,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b0ddc84cdd0bf66763cabc00b76eceda/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 8164642,
@@ -30563,8 +30775,8 @@
    "title": "Se bastasse una canzone",
    "album": "Eros",
    "durationSec": 322,
-   "year": 1997,
-   "yearSource": "deezer",
+   "year": 1990,
+   "yearSource": "manual",
    "deezerYear": 1997,
    "link": "https://www.deezer.com/track/1045034",
    "cover": "https://cdn-images.dzcdn.net/images/cover/537cda30c72562aa62c815982e62f7ea/250x250-000000-80-0-0.jpg",
@@ -30655,7 +30867,8 @@
    "deezerStatus": "ok",
    "artistId": 718,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/518712c4627a31bfd423882f3fac295a/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 830196,
@@ -30675,7 +30888,8 @@
    "deezerStatus": "ok",
    "artistId": 2425,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/686b0d6e829a9067ad2d9071d5e2f421/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 955752,
@@ -30755,7 +30969,8 @@
    "deezerStatus": "ok",
    "artistId": 269,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/66afbad2785409c393da4faf9af297e8/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 623627,
@@ -30835,7 +31050,8 @@
    "deezerStatus": "ok",
    "artistId": 1319,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3e279f4e0269fdb2733474ddfa074a91/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 4762041,
@@ -30855,7 +31071,8 @@
    "deezerStatus": "ok",
    "artistId": 566,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c2a443972cacf77896f91a66b30bfd9e/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1036269,
@@ -30895,7 +31112,8 @@
    "deezerStatus": "ok",
    "artistId": 73,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f6e4f9d1f6be43c36339a9a96dcee725/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 854009,
@@ -30915,7 +31133,8 @@
    "deezerStatus": "ok",
    "artistId": 6745,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/743e9f3dbfcde2dedbcfe56647b615b7/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 15397325,
@@ -30935,7 +31154,8 @@
    "deezerStatus": "ok",
    "artistId": 6346,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ac40d6227a7fc38c2e1ee4d541d7f04a/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 15798849,
@@ -30995,7 +31215,8 @@
    "deezerStatus": "ok",
    "artistId": 7775,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c4ccef194e44f4faccf9cc4dbd6805ef/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2325248,
@@ -31075,7 +31296,8 @@
    "deezerStatus": "ok",
    "artistId": 1782,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cd7cf8822a7dbc236bc18cb34d570cdb/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 15618004,
@@ -31163,8 +31385,8 @@
    "title": "A Forest",
    "album": "Seventeen Seconds",
    "durationSec": 355,
-   "year": 1984,
-   "yearSource": "musicbrainz",
+   "year": 1980,
+   "yearSource": "manual",
    "deezerYear": 2005,
    "link": "https://www.deezer.com/track/2498167",
    "cover": "https://cdn-images.dzcdn.net/images/cover/e7bc87da0296382c7089aa7631f00058/250x250-000000-80-0-0.jpg",
@@ -31175,7 +31397,8 @@
    "deezerStatus": "ok",
    "artistId": 381,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8c9afdb1385ece7ddf2f2c923c70c0bc/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 11282931,
@@ -31355,7 +31578,8 @@
    "deezerStatus": "ok",
    "artistId": 1029,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/515ab34a37147cc6ba275294b58bb3c8/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 2814888,
@@ -31375,7 +31599,8 @@
    "deezerStatus": "ok",
    "artistId": 2310,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f4f30d5d92323f0c5f495f1187c67e54/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1160498,
@@ -31395,7 +31620,8 @@
    "deezerStatus": "ok",
    "artistId": 6309,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/466577649cec72fee980209fd448c7f8/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 1150374,
@@ -31523,8 +31749,8 @@
    "title": "Et maintenant",
    "album": "20 chansons d'or",
    "durationSec": 158,
-   "year": 1963,
-   "yearSource": "musicbrainz",
+   "year": 1961,
+   "yearSource": "manual",
    "deezerYear": 2003,
    "link": "https://www.deezer.com/track/3105014",
    "cover": "https://cdn-images.dzcdn.net/images/cover/99636bd2b30ad42b4a71194b2efb95e3/250x250-000000-80-0-0.jpg",
@@ -31715,7 +31941,8 @@
    "deezerStatus": "ok",
    "artistId": 5857,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4052deac7b8fbab27e26d91cb9d1c33d/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2554359,
@@ -31723,8 +31950,8 @@
    "title": "C'est beau la vie",
    "album": "1963 - 1964 : Nuit et Brouillard - La Montagne",
    "durationSec": 166,
-   "year": 1988,
-   "yearSource": "deezer",
+   "year": 1963,
+   "yearSource": "manual",
    "deezerYear": 1988,
    "link": "https://www.deezer.com/track/2554359",
    "cover": "https://cdn-images.dzcdn.net/images/cover/af5ec3e1372f9e5745a9b96b4dc741d0/250x250-000000-80-0-0.jpg",
@@ -31735,7 +31962,8 @@
    "deezerStatus": "ok",
    "artistId": 3925,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f7e12ebe03160163335995ddfdb61a81/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2554434,
@@ -31743,8 +31971,8 @@
    "title": "Aimer à perdre la raison",
    "album": "1970 - 1971 : Aimer à perdre la raison - Camarade",
    "durationSec": 144,
-   "year": 1988,
-   "yearSource": "deezer",
+   "year": 1971,
+   "yearSource": "manual",
    "deezerYear": 1988,
    "link": "https://www.deezer.com/track/2554434",
    "cover": "https://cdn-images.dzcdn.net/images/cover/a34bda854abbcbd447f9e5c71b01185f/250x250-000000-80-0-0.jpg",
@@ -31755,7 +31983,8 @@
    "deezerStatus": "ok",
    "artistId": 3925,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f7e12ebe03160163335995ddfdb61a81/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 7624854,
@@ -31835,7 +32064,8 @@
    "deezerStatus": "ok",
    "artistId": 3558,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2ce7ac75d43012a73744bd725a6bcbcc/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1126285,
@@ -31875,7 +32105,8 @@
    "deezerStatus": "ok",
    "artistId": 3558,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2ce7ac75d43012a73744bd725a6bcbcc/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1101461,
@@ -32015,7 +32246,8 @@
    "deezerStatus": "ok",
    "artistId": 2077,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1155049990857b7e5260f2f99a2d48dd/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 13788839,
@@ -32055,7 +32287,8 @@
    "deezerStatus": "ok",
    "artistId": 306,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bcde29a688202bb95fd38ae65759c6de/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 743718,
@@ -32115,7 +32348,8 @@
    "deezerStatus": "ok",
    "artistId": 1803,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/56b0abe5d43e57bd3ef8cb967cf5aa1e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1117125,
@@ -32135,7 +32369,8 @@
    "deezerStatus": "ok",
    "artistId": 1803,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/56b0abe5d43e57bd3ef8cb967cf5aa1e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 1107677,
@@ -32155,7 +32390,8 @@
    "deezerStatus": "ok",
    "artistId": 3198,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/970fb97d13e779a2157900b5b9b36ac4/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 535695,
@@ -32215,7 +32451,8 @@
    "deezerStatus": "ok",
    "artistId": 1062,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f366f6a461de900af032ed05cb6e1750/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1165852,
@@ -32235,7 +32472,8 @@
    "deezerStatus": "ok",
    "artistId": 1062,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f366f6a461de900af032ed05cb6e1750/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 540436,
@@ -32403,8 +32641,8 @@
    "title": "Le cinéma",
    "album": "Les 50 Plus Belles Chansons",
    "durationSec": 178,
-   "year": 1969,
-   "yearSource": "musicbrainz",
+   "year": 1962,
+   "yearSource": "manual",
    "deezerYear": 2007,
    "link": "https://www.deezer.com/track/1101583",
    "cover": "https://cdn-images.dzcdn.net/images/cover/d4a34113a8b04da499926e25c13a9322/250x250-000000-80-0-0.jpg",
@@ -32415,7 +32653,8 @@
    "deezerStatus": "ok",
    "artistId": 1423,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1b0089a5410ba85f14a629200fcd92ba/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1101586,
@@ -32423,8 +32662,8 @@
    "title": "Cécile ma fille",
    "album": "Les 50 Plus Belles Chansons",
    "durationSec": 209,
-   "year": 1985,
-   "yearSource": "musicbrainz",
+   "year": 1963,
+   "yearSource": "manual",
    "deezerYear": 2007,
    "link": "https://www.deezer.com/track/1101586",
    "cover": "https://cdn-images.dzcdn.net/images/cover/d4a34113a8b04da499926e25c13a9322/250x250-000000-80-0-0.jpg",
@@ -32435,7 +32674,8 @@
    "deezerStatus": "ok",
    "artistId": 1423,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1b0089a5410ba85f14a629200fcd92ba/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 535666,
@@ -32715,7 +32955,8 @@
    "deezerStatus": "ok",
    "artistId": 1060,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a8cbf6cc9d2808237b23b1159b56afba/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 61424365,
@@ -32955,7 +33196,8 @@
    "deezerStatus": "ok",
    "artistId": 306,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bcde29a688202bb95fd38ae65759c6de/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 908813,
@@ -33083,8 +33325,8 @@
    "title": "Vertige de l'amour",
    "album": "Pizza",
    "durationSec": 196,
-   "year": 1989,
-   "yearSource": "deezer",
+   "year": 1981,
+   "yearSource": "manual",
    "deezerYear": 1989,
    "link": "https://www.deezer.com/track/2238913",
    "cover": "https://cdn-images.dzcdn.net/images/cover/20a689dbb317417f5808e57a88672051/250x250-000000-80-0-0.jpg",
@@ -33095,7 +33337,8 @@
    "deezerStatus": "ok",
    "artistId": 1017,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/52dc22345d192486a544ac537ab8560f/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 931027,
@@ -33275,7 +33518,8 @@
    "deezerStatus": "ok",
    "artistId": 6402,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/92c1f740826631c26ea68e4f446198c0/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 743673,
@@ -33343,8 +33587,8 @@
    "title": "Tous les enfants chantent avec moi",
    "album": "Une vie d'amour (Best Of)",
    "durationSec": 202,
-   "year": 1972,
-   "yearSource": "musicbrainz",
+   "year": 1975,
+   "yearSource": "manual",
    "deezerYear": 2014,
    "link": "https://www.deezer.com/track/85795151",
    "cover": "https://cdn-images.dzcdn.net/images/cover/691ebc33a2abc9b6b7298637cdccf044/250x250-000000-80-0-0.jpg",
@@ -33415,7 +33659,8 @@
    "deezerStatus": "ok",
    "artistId": 1560,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4996bc1c839c7e5edc29627cf36dec93/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 625721212,
@@ -33435,7 +33680,8 @@
    "deezerStatus": "ok",
    "artistId": 1001,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9cb3ce4b3b8e3f13466a7c51cff155dd/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 9996705,
@@ -33475,7 +33721,8 @@
    "deezerStatus": "ok",
    "artistId": 10397,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f1b89014eb3074b59937afa04f144001/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 14750366,
@@ -33563,8 +33810,8 @@
    "title": "Moralito (La Gota Fría)",
    "album": "The Essential Julio Iglesias",
    "durationSec": 213,
-   "year": 1998,
-   "yearSource": "musicbrainz",
+   "year": 1994,
+   "yearSource": "manual",
    "deezerYear": 2014,
    "link": "https://www.deezer.com/track/75820461",
    "cover": "https://cdn-images.dzcdn.net/images/cover/26540f43dbed41e5ca3e70adcdd285ca/250x250-000000-80-0-0.jpg",
@@ -33663,8 +33910,8 @@
    "title": "Le chanteur abandonné",
    "album": "Parc des Princes 93 (Live / Vendredi 18 juin 1993)",
    "durationSec": 449,
-   "year": 1988,
-   "yearSource": "musicbrainz",
+   "year": 1985,
+   "yearSource": "manual",
    "deezerYear": 2023,
    "link": "https://www.deezer.com/track/2321633945",
    "cover": "https://cdn-images.dzcdn.net/images/cover/1d4506a8d59ec2b94fe9e1f3d0f728b4/250x250-000000-80-0-0.jpg",
@@ -33675,7 +33922,8 @@
    "deezerStatus": "ok",
    "artistId": 1060,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a8cbf6cc9d2808237b23b1159b56afba/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 8117594,
@@ -33715,7 +33963,8 @@
    "deezerStatus": "ok",
    "artistId": 1062,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f366f6a461de900af032ed05cb6e1750/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1582021,
@@ -33735,7 +33984,8 @@
    "deezerStatus": "ok",
    "artistId": 1062,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f366f6a461de900af032ed05cb6e1750/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 85795157,
@@ -33755,7 +34005,8 @@
    "deezerStatus": "ok",
    "artistId": 7286,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5d015e07577c8e9b275b4135d40ff4b9/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 561689,
@@ -33795,7 +34046,8 @@
    "deezerStatus": "ok",
    "artistId": 152842,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/775dc52558920391c7f0eebbc123189d/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2649330,
@@ -33883,8 +34135,8 @@
    "title": "Tarzan Boy",
    "album": "Massive Hits! - Summer",
    "durationSec": 232,
-   "year": 1984,
-   "yearSource": "musicbrainz",
+   "year": 1985,
+   "yearSource": "manual",
    "deezerYear": 2011,
    "link": "https://www.deezer.com/track/10332133",
    "cover": "https://cdn-images.dzcdn.net/images/cover/f433a46b9cf8e4b13b73eb4201ab1048/250x250-000000-80-0-0.jpg",
@@ -33895,7 +34147,8 @@
    "deezerStatus": "ok",
    "artistId": 12794,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/55149131f47e06a46b3c2c724f999294/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3445820,
@@ -33938,26 +34191,6 @@
    "difficulty": 1
   },
   {
-   "id": 13025994,
-   "artist": "La Compagnie Créole",
-   "title": "Le bal masqué",
-   "album": "Le bal masqué",
-   "durationSec": 309,
-   "year": 1984,
-   "yearSource": "deezer",
-   "deezerYear": 1984,
-   "link": "https://www.deezer.com/track/13025994",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/09be472cc402d91600d8aa9e91230c02/250x250-000000-80-0-0.jpg",
-   "deezerTitle": "Le bal masqué",
-   "deezerArtist": "La Compagnie Créole",
-   "deezerAlbum": "Le bal masqué",
-   "rank": 346595,
-   "deezerStatus": "ok",
-   "artistId": 4667,
-   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/70d473ff8773303f1b5d8dd9a016a764/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
-  },
-  {
    "id": 2553607,
    "artist": "Pierre Groscolas",
    "title": "Lady Lay (Live)",
@@ -33978,33 +34211,13 @@
    "difficulty": 3
   },
   {
-   "id": 1840111,
-   "artist": "The Latin Association",
-   "title": "(Un, Dos, Tres) Maria (Cover Version)",
-   "album": "A Tribute To Ricky Martin",
-   "durationSec": 270,
-   "year": 2006,
-   "yearSource": "deezer",
-   "deezerYear": 2006,
-   "link": "https://www.deezer.com/track/1840111",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/02ddcb83ea3f7e545b824bd3c881f022/250x250-000000-80-0-0.jpg",
-   "deezerTitle": "(Un, Dos, Tres) Maria (Cover Version)",
-   "deezerArtist": "The Latin Association",
-   "deezerAlbum": "A Tribute To Ricky Martin",
-   "rank": 326789,
-   "deezerStatus": "ok",
-   "artistId": 121732,
-   "artistPicture": "https://cdn-images.dzcdn.net/images/artist/02ddcb83ea3f7e545b824bd3c881f022/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
-  },
-  {
    "id": 783901,
    "artist": "Madonna",
    "title": "Hollywood",
    "album": "American Life",
    "durationSec": 262,
-   "year": 2005,
-   "yearSource": "deezer",
+   "year": 2003,
+   "yearSource": "manual",
    "deezerYear": 2005,
    "link": "https://www.deezer.com/track/783901",
    "cover": "https://cdn-images.dzcdn.net/images/cover/af94cdc12a0efb407953badd264ef5a8/250x250-000000-80-0-0.jpg",
@@ -34023,8 +34236,8 @@
    "title": "Roc",
    "album": "La Source",
    "durationSec": 219,
-   "year": 2004,
-   "yearSource": "deezer",
+   "year": 2006,
+   "yearSource": "manual",
    "deezerYear": 2004,
    "link": "https://www.deezer.com/track/539533",
    "cover": "https://cdn-images.dzcdn.net/images/cover/465eac63d20f78c72215b7bab16d3e24/250x250-000000-80-0-0.jpg",
@@ -34043,8 +34256,8 @@
    "title": "Gabriel",
    "album": "Entre deux mondes",
    "durationSec": 213,
-   "year": 2009,
-   "yearSource": "deezer",
+   "year": 2005,
+   "yearSource": "manual",
    "deezerYear": 2009,
    "link": "https://www.deezer.com/track/7176710",
    "cover": "https://cdn-images.dzcdn.net/images/cover/8a7861950814e8e6e127f70ae5e97423/250x250-000000-80-0-0.jpg",
@@ -34063,8 +34276,8 @@
    "title": "It's Raining Men",
    "album": "It's Raining Men",
    "durationSec": 254,
-   "year": 2003,
-   "yearSource": "deezer",
+   "year": 2001,
+   "yearSource": "manual",
    "deezerYear": 2003,
    "link": "https://www.deezer.com/track/3472539",
    "cover": "https://cdn-images.dzcdn.net/images/cover/bce39735e49fc51c31627537284ca2e1/250x250-000000-80-0-0.jpg",
@@ -34155,7 +34368,8 @@
    "deezerStatus": "ok",
    "artistId": 27,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/638e69b9caaf9f9f3f8826febea7b543/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1151147,
@@ -34295,7 +34509,8 @@
    "deezerStatus": "ok",
    "artistId": 144303,
    "artistPicture": null,
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 534752,
@@ -34323,8 +34538,8 @@
    "title": "Qui est l'exemple ?",
    "album": "qui est l'exemple ?",
    "durationSec": 244,
-   "year": 2003,
-   "yearSource": "deezer",
+   "year": 2001,
+   "yearSource": "manual",
    "deezerYear": 2003,
    "link": "https://www.deezer.com/track/3097549",
    "cover": "https://cdn-images.dzcdn.net/images/cover/43fe968a6110a9cdd11c880ad2be42f3/250x250-000000-80-0-0.jpg",
@@ -34375,7 +34590,8 @@
    "deezerStatus": "ok",
    "artistId": 716,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/aff070eea6ba2d5ab5b46d79306a42c5/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3893203,
@@ -35063,8 +35279,8 @@
    "title": "Lush Life",
    "album": "So Good",
    "durationSec": 201,
-   "year": 2017,
-   "yearSource": "deezer",
+   "year": 2015,
+   "yearSource": "manual",
    "deezerYear": 2017,
    "link": "https://www.deezer.com/track/144389048",
    "cover": "https://cdn-images.dzcdn.net/images/cover/e455cf3385d0cbff0259bf37392fe590/250x250-000000-80-0-0.jpg",
@@ -35163,8 +35379,8 @@
    "title": "Love Me Like You Do",
    "album": "Fifty Shades Freed (Original Motion Picture Soundtrack)",
    "durationSec": 252,
-   "year": 2018,
-   "yearSource": "deezer",
+   "year": 2015,
+   "yearSource": "manual",
    "deezerYear": 2018,
    "link": "https://www.deezer.com/track/457299922",
    "cover": "https://cdn-images.dzcdn.net/images/cover/136d036827c5ae936056d37839a80d2a/250x250-000000-80-0-0.jpg",
@@ -35175,7 +35391,8 @@
    "deezerStatus": "ok",
    "artistId": 311820,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e3611824a11b28e07bc5a363c629dcb4/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 1,
+   "difficultySource": "manual"
   },
   {
    "id": 112662364,
@@ -35423,8 +35640,8 @@
    "title": "California Gurls",
    "album": "Teenage Dream: The Complete Confection",
    "durationSec": 234,
-   "year": 2012,
-   "yearSource": "deezer",
+   "year": 2010,
+   "yearSource": "manual",
    "deezerYear": 2012,
    "link": "https://www.deezer.com/track/17135110",
    "cover": "https://cdn-images.dzcdn.net/images/cover/99578b0bb8c838383c414a5b62b5e15d/250x250-000000-80-0-0.jpg",
@@ -35535,7 +35752,8 @@
    "deezerStatus": "ok",
    "artistId": 4123,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ae4c9f6fd6becbf89f5de5ddfbceaa50/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 361114341,
@@ -35575,7 +35793,8 @@
    "deezerStatus": "ok",
    "artistId": 533,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3780a546a18503f1ca1e67358750847e/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 4119391,
@@ -35855,7 +36074,8 @@
    "deezerStatus": "ok",
    "artistId": 5456,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e55bffd4ed3504c3f0399ea078b43632/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 3996200,
@@ -36035,7 +36255,8 @@
    "deezerStatus": "ok",
    "artistId": 34,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e5ed16bbba821c452cc3bd09cb3c2e31/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3091965,
@@ -36055,7 +36276,8 @@
    "deezerStatus": "ok",
    "artistId": 2179,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/187f2292066289c42e3680348e5c1313/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 116348294,
@@ -36195,7 +36417,8 @@
    "deezerStatus": "ok",
    "artistId": 614,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4f21e96d1edae0a8a664abbf795d4432/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2435238,
@@ -36315,7 +36538,8 @@
    "deezerStatus": "ok",
    "artistId": 808,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b8a57d58ceced56e2222ea8d6e6c4a85/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1583136,
@@ -36335,7 +36559,8 @@
    "deezerStatus": "ok",
    "artistId": 719,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c8241e15efdefa9465c7b470643efb3b/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1768222497,
@@ -36355,7 +36580,8 @@
    "deezerStatus": "ok",
    "artistId": 719,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c8241e15efdefa9465c7b470643efb3b/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 67487780,
@@ -36675,7 +36901,8 @@
    "deezerStatus": "ok",
    "artistId": 8285,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/bdf84951415521c1346bc5f11690805c/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 540486132,
@@ -36935,7 +37162,8 @@
    "deezerStatus": "ok",
    "artistId": 8741,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/e0e4946c2e4149aa1421ec181e1e1fc6/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3166507,
@@ -37035,7 +37263,8 @@
    "deezerStatus": "ok",
    "artistId": 1144,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/6ef23b97fd318724c5d280447bcf42d8/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3614134,
@@ -37075,7 +37304,8 @@
    "deezerStatus": "ok",
    "artistId": 5860,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d591bc8d41a292f1f26dce6214e97c4b/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 11858171,
@@ -37135,7 +37365,8 @@
    "deezerStatus": "ok",
    "artistId": 2829,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7f55aaa9bcf420921b1a83a8f97a9905/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 880184,
@@ -37175,7 +37406,8 @@
    "deezerStatus": "ok",
    "artistId": 413,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/38ac9f6685f8d07d9528d41503bf450f/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 44586851,
@@ -37215,7 +37447,8 @@
    "deezerStatus": "ok",
    "artistId": 1125,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/935d35a45e061e7640a0becfa42cef6e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 542016,
@@ -37275,7 +37508,8 @@
    "deezerStatus": "ok",
    "artistId": 169,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ef23278cf3a67a3ca8404ddaa38699d4/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 977939,
@@ -37715,7 +37949,8 @@
    "deezerStatus": "ok",
    "artistId": 70168,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/26400b596bf276868d15abede621026c/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 633815,
@@ -37755,7 +37990,8 @@
    "deezerStatus": "ok",
    "artistId": 1406,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/afa7dfde3e193b870dd79bd4cedb5e03/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 6063150,
@@ -38155,7 +38391,8 @@
    "deezerStatus": "ok",
    "artistId": 5643,
    "artistPicture": null,
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 863120702,
@@ -38515,7 +38752,8 @@
    "deezerStatus": "ok",
    "artistId": 290,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/62896581ffe80588d00fdf89667adb02/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 681336,
@@ -39015,7 +39253,8 @@
    "deezerStatus": "ok",
    "artistId": 1446,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/870984f223d5311f04e7791732a9f366/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 852505,
@@ -39815,7 +40054,8 @@
    "deezerStatus": "ok",
    "artistId": 4900,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a75b666e143c43fa5c7aff58a64e3033/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 540202132,
@@ -40135,7 +40375,8 @@
    "deezerStatus": "ok",
    "artistId": 163,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2a13256599a2420233433ee13f77d4be/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 11118881,
@@ -40375,7 +40616,8 @@
    "deezerStatus": "ok",
    "artistId": 1,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/16925ed8f96eb621ecd56c2c8ba3da6e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 116348300,
@@ -40535,7 +40777,8 @@
    "deezerStatus": "ok",
    "artistId": 1,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/16925ed8f96eb621ecd56c2c8ba3da6e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 116348680,
@@ -40635,7 +40878,8 @@
    "deezerStatus": "ok",
    "artistId": 7358,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5f790855468a6abe9d7ff50a393c2ebc/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 4952937,
@@ -40775,7 +41019,8 @@
    "deezerStatus": "ok",
    "artistId": 146543992,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d42a1e4edd66fe02080b59d90210bf40/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3558373981,
@@ -40795,7 +41040,8 @@
    "deezerStatus": "ok",
    "artistId": 292,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f431aeec12ae460ce1029bb316f77094/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3210709941,
@@ -40815,7 +41061,8 @@
    "deezerStatus": "ok",
    "artistId": 541784,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b96d7cd60a70c9bce8ee8cb28eefb949/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2947516331,
@@ -40875,7 +41122,8 @@
    "deezerStatus": "ok",
    "artistId": 4429712,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ba02785ee0a58180ca0e8dd37190d107/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2743578151,
@@ -40895,7 +41143,8 @@
    "deezerStatus": "ok",
    "artistId": 1176900,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4a9cdc7737e2a0e59b4917b47884b859/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3171003131,
@@ -40915,7 +41164,8 @@
    "deezerStatus": "ok",
    "artistId": 10583405,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/044a3f315b041864887a8dd8709e6926/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2642921822,
@@ -40975,7 +41225,8 @@
    "deezerStatus": "ok",
    "artistId": 12246,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cc2495870fe1a792ad0cdb05501ad5ec/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1874467717,
@@ -41075,7 +41326,8 @@
    "deezerStatus": "ok",
    "artistId": 270952322,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/59d5cfb71cc9392a400340f7b605a54e/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3303979891,
@@ -41095,7 +41347,8 @@
    "deezerStatus": "ok",
    "artistId": 384236,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d6bb84390641d8ae9118228d9544e53d/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2658723742,
@@ -41115,7 +41368,8 @@
    "deezerStatus": "ok",
    "artistId": 145,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0aa9d669be4e7310b8647afae37ffaab/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2424911405,
@@ -41235,7 +41489,8 @@
    "deezerStatus": "ok",
    "artistId": 64927672,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b00bd63bc45477674d8f21af2b73f4fd/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1841999507,
@@ -41255,7 +41510,8 @@
    "deezerStatus": "ok",
    "artistId": 554792,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/96636156440182f1e7db3f77d39e6545/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2767945501,
@@ -41275,7 +41531,8 @@
    "deezerStatus": "ok",
    "artistId": 98775702,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4922281494245131f9907e759a66f575/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3763842212,
@@ -41295,7 +41552,8 @@
    "deezerStatus": "ok",
    "artistId": 429675,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/90f0b5b11df4f87ee878f38569b5995b/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3098100311,
@@ -41315,7 +41573,8 @@
    "deezerStatus": "ok",
    "artistId": 258938052,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c9213a969f02712aec1e7f3369bdc909/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2815968782,
@@ -41335,7 +41594,8 @@
    "deezerStatus": "ok",
    "artistId": 9266850,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a83cfb420ba83297330ddcf9c6cfccdc/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2570360062,
@@ -41355,7 +41615,8 @@
    "deezerStatus": "ok",
    "artistId": 4803754,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/cc3b1efce691fc86644748dba8affa21/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1951821737,
@@ -41375,7 +41636,8 @@
    "deezerStatus": "ok",
    "artistId": 13612387,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b5ee25137476918b7660f80529981436/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 752155092,
@@ -41395,7 +41657,8 @@
    "deezerStatus": "ok",
    "artistId": 903536,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/032e7d03d75414baf8b73411e6679a13/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1493915862,
@@ -41435,7 +41698,8 @@
    "deezerStatus": "ok",
    "artistId": 149720332,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0b174e59f4d3eb5c0bcaf5523729dca7/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1484264492,
@@ -41495,7 +41759,8 @@
    "deezerStatus": "ok",
    "artistId": 193146897,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/47307584c3a7f188f35f57c4e5072c23/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2299840635,
@@ -41595,7 +41860,8 @@
    "deezerStatus": "ok",
    "artistId": 564,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b78cdc205fae2641b89208e78b30e1b3/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1252158952,
@@ -41603,8 +41869,8 @@
    "title": "Le temps",
    "album": "Fleur froide (Donum Novae)",
    "durationSec": 197,
-   "year": 2020,
-   "yearSource": "deezer",
+   "year": 2021,
+   "yearSource": "manual",
    "deezerYear": 2020,
    "link": "https://www.deezer.com/track/1252158952",
    "cover": "https://cdn-images.dzcdn.net/images/cover/521f97b86d42229a55e890d2e81183ee/250x250-000000-80-0-0.jpg",
@@ -41675,7 +41941,8 @@
    "deezerStatus": "ok",
    "artistId": 9236850,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4591e8a49868c2494652767f47695a90/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1544258312,
@@ -41715,7 +41982,8 @@
    "deezerStatus": "ok",
    "artistId": 416239,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1ba025c23cae3dee14b51152990285fc/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1881003417,
@@ -41735,7 +42003,8 @@
    "deezerStatus": "ok",
    "artistId": 110616822,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/dbbf92fde4a28452a455f885b065008e/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2364618815,
@@ -41755,7 +42024,8 @@
    "deezerStatus": "ok",
    "artistId": 9172904,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7e8a65d06b7c0293ff33f44e34a8b7e6/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2801558052,
@@ -41795,7 +42065,8 @@
    "deezerStatus": "ok",
    "artistId": 5578942,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9e3a3b8792a04c4578da7b905ffeaf2b/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1280165042,
@@ -41835,7 +42106,8 @@
    "deezerStatus": "ok",
    "artistId": 1562681,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/721d8fab84b315502de422b8d0901509/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2444176345,
@@ -41855,7 +42127,8 @@
    "deezerStatus": "ok",
    "artistId": 13817211,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b12c2090606779c0ba39eac6e3d2708e/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2728070371,
@@ -41935,7 +42208,8 @@
    "deezerStatus": "ok",
    "artistId": 95074402,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a8bc8bbb055934154ffe5ab48e61d6d0/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1905751117,
@@ -42055,7 +42329,8 @@
    "deezerStatus": "ok",
    "artistId": 13499081,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9a677342b08c4ce2ed2d75e8ebfd5b85/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1721747777,
@@ -42255,7 +42530,8 @@
    "deezerStatus": "ok",
    "artistId": 50633812,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/dbd4df70ee3bfa7a3a4806fa69edf543/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1629163382,
@@ -42455,7 +42731,8 @@
    "deezerStatus": "ok",
    "artistId": 10742336,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/9291839edf6526c288072bc842483657/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1504295122,
@@ -42555,7 +42832,8 @@
    "deezerStatus": "ok",
    "artistId": 13612391,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d50c689f6e096e7f596b9bb9828998b1/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2852427372,
@@ -42615,7 +42893,8 @@
    "deezerStatus": "ok",
    "artistId": 95858302,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/13d2d6a66674cb9a1c4fdb1a7d014863/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2716396982,
@@ -42655,7 +42934,8 @@
    "deezerStatus": "ok",
    "artistId": 95074402,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a8bc8bbb055934154ffe5ab48e61d6d0/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3359134691,
@@ -42675,7 +42955,8 @@
    "deezerStatus": "ok",
    "artistId": 482758,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/f4b1cf6875953f8747a73006928ae172/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2387373015,
@@ -42715,7 +42996,8 @@
    "deezerStatus": "ok",
    "artistId": 145468192,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/82ef9a2db0c80f8588569d955c78d695/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2696385562,
@@ -42755,7 +43037,8 @@
    "deezerStatus": "ok",
    "artistId": 14486481,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/fe9956048a0ed4df002c3c3efd7ae2a8/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3273194641,
@@ -42795,7 +43078,8 @@
    "deezerStatus": "ok",
    "artistId": 13612387,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b5ee25137476918b7660f80529981436/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 921027292,
@@ -42815,7 +43099,8 @@
    "deezerStatus": "ok",
    "artistId": 569,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/88e8ecd06aae5cd69d414af57a67f339/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1137881212,
@@ -43075,7 +43360,8 @@
    "deezerStatus": "ok",
    "artistId": 12096672,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/7314a553a7181c2101392c19bb79d9cb/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1332088752,
@@ -43435,7 +43721,8 @@
    "deezerStatus": "ok",
    "artistId": 8506054,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/da23d5c8a0b40adefa6424ec4b357fd1/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1959849837,
@@ -43575,7 +43862,8 @@
    "deezerStatus": "ok",
    "artistId": 2210161,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0c2903ae7c3566b8229bf73584b2a141/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2217136237,
@@ -43815,7 +44103,8 @@
    "deezerStatus": "ok",
    "artistId": 92,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4886905210739af3438990897bad3a98/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2882692472,
@@ -43895,7 +44184,8 @@
    "deezerStatus": "ok",
    "artistId": 647650,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/2e6d4d494a7b7b2c4bea2ccefad368f5/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2780825261,
@@ -43995,7 +44285,8 @@
    "deezerStatus": "ok",
    "artistId": 1319,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3e279f4e0269fdb2733474ddfa074a91/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2604220732,
@@ -44115,7 +44406,8 @@
    "deezerStatus": "ok",
    "artistId": 10522875,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1c76456b1ccba3ac0b9f31c116ad639f/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1697110087,
@@ -44195,7 +44487,8 @@
    "deezerStatus": "ok",
    "artistId": 12874,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d159e783c1f419ae27fd2deca5b89b54/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 899941582,
@@ -44775,7 +45068,8 @@
    "deezerStatus": "ok",
    "artistId": 12022,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4fd9f5d10fc85c206fc8dc4e3ab1c662/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 1554408272,
@@ -45035,7 +45329,8 @@
    "deezerStatus": "ok",
    "artistId": 11025166,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/530a9539e6b159f1c70826292ae788f0/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2383278455,
@@ -45195,7 +45490,8 @@
    "deezerStatus": "ok",
    "artistId": 108493,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ba225f84d770e230b709f04f8031e652/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2852650782,
@@ -45335,7 +45631,8 @@
    "deezerStatus": "ok",
    "artistId": 7805012,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/28b34e1ca49e49eeda64bc66baf21ca5/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2757963131,
@@ -45395,7 +45692,8 @@
    "deezerStatus": "ok",
    "artistId": 12874,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/d159e783c1f419ae27fd2deca5b89b54/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 2994098971,
@@ -45603,8 +45901,8 @@
    "title": "Black Thunder (feat. Serj Tankian and DL of Bad Wolves)",
    "album": "Rumble of Thunder (Deluxe)",
    "durationSec": 268,
-   "year": 2022,
-   "yearSource": "musicbrainz",
+   "year": 2023,
+   "yearSource": "manual",
    "deezerYear": 2023,
    "link": "https://www.deezer.com/track/2170671077",
    "cover": "https://cdn-images.dzcdn.net/images/cover/c0fa4e91a047a515c60a6f5f645c01dd/250x250-000000-80-0-0.jpg",
@@ -45615,7 +45913,8 @@
    "deezerStatus": "ok",
    "artistId": 52876842,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/06356a354af9b21dc523df22b4a09bf3/250x250-000000-80-0-0.jpg",
-   "difficulty": 2
+   "difficulty": 3,
+   "difficultySource": "manual"
   },
   {
    "id": 3027362561,
@@ -45895,7 +46194,8 @@
    "deezerStatus": "ok",
    "artistId": 1462230,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/5a4f593c65c71292b4389e871f76c023/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1680920397,
@@ -45955,7 +46255,8 @@
    "deezerStatus": "ok",
    "artistId": 4418036,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ed0b20c2013a852ab657a3195feb3009/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1659968202,
@@ -45995,7 +46296,8 @@
    "deezerStatus": "ok",
    "artistId": 262264,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/ae6a1a99ec641a71ca699955430b5471/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2537448451,
@@ -46015,7 +46317,8 @@
    "deezerStatus": "ok",
    "artistId": 3644401,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b146fbe29b7b7d646791a5712145f106/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2702569332,
@@ -46195,7 +46498,8 @@
    "deezerStatus": "ok",
    "artistId": 225104595,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/66b38bf0f784d8bcadef33e56e8dbb35/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2721406252,
@@ -46235,7 +46539,8 @@
    "deezerStatus": "ok",
    "artistId": 110587122,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/df266e61d6d466b355a27298508ca2c6/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1782778687,
@@ -46275,7 +46580,8 @@
    "deezerStatus": "ok",
    "artistId": 12178,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/a53031d02dc2f8a8eb15d117c015d5eb/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1087667882,
@@ -46535,7 +46841,8 @@
    "deezerStatus": "ok",
    "artistId": 6280970,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/97a6517893b9bb1b6372b75ad185a1c3/250x250-000000-80-0-0.jpg",
-   "difficulty": 1
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 2315441485,
@@ -46675,7 +46982,8 @@
    "deezerStatus": "ok",
    "artistId": 10850,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/4f7d80a1748077a30afa7b923dc24cb7/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 101753757,
@@ -46715,7 +47023,8 @@
    "deezerStatus": "ok",
    "artistId": 2833,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/640aee5b55b61120ea1bcaa1f2cfc216/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 213542,
@@ -46735,7 +47044,8 @@
    "deezerStatus": "ok",
    "artistId": 1125,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/935d35a45e061e7640a0becfa42cef6e/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 11065300,
@@ -46755,7 +47065,8 @@
    "deezerStatus": "ok",
    "artistId": 10906,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/46fc643278088f9fd1cb9594535e1a85/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 540188892,
@@ -46775,7 +47086,8 @@
    "deezerStatus": "ok",
    "artistId": 2833,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/640aee5b55b61120ea1bcaa1f2cfc216/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 104834064,
@@ -46795,7 +47107,8 @@
    "deezerStatus": "ok",
    "artistId": 10193,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/1eabda55c050c167baedd619202c40b6/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 1053695,
@@ -46835,7 +47148,8 @@
    "deezerStatus": "ok",
    "artistId": 6075,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c4ecc141dc278d16acf0d567c2d1ab1f/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3245547,
@@ -46875,7 +47189,8 @@
    "deezerStatus": "ok",
    "artistId": 3239,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/3beded542908eadb9356bafa0f4ef03b/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 106634542,
@@ -46915,7 +47230,8 @@
    "deezerStatus": "ok",
    "artistId": 6075,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/c4ecc141dc278d16acf0d567c2d1ab1f/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3164214,
@@ -47035,7 +47351,8 @@
    "deezerStatus": "ok",
    "artistId": 7204,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/8af53fc27160544665eedb7efddb46da/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 82337654,
@@ -47115,7 +47432,8 @@
    "deezerStatus": "ok",
    "artistId": 732,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/b7d17da1e44ff33133a3bcae064719d5/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 74494806,
@@ -47135,7 +47453,8 @@
    "deezerStatus": "ok",
    "artistId": 1883,
    "artistPicture": "https://cdn-images.dzcdn.net/images/artist/0e13a36cc3829cd3cc64de585c77e01a/250x250-000000-80-0-0.jpg",
-   "difficulty": 3
+   "difficulty": 2,
+   "difficultySource": "manual"
   },
   {
    "id": 3007568,
