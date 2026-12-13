@@ -105,7 +105,6 @@ body:has(.lobby-dock) #toast { bottom: calc(86px + env(safe-area-inset-bottom));
   text-shadow: 0 0 16px rgba(255, 200, 61, .42);
 }
 .code-trigger:hover .code-tile { border-color: rgba(255, 200, 61, .75); }
-.code-hint { margin-top: 5px; font-size: .73rem; font-weight: 600; color: var(--muted); opacity: .82; }
 
 /* Bloc invitation (partage natif + copie) */
 .lobby-hero .invite-box {
@@ -146,7 +145,6 @@ body:has(.lobby-dock) #toast { bottom: calc(86px + env(safe-area-inset-bottom));
 }
 .invite-copy:hover { background: rgba(255, 255, 255, .15); filter: none; }
 .invite-copy:active { transform: scale(.95); }
-.lobby-hero .invite-help { margin: 8px 0 0; font-size: .78rem; line-height: 1.35; color: var(--muted); }
 
 /* En-tête de carte (Joueurs) */
 .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
@@ -352,4 +350,3 @@ body:has(.lobby-dock) #toast { bottom: calc(86px + env(safe-area-inset-bottom));
 .lvl { padding: 10px 4px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 800; font-size: .92rem; text-align: center; }
 button.lvl { cursor: pointer; }
 .lvl.on { background: linear-gradient(135deg, #ffd859, #ffaa2b); color: #1c1300; box-shadow: 0 2px 10px rgba(255, 170, 43, .35); }
-.lvl-desc { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }

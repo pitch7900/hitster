@@ -200,7 +200,7 @@ Routes HTTP : `GET /health` (`ok`), `GET /join/:code/:jeton` (page d'invitation 
 
 ## Difficulté
 
-Au lobby, l'hôte choisit **Simple / Normal / Difficile** (carte « Difficulté », `levelPanel()`, action `setLevel`, `room.level`, visible en lecture seule par les autres joueurs). Le niveau s'applique à la construction de la pioche par `buildDeck(tracks, level)` (`server.js`), d'après le champ `difficulty` (1 facile … 3 difficile, voir [Playlists](#playlists) et `scripts/add-rank.js`) :
+Au lobby, l'hôte choisit **Simple / Normal / Difficile** (carte sans titre sous les playlists, `levelPanel()`, action `setLevel`, `room.level`, visible en lecture seule par les autres joueurs). Le niveau s'applique à la construction de la pioche par `buildDeck(tracks, level)` (`server.js`), d'après le champ `difficulty` (1 facile … 3 difficile, voir [Playlists](#playlists) et `scripts/add-rank.js`) :
 
 Le niveau agit à **deux endroits** : la **pioche** (quels titres sortent, et dans quel ordre) et les **7 leurres de la question bonus** (artiste, dessin animé ou film).
 
@@ -247,7 +247,7 @@ lobby ──start──▶ placing ──place──▶ challenge ──(révél
 
 Le site est derrière le SSO Traefik (`global-auth`), mais on peut inviter des **anonymes** à rejoindre une salle existante ; seuls les utilisateurs authentifiés peuvent **créer** une salle.
 
-- **Lien** : `https://<hôte>/join/<CODE>/<JETON>` (gros bouton doré « Inviter des amis : copier le lien » du lobby, avec un texte précisant qu'aucun code ni compte n'est nécessaire). Le jeton (`room.invite`, 16 caractères aléatoires) n'est envoyé qu'aux joueurs authentifiés (`state.invite`) : le code à 4 lettres seul ne suffit pas à entrer pour un anonyme (il se devinerait). Le jeton ne change pas pendant la vie de la salle.
+- **Lien** : `https://<hôte>/join/<CODE>/<JETON>` (gros bouton doré « Inviter des amis : copier le lien » du lobby). Le jeton (`room.invite`, 16 caractères aléatoires) n'est envoyé qu'aux joueurs authentifiés (`state.invite`) : le code à 4 lettres seul ne suffit pas à entrer pour un anonyme (il se devinerait). Le jeton ne change pas pendant la vie de la salle.
 - **Traefik** (labels des deux `docker-compose*.yml`) : le routeur principal `hitster` garde le SSO ; le routeur `hitster-guest` (priorité 1000, **sans** `global-auth`, avec un `ratelimit`) ne couvre que `/join/<CODE>/<JETON>` (regex), `/ws-guest`, `/app.js`, `/css/`, `/img/`, `/audio/`, `/cover/`, `/artist/`, `/avatar/`. Le routeur `hitster` doit rester celui qui porte `global-auth` et le nom du projet : le service `auth` y lit l'hôte de l'application. CrowdSec (IP bannies + WAF) reste appliqué à tout l'entrypoint `websecure`, donc aussi aux invités. Dans un fichier compose, `$` s'écrit `$$`.
 - **Contrôles côté application** (ne pas se reposer sur Traefik seul) :
   - `/ws` et `/ws-guest` sont deux endpoints du même serveur (`server.on('upgrade')`, `ws.guest`). Sur `/ws-guest`, le code et le jeton sont vérifiés **à la poignée de main HTTP** (403 sinon), pour que les échecs apparaissent dans le journal d'accès et que CrowdSec puisse bannir les sondages.
@@ -280,7 +280,7 @@ Le site est derrière le SSO Traefik (`global-auth`), mais on peut inviter des *
   - `base.css` : variables de thème (`:root` : `--bg`, `--panel`, `--panel2`, `--text`, `--muted`, `--accent`, `--accent2`, `--ok`, `--bad`, `--radius`), réinitialisation, fond commun, utilitaires.
   - `components.css` : briques réutilisables (panneaux, champs, boutons `ghost`/`gold`/`small`, avatars, pastilles, `#toast` et sa variante verte `#toast.ok`).
   - `home.css` : accueil, page d'invitation, panneau « Parties en cours ».
-  - `lobby.css` : salon d'attente (style néon/vinyle, encart d'invitation `.invite-btn`/`.invite-help`, liste des joueurs, playlist, dock fixe en bas).
+  - `lobby.css` : salon d'attente (style néon/vinyle, encart d'invitation `.invite-btn`, liste des joueurs, playlist, dock fixe en bas).
   - `game.css` : partie en cours (fond vert `body.my-turn`, lecteur, lignes de temps, classement, barre fixe du bas).
   - `modals.css` : modales (artiste, résultat, règles, confirmation) et décompte.
   - Règles : **mobile d'abord** (la mise en page de base est celle du téléphone ; `@media (max-width: 600px)` n'ajuste que des détails) ; **pas de `viewport-fit=cover`** dans `index.html` (sur iPhone, les barres flottantes de Safari mangeraient le haut et le bas de la page ; sans `cover`, Safari garde le contenu et les barres fixes dans la zone visible), hauteurs en `dvh` (avec repli `vh`) et `env(safe-area-inset-bottom)` conservé sur les barres fixes au cas où ; `theme-color` à `#14101f` (fond du thème). Toute nouvelle couleur passe par une variable de `base.css`.

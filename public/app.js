@@ -298,9 +298,9 @@ function closeModal() {
 
 // Niveau de difficulté du lobby : l'hôte choisit, les autres voient le niveau retenu
 const LEVEL_INFO = {
-  easy: { label: 'Simple', desc: 'Seulement des titres faciles et populaires.' },
-  normal: { label: 'Normal', desc: 'Tous les titres de la playlist.' },
-  hard: { label: 'Difficile', desc: 'Tous les titres, mais les plus difficiles sortent en premier.' },
+  easy: { label: 'Simple' },
+  normal: { label: 'Normal' },
+  hard: { label: 'Difficile' },
 };
 function levelPanel(isHost) {
   const cur = S.level || 'normal';
@@ -308,9 +308,7 @@ function levelPanel(isHost) {
     ? `<button class="lvl ${k === cur ? 'on' : ''}" data-act="setLevel" data-level="${k}" aria-pressed="${k === cur}">${v.label}</button>`
     : `<span class="lvl ${k === cur ? 'on' : ''}">${v.label}</span>`).join('');
   return `<section class="lobby-card lobby-level">
-    <div class="card-head"><h2>Difficulté</h2></div>
     <div class="lvl-seg" role="group" aria-label="Niveau de difficulté">${seg}</div>
-    <p class="lvl-desc">${LEVEL_INFO[cur].desc}</p>
   </section>`;
 }
 
@@ -484,7 +482,6 @@ function lobbyInviteHtml(link) {
       <button class="gold invite-btn" data-act="shareLink" data-link="${esc(link)}">${shareIco}<span>Inviter des amis</span></button>
       <button class="invite-copy" data-act="copyLink" data-link="${esc(link)}" title="Copier le lien" aria-label="Copier le lien">${copyIco}</button>
     </div>
-    <p class="invite-help">Sans compte ni code · rejoint même en cours de partie</p>
   </div>`;
 }
 
@@ -525,9 +522,8 @@ function renderLobby() {
           <h1 class="sr-only">Hitster</h1>
         </div>
         <div class="code-label">Code de la partie</div>
-        <button class="code-trigger" data-act="copyCode" title="Toucher pour copier le code" aria-label="Copier le code ${esc(S.code)}">
+        <button class="code-trigger" data-act="copyCode" title="Copier le code" aria-label="Copier le code ${esc(S.code)}">
           <span class="code-tiles">${codeTiles}</span>
-          <span class="code-hint">Toucher pour copier</span>
         </button>
         ${lobbyInviteHtml(link)}
       </section>
