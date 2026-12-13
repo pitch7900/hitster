@@ -132,7 +132,7 @@ function soundWarning() {
   if (soundWarnOff()) return;
   const t = document.getElementById('toast');
   t.classList.remove('ok'); t.classList.add('with-x');
-  t.innerHTML = `<span>Cliquez sur « Son » pour autoriser la lecture.</span><button type="button" class="toast-x" aria-label="Ne plus afficher cet avertissement">${ic('close')}<span>Ne plus afficher</span></button>`;
+  t.innerHTML = `${ic('mute', 'ico-bad')}<span class="toast-msg">Son bloqué : touchez le bouton son en bas à droite pour l’activer.</span><button type="button" class="toast-x" aria-label="Ne plus afficher cet avertissement">Ne plus afficher</button>`;
   t.hidden = false;
   clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 7000);
 }
