@@ -941,6 +941,15 @@ function focusBets() {
   const el = document.querySelector(`.timeline [data-focus="${slot}"]`);
   if (el) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 }
+// Icône d'état pendant la phase de mise (affichée dans le classement, voir scoreItemHtml)
+function chipStatus(p) {
+  const cur = S.current;
+  if (S.phase !== 'challenge' || !cur) return '';
+  if (p.id === S.turnId) return cur.artistAnswered ? `<span title="a répondu">${ic('checkCircle', 'ico-ok')}</span>` : `<span title="choisit l’artiste">${ic('hourglass', 'ico-gold')}</span>`;
+  if (cur.challenges.some((c) => c.playerId === p.id)) return `<span title="a misé">${ic('flame', 'ico-hot')}</span>`;
+  if (cur.passes.includes(p.id)) return `<span title="a passé">${ic('skip')}</span>`;
+  return cur.pending.includes(p.id) || !cur.artistAnswered ? `<span title="en attente">${ic('hourglass', 'ico-gold')}</span>` : '';
+}
 // Bandeau des mises (phase de mise) : qui a misé, passé ou doit encore décider, visible quel que soit le défilement de la ligne de temps
 // (les emplacements joués peuvent être hors de l'écran, surtout une fois ses propres boutons HITSTER disparus)
 function betStrip() {
