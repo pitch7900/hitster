@@ -38,6 +38,7 @@ let games = JSON.parse(localStorage.getItem('hitsterGames') || '[]'); // parties
 let resumable = [];      // celles qu'on peut reprendre (confirmées par le serveur)
 const saveGames = () => localStorage.setItem('hitsterGames', JSON.stringify(games));
 let playHere = true;
+let artistShownSeq = -1;     // seq du tour dont la fenêtre d’artiste est déjà affichée (pas de nouvelle animation à chaque état reçu)
 let revealClosed = -1;       // seq du tour dont la fenêtre de résultat a été fermée
 let lastSeq = -1;
 let lastRevealSeq = -1;
@@ -805,6 +806,7 @@ function renderGame() {
   if (S.phase === 'over') return renderOver();
   const mystery = S.phase === 'placing' || S.phase === 'challenge';
   const scrolls = [...document.querySelectorAll('.timeline')].map((t) => t.scrollLeft); // conserve le défilement horizontal
+  const boxScroll = (document.querySelector('.modal-box') || {}).scrollTop || 0; // défilement de la fenêtre d’artiste
   const rm = revealModal(); // fenêtre de résultat (vide si fermée ou hors révélation)
   const oldBoard = snapshotBoard(); // positions du classement avant la réécriture, pour animer les changements de rang
   $app.innerHTML = `
@@ -852,6 +854,8 @@ function renderGame() {
     </div>
     ${artistModal()}${rm}`;
   document.querySelectorAll('.timeline').forEach((t, i) => { t.scrollLeft = scrolls[i] || 0; });
+  const box = document.querySelector('.modal-box');
+  if (box && boxScroll) box.scrollTop = boxScroll;
   animateBoard(oldBoard);
   const hit = document.querySelector('.timeline .card.ok');
   if (S.phase === 'reveal' && hit && lastRevealSeq !== S.current.seq) { // montre la carte gagnée une seule fois
@@ -987,7 +991,9 @@ function artistModal() {
   if (S.phase !== 'challenge' || S.turnId !== S.you || !cur || !cur.artistOptions) return '';
   if (cur.artistAnswered) return '';
   const full = me().tokens >= S.rules.maxTokens;
-  return `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="artist-title">
+  const still = artistShownSeq === cur.seq; // déjà ouverte : réécriture sans rejouer le fondu (sinon scintillement à chaque pari des autres)
+  artistShownSeq = cur.seq;
+  return `<div class="modal${still ? ' still' : ''}" role="dialog" aria-modal="true" aria-labelledby="artist-title">
     <div class="modal-box">
       <h2 id="artist-title">${quizInfo().ico} ${quizInfo().question}</h2>
       <p class="muted">${full ? 'Vos jetons sont au maximum : la bonne réponse ne rapportera rien.' : 'Bonne réponse : +1 🪙, même si la carte est mal placée.'}</p>

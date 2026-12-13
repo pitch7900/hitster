@@ -15,6 +15,7 @@
   -webkit-backdrop-filter: blur(5px);
   animation: fade .2s ease-out;
 }
+.modal.still { animation: none; }
 .modal-box {
   position: relative;
   overflow: hidden;
