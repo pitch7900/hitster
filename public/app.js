@@ -614,7 +614,9 @@ function rulesModal() {
     <h2 id="rules-title">Règles du jeu</h2>
     <div class="rules-body">
     <h3>But</h3>
-    <p>Le premier à posséder <b>${r.win} cartes</b> dans sa ligne de temps gagne.</p>
+    <p>Atteindre <b>${r.win} cartes</b> dans sa ligne de temps déclenche la fin de la partie.</p>
+    <h3>Fin de partie</h3>
+    <p>Quand un joueur atteint ${r.win} cartes, la <b>manche en cours est terminée</b> pour que chacun ait joué autant de tours. Le gagnant est celui qui a le <b>plus de cartes</b>, puis le <b>plus de jetons</b> en cas d’égalité. Si l’égalité est parfaite, seuls les ex æquo jouent une <b>manche de départage</b> (les autres sont exclus), et ainsi de suite jusqu’à ce qu’un seul l’emporte.</p>
     <h3>Au départ</h3>
     <p>Chacun reçoit <b>1 carte</b> et <b>2 jetons</b> 🪙.</p>
     <h3>À son tour</h3>
@@ -716,6 +718,15 @@ function phaseHeaderHtml() {
  * Génère le texte de statut principal ou le panneau de révélation du tour courant.
  * @returns {string} Fragment HTML décrivant l'état du tour.
  */
+// Manche finale : un joueur a atteint 10 cartes, on termine la manche ; ex æquo : manche de départage entre les seuls joueurs concernés
+function finalNote() {
+  if (!S.endRound) return '';
+  if (!S.finalists) return `<div class="status">${ic('flame', 'ico-hot')} <b>Dernière manche</b> : un joueur a atteint ${S.rules.win} cartes, chacun finit son tour.</div>`;
+  const names = S.finalists.map((id) => esc(byId(id).name)).join(', ');
+  const out = S.finalists.includes(S.you) ? '' : ' Vous êtes exclu de cette manche.';
+  return `<div class="status">${ic('flame', 'ico-hot')} <b>Départage</b> entre ${names} (cartes, puis jetons).${out}</div>`;
+}
+
 function statusText() {
   const a = byId(S.turnId), imActive = S.turnId === S.you, cur = S.current;
   if (S.phase === 'placing') return '';
@@ -834,6 +845,7 @@ function renderGame() {
     <div class="game">
       <section class="game-card game-stage">
         ${phaseHeaderHtml()}
+        ${finalNote()}
         ${statusText() ? `<div class="status">${statusText()}</div>` : ''}
         ${betStrip()}
         ${mystery ? mysteryPlayerHtml() : ''}

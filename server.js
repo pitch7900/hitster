@@ -219,7 +219,7 @@ function createRoom() {
   const room = {
     code: newCode(), invite: crypto.randomBytes(12).toString('base64url'), hostId: null, players: [], phase: 'lobby',
     playlist: { status: 'none' }, level: 'normal', tracks: [], deck: [], waiting: [], drawn: new Set(),
-    turn: 0, cur: null, seq: 0, winnerId: null, queue: Promise.resolve(), touched: Date.now(),
+    turn: 0, cur: null, seq: 0, winnerId: null, endRound: false, finalists: null, queue: Promise.resolve(), touched: Date.now(),
   };
   rooms.set(room.code, room);
   return room;
@@ -253,7 +253,7 @@ function viewFor(room, pid) {
     code: room.code, you: pid, guest: isGuest, invite: isGuest ? undefined : room.invite, hostId: room.hostId, phase: room.phase, startAt: room.startAt || null, now: Date.now(),
     startOrder: room.startAt && room.startOrder ? room.startOrder.filter((id) => room.players.some((p) => p.id === id)) : null, // ordre de jeu annoncé pendant le décompte
     turnId: active ? active.id : null, current,
-    playlist: room.playlist, level: room.level, presets: room.phase === 'lobby' && pid === room.hostId ? listPresets() : undefined, deckLeft: room.deck.length, winnerId: room.winnerId,
+    playlist: room.playlist, level: room.level, presets: room.phase === 'lobby' && pid === room.hostId ? listPresets() : undefined, deckLeft: room.deck.length, winnerId: room.winnerId, endRound: !!room.endRound, finalists: room.finalists,
     rules: { win: WIN_CARDS, maxTokens: MAX_TOKENS, buyCost: BUY_COST, maxPlayers: MAX_PLAYERS },
     players: room.players.map((p) => ({
       id: p.id, name: p.name, tokens: p.tokens, connected: !!p.ws, guest: !!p.guest, avatar: p.avatar ? '/avatar/' + p.avatar + '.jpg' : null, face: p.face || null, timeline: p.timeline.map(pub),
@@ -330,7 +330,7 @@ async function dealGame(room) {
   if (room.playlist.status !== 'ready') throw new Error('Chargez une playlist d’abord.');
   room.deck = buildDeck(room.tracks, room.level);
   room.drawn = new Set(); room.waiting = [];
-  room.winnerId = null; room.cur = null; room.seq = 0;
+  room.winnerId = null; room.cur = null; room.seq = 0; room.endRound = false; room.finalists = null;
   const players = room.players.slice(); // la distribution est asynchrone : on travaille sur un instantané
   for (const p of players) { p.timeline = []; p.tokens = START_TOKENS; }
   for (const p of players) {
@@ -390,7 +390,10 @@ const revealAt = (cur) => Math.min(cur.artistGuess ? cur.deadline : Infinity, cu
 // Joueur actif absent : on n'attend plus sa réponse sur l'artiste (elle ne viendra pas), seulement les paris des autres
 const readyEarly = (room) => (!!room.cur.artistGuess || (!room.players[room.turn].ws && anyoneOnline(room))) && undecided(room).length === 0;
 
+// En manche de départage, seuls les joueurs à égalité (room.finalists) jouent et peuvent miser ; les autres sont exclus
+const inPlay = (room, p) => !room.finalists || room.finalists.includes(p.id);
 function canBet(room, p) {
+  if (!inPlay(room, p)) return false;
   const cur = room.cur, tl = room.players[room.turn].timeline;
   const free = Array.from({ length: tl.length + 1 }, (_, i) => i).some((s) => slotAllowed(tl, s) && s !== cur.slot && !cur.challenges.some((c) => c.slot === s));
   return p.tokens >= 1 && free;
@@ -495,9 +498,29 @@ function endGame(room) {
   for (const p of room.waiting.splice(0)) send(p.ws, { t: 'error', msg: 'La partie est terminée.', fatal: true });
   room.phase = 'over';
   if (!room.winnerId) {
-    const best = [...room.players].sort((a, b) => b.timeline.length - a.timeline.length)[0];
+    const best = [...room.players].sort(rankCmp)[0];
     room.winnerId = best ? best.id : null;
   }
+}
+
+// Classement de fin de partie : plus de cartes, puis plus de jetons
+const rankCmp = (a, b) => b.timeline.length - a.timeline.length || b.tokens - a.tokens;
+
+// Le tour qui vient de se jouer est-il le dernier de la manche ? (dernier joueur du tableau, ou dernier finaliste en départage)
+function roundOver(room) {
+  if (!room.finalists) return room.turn === room.players.length - 1;
+  let last = -1;
+  room.players.forEach((p, i) => { if (room.finalists.includes(p.id)) last = i; });
+  return room.turn === last;
+}
+
+// Fin d'une manche finale : désigne le vainqueur (cartes, puis jetons) parmi les joueurs en lice, ou retient les ex æquo pour une manche de départage
+function decideWinner(room) {
+  const pool = room.players.filter((p) => inPlay(room, p)).sort(rankCmp);
+  const tied = pool.filter((p) => rankCmp(p, pool[0]) === 0);
+  if (tied.length === 1) return tied[0];
+  room.finalists = tied.map((p) => p.id);
+  return null;
 }
 
 // Le joueur actif n'a pas placé la carte avant la fin de l'extrait : carte défaussée, tour perdu
@@ -532,8 +555,8 @@ function resolveReveal(room) {
     if (rewarded) active.tokens += 1;
     cur.result.artist = { guess: g.choice, correct: g.correct, rewarded };
   }
-  const winner = room.players.find((p) => p.timeline.length >= WIN_CARDS);
-  if (winner) room.winnerId = winner.id;
+  // Un joueur atteint 10 cartes : on termine la manche pour que tous aient joué autant de tours (voir nextTurn)
+  if (room.players.some((p) => p.timeline.length >= WIN_CARDS)) room.endRound = true;
   room.phase = 'reveal';
   scheduleNext(room);
 }
@@ -552,9 +575,12 @@ function scheduleNext(room) {
 }
 
 async function nextTurn(room) {
-  if (room.winnerId) return endGame(room);
-  await admitWaiting(room);
-  room.turn = (room.turn + 1) % room.players.length;
+  if (room.endRound && roundOver(room)) {
+    const w = decideWinner(room); // sinon room.finalists = joueurs à égalité, qui jouent une manche de départage
+    if (w) { room.winnerId = w.id; return endGame(room); }
+  }
+  if (!room.endRound) await admitWaiting(room); // pas d'arrivant pendant la manche finale
+  do room.turn = (room.turn + 1) % room.players.length; while (!inPlay(room, room.players[room.turn]));
   await startTurn(room);
 }
 
@@ -637,6 +663,7 @@ async function handle(room, player, m) {
       const tl = active.timeline;
       if (!Number.isInteger(slot) || slot < 0 || slot > tl.length) fail('Emplacement invalide.');
       if (!slotAllowed(tl, slot)) fail('Impossible entre deux cartes de la même année.');
+      if (!inPlay(room, player)) fail('Vous êtes exclu de la manche de départage.');
       if (player.tokens < 1) fail('Pas assez de jetons.');
       if (slot === room.cur.slot) fail('Même emplacement que le joueur actif.');
       if (room.cur.challenges.some((c) => c.slot === slot)) fail('Un jeton est déjà posé ici.');
@@ -687,21 +714,6 @@ async function handle(room, player, m) {
       await nextTurn(room);
       return;
 
-    case 'buy': {
-      if (!['placing', 'challenge', 'reveal'].includes(room.phase)) fail('Impossible maintenant.');
-      if (isActive && room.phase === 'challenge') fail('Attendez la fin du tour.');
-      if (player.tokens < BUY_COST) fail('Pas assez de jetons.');
-      const c = await drawCard(room);
-      if (!c) return endGame(room);
-      player.tokens -= BUY_COST;
-      insertSorted(player.timeline, c);
-      if (player.timeline.length >= WIN_CARDS && !room.winnerId) {
-        room.winnerId = player.id;
-        room.phase = 'over';
-      }
-      return;
-    }
-
     case 'avatar': // photo de profil ou image personnelle (une fois toutes les 5 s au plus) ; un invité ne peut envoyer que sa propre image (data), jamais une URL à télécharger
       if (player.guest && typeof m.url === 'string') fail('Réservé aux utilisateurs connectés.');
       if (player.avatarAt && Date.now() - player.avatarAt < 5000) return;
@@ -715,7 +727,7 @@ async function handle(room, player, m) {
 
     case 'restart':
       if (!isHost || room.phase !== 'over') fail('Réservé à l’hôte.');
-      room.phase = 'lobby'; room.cur = null; room.winnerId = null;
+      room.phase = 'lobby'; room.cur = null; room.winnerId = null; room.endRound = false; room.finalists = null;
       room.players.push(...room.waiting.splice(0).filter((p) => p.ws));
       for (const p of room.players) { p.timeline = []; p.tokens = START_TOKENS; }
       return;
@@ -769,12 +781,12 @@ wss.on('connection', (ws) => {
       const p = { id: uid(), name, face: cleanFace(m.face), ws: null, tokens: START_TOKENS, timeline: [], guest: ws.guest };
       if (r.phase === 'lobby') { r.players.push(p); bind(r, p); return broadcast(r); }
       // Partie en cours : on attend la fin du tour (pas de changement de joueurs pendant un tour)
-      if (r.phase === 'over' || r.winnerId) return send(ws, { t: 'error', msg: 'La partie est terminée.' });
+      if (r.phase === 'over' || r.winnerId || r.endRound) return send(ws, { t: 'error', msg: 'La partie est terminée.' });
       r.waiting.push(p); bind(r, p);
       send(ws, { t: 'wait', code: r.code });
       if (r.phase === 'reveal') { // déjà entre deux tours : admission immédiate (dans la file de la salle)
         r.queue = r.queue
-          .then(() => { if (r.phase === 'reveal' && !r.winnerId) return admitWaiting(r); })
+          .then(() => { if (r.phase === 'reveal' && !r.endRound) return admitWaiting(r); })
           .catch((e) => console.warn('admission:', e.message))
           .then(() => broadcast(r));
       }

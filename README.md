@@ -33,7 +33,7 @@ Tests : il n'y a pas de suite de tests dans le dépôt. Pour vérifier une modif
 
 ## Règles du jeu
 
-2 jetons et 1 carte au départ ; le joueur dont la carte est la plus ancienne commence, puis on suit l'ordre d'arrivée dans la salle (circulaire). Premier à **10 cartes** gagne.
+2 jetons et 1 carte au départ ; le joueur dont la carte est la plus ancienne commence, puis on suit l'ordre d'arrivée dans la salle (circulaire). Dès qu'un joueur atteint **10 cartes**, on termine la manche (voir « Fin de partie »).
 
 **Démarrage** : au clic sur « Lancer », le serveur distribue tout de suite les cartes de départ, puis un **décompte de 5 s** s'affiche chez tous : « Vous êtes le premier / deuxième… à jouer », la carte de départ du joueur (pochette, année, titre, artiste) et l'ordre de jeu de tous (avec l'année de leur carte). Le premier tour commence à la fin du décompte. Pendant la distribution et le décompte, personne ne peut rejoindre ; un joueur qui quitte pendant le décompte est simplement retiré de l'ordre.
 
@@ -54,7 +54,7 @@ Tour d'un joueur (« joueur actif ») :
 
 **Arriver en cours de partie** : on peut rejoindre avec le code de la salle. Le nouvel arrivant attend la **fin du tour** (écran « Partie en cours »), puis reçoit 1 carte (jamais une carte déjà jouée dans la partie) et 2 jetons, comme au départ, sans rattrapage. Il est ajouté **en fin d'ordre de jeu** (le tour en cours n'est pas décalé) et un badge vert « Nouveau » (icône joueur+) prévient les autres dans le classement. Impossible si la partie est terminée.
 
-Un joueur qui atteint 10 cartes gagne (fin de partie au tour suivant). L'achat d'une carte (3 jetons) et le passage de titre existent encore côté serveur (`buy`, `skip`) mais n'ont plus de bouton dans l'interface. Modes Pro, Expert et coopératif non implémentés.
+**Fin de partie** : quand un joueur atteint 10 cartes (`room.endRound`), la **manche en cours est terminée** (jusqu'au dernier joueur de l'ordre de jeu) pour que chacun ait joué autant de tours ; plus personne ne peut rejoindre. À la fin de la manche, `decideWinner` classe les joueurs : **plus de cartes, puis plus de jetons**. Si l'égalité est parfaite, les ex æquo (`room.finalists`) jouent une **manche de départage** : les autres sont exclus (ni jeu ni pari) ; on recommence jusqu'à ce qu'un seul l'emporte. Le passage de titre existe encore côté serveur (`skip`) mais n'a plus de bouton dans l'interface ; l'achat de carte (`buy`) a été supprimé. Modes Pro, Expert et coopératif non implémentés.
 
 ## Architecture
 
@@ -98,6 +98,11 @@ Room = {
   cur: Turn | null,              // tour en cours
   seq: number,                   // compteur de cartes tirées (identifie la chanson courante côté client)
   winnerId: string | null,
+  endRound: boolean,             // un joueur a atteint WIN_CARDS : on finit la manche (nextTurn / decideWinner)
+  finalists: string[] | null,    // ex æquo en manche de départage (ids) ; null sinon
+  endRound: boolean,             // un joueur a atteint WIN_CARDS : on finit la manche (nextTurn/decideWinner)
+  finalists: string[] | null,    // ex æquo en manche de départage (ids) ; null sinon
+
   queue: Promise,                // file sérialisée (voir Architecture)
   touched: number,               // Date.now() du dernier broadcast (purge)
   warming: boolean,              // préchargement de la pioche en cours
@@ -151,7 +156,7 @@ Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, 
 { t: 'state', s: {
   code, you /* mon playerId */, guest /* suis-je un invité ? */, invite /* jeton d'invitation, absent pour un invité */, hostId, phase, turnId /* id du joueur actif */,
   startAt /* fin du décompte de départ (horloge serveur), null sinon */, startOrder /* ids dans l'ordre de jeu pendant le décompte, null sinon */,
-  playlist, level /* 'easy' | 'normal' | 'hard' */, presets /* hôte au lobby seulement : [{file, name, count}] des playlists figées de playlists/ */, deckLeft, winnerId,
+  endRound /* manche finale en cours */, finalists /* ids des joueurs en départage, ou null */, playlist, level /* 'easy' | 'normal' | 'hard' */, presets /* hôte au lobby seulement : [{file, name, count}] des playlists figées de playlists/ */, deckLeft, winnerId,
   rules: { win, maxTokens, buyCost, maxPlayers },
   players: [{ id, name, tokens, connected, guest, avatar /* '/avatar/<jeton>.jpg' ou null */, face /* id d'avatar illustré ou null */, timeline: pub(Card)[] }],
   current: null | {                     // absent au lobby et à la fin
@@ -188,12 +193,11 @@ Endpoints `/ws` (derrière le SSO Traefik) et `/ws-guest?room=<code>&t=<jeton>` 
 | `skip` | – | actif, `placing` | −1 jeton, nouvelle carte (plus de bouton dans le client) |
 | `guessArtist` | `index` | actif, `challenge` | enregistre le choix (validé côté serveur), démarre les 15 s |
 | `passArtist` | – | actif, `challenge` | « Je ne sais pas » : encore géré par le serveur, mais plus de bouton dans le client |
-| `hitster` | `slot` | non-actif, `challenge` | −1 jeton, pari sur un autre emplacement libre ; refusé si déjà misé/passé |
+| `hitster` | `slot` | non-actif (hors exclus du départage), `challenge` | −1 jeton, pari sur un autre emplacement libre ; refusé si déjà misé/passé |
 | `passBet` | – | non-actif, `challenge` | ne pas miser |
 | `reveal` | – | **hôte seulement**, `challenge` | force la révélation (secours) |
 | `next` | – | actif ou hôte, `reveal` | tour suivant tout de suite |
 | `skipTurn` | – | hôte, `placing`/`challenge` | abandonne le tour d'un joueur absent |
-| `buy` | – | tous sauf actif en `challenge`, jusqu'à la révélation | −3 jetons, +1 carte (plus de bouton dans le client) |
 | `avatar` | `data` (image en base64) **ou** `url` | tout joueur (`data`) ; `url` réservé aux utilisateurs authentifiés (un invité ne peut pas faire télécharger d'URL au serveur), toute phase | enregistre sa photo de profil ou son image personnelle (JPEG/PNG/WebP ≤ 40 Ko, format vérifié sur les octets de tête, une fois / 5 s) ; avec `url`, le serveur télécharge lui-même la photo si l'hôte est en `*.googleusercontent.com` (https, sans redirection), échec silencieux ; visible dans `players[].avatar` |
 | `restart` | – | hôte, `over` | retour au lobby, scores remis à zéro |
 
@@ -234,7 +238,7 @@ Le niveau est conservé par la salle d'une partie à l'autre.
 
 ```text
 lobby ──start──▶ placing ──place──▶ challenge ──(révélation auto / forcée)──▶ reveal ──(next / auto 5 s)──▶ placing …
-                    │ skip (nouvelle carte, reste en placing)                    │ buy peut terminer la partie
+                    │ skip (nouvelle carte, reste en placing)                    │ 10 cartes : manche finale, puis départage éventuel
                     └────────────────────────────────────────────────────────────┴──▶ over ──restart──▶ lobby
 ```
 
