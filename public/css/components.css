@@ -135,6 +135,10 @@ button.small { padding: 6px 10px; font-size: .85rem; }
   box-shadow: 0 8px 24px #0008;
 }
 #toast.ok { background: linear-gradient(135deg, #25b87e, #189668); }
+#toast.with-x { display: flex; align-items: center; gap: 12px; }
+#toast[hidden] { display: none; }
+.toast-x { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .4); color: #fff; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.toast-x .ico { vertical-align: 0; }
 
 @media (max-width: 600px) {
   .code { font-size: 2.2rem; }

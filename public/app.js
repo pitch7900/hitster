@@ -119,9 +119,28 @@ const send = (m) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m));
  */
 function toast(msg, ok = false) {
   const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.toggle('ok', !!ok); t.hidden = false;
+  t.classList.remove('with-x'); t.textContent = msg; t.classList.toggle('ok', !!ok); t.hidden = false;
   clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 3500);
 }
+
+// Avertissement « son bloqué » (autoplay refusé) : à plusieurs dans la même pièce un seul appareil joue le son, les autres n'ont pas
+// besoin de ce message. Le bouton « Ne plus afficher » le ferme pour la salle en cours : le code de la salle est retenu dans localStorage
+// (clé SOUND_WARN_KEY), donc le bandeau revient dans une autre salle.
+const SOUND_WARN_KEY = 'hitsterNoSoundWarn';
+const soundWarnOff = () => { try { return !!S && localStorage.getItem(SOUND_WARN_KEY) === S.code; } catch { return false; } };
+function soundWarning() {
+  if (soundWarnOff()) return;
+  const t = document.getElementById('toast');
+  t.classList.remove('ok'); t.classList.add('with-x');
+  t.innerHTML = `<span>Cliquez sur « Son » pour autoriser la lecture.</span><button type="button" class="toast-x" aria-label="Ne plus afficher cet avertissement">${ic('close')}<span>Ne plus afficher</span></button>`;
+  t.hidden = false;
+  clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 7000);
+}
+document.getElementById('toast').addEventListener('click', (e) => {
+  if (!e.target.closest('.toast-x')) return;
+  try { if (S) localStorage.setItem(SOUND_WARN_KEY, S.code); } catch { /* stockage indisponible : fermé pour cette fois seulement */ }
+  clearTimeout(toast.h); e.currentTarget.hidden = true;
+});
 
 // ---------- Arrivée d'un joueur dans le lobby : petit signal sonore + animation ----------
 let knownIds = null, knownCode = null;
@@ -169,7 +188,7 @@ function audioSync() {
   if (cur.seq !== lastSeq) {
     lastSeq = cur.seq;
     audio.src = cur.preview;
-    if (playHere) audio.play().catch(() => toast('Cliquez sur « Son » pour autoriser la lecture.'));
+    if (playHere) audio.play().catch(soundWarning);
   }
 }
 /**
