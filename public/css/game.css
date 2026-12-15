@@ -83,6 +83,8 @@ body.my-turn .bottom-bar { background: linear-gradient(to top, rgba(9, 31, 21, .
 
 .status { font-size: .95rem; font-weight: 500; line-height: 1.4; color: var(--text); margin: 0 0 10px; }
 .status b { font-weight: 800; }
+.no-token { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; font-size: .9rem; background: rgba(255, 92, 92, .12); border: 1px solid rgba(255, 92, 92, .55); }
+.no-token .ico { flex: none; font-size: 1.3em; }
 /* Bandeau des mises : une pastille par joueur (avatar, nom, état) */
 .bet-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .bet-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 10px 3px 4px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); font-size: .82rem; }

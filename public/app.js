@@ -845,6 +845,7 @@ function renderGame() {
         ${finalNote()}
         ${statusText() ? `<div class="status">${statusText()}</div>` : ''}
         ${betStrip()}
+        ${noTokenNote()}
         ${mystery ? mysteryPlayerHtml() : ''}
         ${actionsHtml()}
         <div class="tl-head">
@@ -958,6 +959,13 @@ function chipStatus(p) {
   if (cur.challenges.some((c) => c.playerId === p.id)) return `<span title="a misé">${ic('flame', 'ico-hot')}</span>`;
   if (cur.passes.includes(p.id)) return `<span title="a passé">${ic('skip')}</span>`;
   return cur.pending.includes(p.id) || !cur.artistAnswered ? `<span title="en attente">${ic('hourglass', 'ico-gold')}</span>` : '';
+}
+// Avertissement pour le joueur qui ne peut pas miser faute de jeton (phase de mise, hors joueur actif)
+function noTokenNote() {
+  const m = me();
+  if (S.phase !== 'challenge' || !m || S.turnId === S.you || m.tokens >= 1) return '';
+  if (S.finalists && !S.finalists.includes(S.you)) return ''; // exclu de la mort subite : déjà signalé
+  return `<div class="no-token" role="alert">${ic('alert', 'ico-bad')} <b>Plus de jeton</b> : vous ne pouvez pas miser.</div>`;
 }
 // Bandeau des mises (phase de mise) : qui a misé, passé ou doit encore décider, visible quel que soit le défilement de la ligne de temps
 // (les emplacements joués peuvent être hors de l'écran, surtout une fois ses propres boutons HITSTER disparus)
