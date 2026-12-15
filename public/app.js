@@ -14,6 +14,7 @@ let resumable = [];      // celles qu'on peut reprendre (confirmées par le serv
 const saveGames = () => localStorage.setItem('hitsterGames', JSON.stringify(games));
 let playHere = true;
 let artistShownSeq = -1;     // seq du tour dont la fenêtre d’artiste est déjà affichée (pas de nouvelle animation à chaque état reçu)
+let noticeSeen = new Set(); // avis de fin de partie déjà fermés ('final', 'sd') ; vidé au lobby
 let revealClosed = -1;       // seq du tour dont la fenêtre de résultat a été fermée
 let lastSeq = -1;
 let lastRevealSeq = -1;
@@ -488,6 +489,7 @@ function lobbyInviteHtml(link) {
  * panneau playlist et barre d'action fixe en bas de l'écran.
  */
 function renderLobby() {
+  noticeSeen.clear(); // nouvelle partie : les avis de fin de partie peuvent s’afficher de nouveau
   const isHost = S.hostId === S.you;
   const host = byId(S.hostId);
   const link = S.invite ? `${location.origin}/join/${S.code}/${S.invite}` : `${location.origin}/?room=${S.code}`;
@@ -591,7 +593,8 @@ function rulesModal() {
     <h3>But</h3>
     <p>Atteindre <b>${r.win} cartes</b> dans sa ligne de temps déclenche la fin de la partie.</p>
     <h3>Fin de partie</h3>
-    <p>Quand un joueur atteint ${r.win} cartes, la <b>manche en cours est terminée</b> pour que chacun ait joué autant de tours. Le gagnant est celui qui a le <b>plus de cartes</b>, puis le <b>plus de jetons</b> en cas d’égalité. Si l’égalité est parfaite, seuls les ex æquo jouent une <b>manche de départage</b> (les autres sont exclus), et ainsi de suite jusqu’à ce qu’un seul l’emporte.</p>
+    <p>Quand un joueur atteint ${r.win} cartes, c’est le <b>dernier tour</b> : la manche en cours est terminée pour que chacun ait joué autant de tours. Le gagnant est celui qui a le <b>plus de cartes</b>, puis le <b>plus de jetons</b> en cas d’égalité.</p>
+    <p>Si l’égalité est parfaite, c’est la <b>mort subite</b> : seuls les ex æquo jouent encore (les autres sont exclus) et le premier qui termine un tour avec <b>une carte de différence</b> gagne.</p>
     <h3>Au départ</h3>
     <p>Chacun reçoit <b>1 carte</b> et <b>2 jetons</b> 🪙.</p>
     <h3>À son tour</h3>
@@ -696,10 +699,29 @@ function phaseHeaderHtml() {
 // Manche finale : un joueur a atteint 10 cartes, on termine la manche ; ex æquo : manche de départage entre les seuls joueurs concernés
 function finalNote() {
   if (!S.endRound) return '';
-  if (!S.finalists) return `<div class="status">${ic('flame', 'ico-hot')} <b>Dernière manche</b> : un joueur a atteint ${S.rules.win} cartes, chacun finit son tour.</div>`;
-  const names = S.finalists.map((id) => esc(byId(id).name)).join(', ');
+  if (!S.finalists) return `<div class="status">${ic('flame', 'ico-hot')} <b>Dernier tour</b> : ${esc(namesOf(S.endBy))} ${S.endBy.length > 1 ? 'ont' : 'a'} ${S.rules.win} cartes, les autres tentent de le rattraper.</div>`;
   const out = S.finalists.includes(S.you) ? '' : ' Vous êtes exclu de cette manche.';
-  return `<div class="status">${ic('flame', 'ico-hot')} <b>Départage</b> entre ${names} (cartes, puis jetons).${out}</div>`;
+  return `<div class="status">${ic('flame', 'ico-hot')} <b>Mort subite</b> entre ${esc(namesOf(S.finalists))} : le premier à finir un tour avec une carte de plus gagne.${out}</div>`;
+}
+
+const namesOf = (ids) => ids.map((id) => (byId(id) || { name: '?' }).name).join(' et ');
+
+// Fenêtre d'avertissement, une seule fois par avis : dernier tour (quelqu'un a 10 cartes) puis mort subite (égalité parfaite).
+// Affichée dès la fin de la fenêtre de résultat du tour qui a déclenché l'avis, jamais par-dessus elle.
+function noticeModal() {
+  if (!S.endRound || ['reveal', 'over', 'lobby'].includes(S.phase)) return '';
+  const key = S.finalists ? 'sd' : 'final';
+  if (noticeSeen.has(key)) return '';
+  const w = S.rules.win;
+  const title = S.finalists ? 'Mort subite !' : 'Dernier tour !';
+  const body = S.finalists
+    ? `Égalité parfaite entre <b>${esc(namesOf(S.finalists))}</b>. Seuls ces joueurs jouent encore : le premier qui termine un tour avec <b>une carte de différence</b> gagne.${S.finalists.includes(S.you) ? '' : ' Vous êtes exclu de cette manche.'}`
+    : `<b>${esc(namesOf(S.endBy))}</b> ${S.endBy.length > 1 ? 'ont' : 'a'} ${w} cartes, ceci est le <b>dernier tour</b> pour ${S.endBy.length > 1 ? 'les' : 'le'} tenter de ${S.endBy.length > 1 ? 'les' : 'le'} rattraper.`;
+  return `<div class="modal modal-bg" data-act="closeNotice" data-key="${key}"><div class="modal-box" role="dialog" aria-modal="true" style="text-align:center">
+    <h2>${ic('flame', 'ico-hot')} ${title}</h2>
+    <p>${body}</p>
+    <button class="big" data-act="closeNotice" data-key="${key}">Compris</button>
+  </div></div>`;
 }
 
 function statusText() {
@@ -861,7 +883,7 @@ function renderGame() {
         <button class="bar-sound ${playHere ? 'is-on' : ''}" data-act="sound" title="${playHere ? 'Couper le son ici' : 'Activer le son ici'}" aria-label="${playHere ? 'Couper le son' : 'Activer le son'}">${ic(playHere ? 'volume' : 'mute')}</button>
       </div>
     </div>
-    ${artistModal()}${rm}`;
+    ${artistModal()}${rm}${noticeModal()}`;
   document.querySelectorAll('.timeline').forEach((t, i) => { t.scrollLeft = scrolls[i] || 0; });
   const box = document.querySelector('.modal-box');
   if (box && boxScroll) box.scrollTop = boxScroll;
@@ -1153,6 +1175,9 @@ $app.addEventListener('click', (e) => {
     case 'setLevel': return send({ t: 'setLevel', level: el.dataset.level });
     case 'preset':
       return send({ t: 'setPlaylist', input: 'file:' + el.dataset.file });
+    case 'closeNotice': // avis « dernier tour » / « mort subite »
+      if (e.target !== el && el.classList.contains('modal-bg')) return;
+      noticeSeen.add(el.dataset.key); return render();
     case 'closeReveal': // on peut fermer la fenêtre de résultat (ex. pour acheter une carte) ; elle ne revient pas pour ce tour
       if (e.target !== el && el.classList.contains('modal-bg')) return;
       revealClosed = S.current.seq; return render();

@@ -219,7 +219,7 @@ function createRoom() {
   const room = {
     code: newCode(), invite: crypto.randomBytes(12).toString('base64url'), hostId: null, players: [], phase: 'lobby',
     playlist: { status: 'none' }, level: 'normal', tracks: [], deck: [], waiting: [], drawn: new Set(),
-    turn: 0, cur: null, seq: 0, winnerId: null, endRound: false, finalists: null, queue: Promise.resolve(), touched: Date.now(),
+    turn: 0, cur: null, seq: 0, winnerId: null, endRound: false, endBy: [], finalists: null, queue: Promise.resolve(), touched: Date.now(),
   };
   rooms.set(room.code, room);
   return room;
@@ -253,7 +253,7 @@ function viewFor(room, pid) {
     code: room.code, you: pid, guest: isGuest, invite: isGuest ? undefined : room.invite, hostId: room.hostId, phase: room.phase, startAt: room.startAt || null, now: Date.now(),
     startOrder: room.startAt && room.startOrder ? room.startOrder.filter((id) => room.players.some((p) => p.id === id)) : null, // ordre de jeu annoncé pendant le décompte
     turnId: active ? active.id : null, current,
-    playlist: room.playlist, level: room.level, presets: room.phase === 'lobby' && pid === room.hostId ? listPresets() : undefined, deckLeft: room.deck.length, winnerId: room.winnerId, endRound: !!room.endRound, finalists: room.finalists,
+    playlist: room.playlist, level: room.level, presets: room.phase === 'lobby' && pid === room.hostId ? listPresets() : undefined, deckLeft: room.deck.length, winnerId: room.winnerId, endRound: !!room.endRound, endBy: room.endBy, finalists: room.finalists,
     rules: { win: WIN_CARDS, maxTokens: MAX_TOKENS, buyCost: BUY_COST, maxPlayers: MAX_PLAYERS },
     players: room.players.map((p) => ({
       id: p.id, name: p.name, tokens: p.tokens, connected: !!p.ws, guest: !!p.guest, avatar: p.avatar ? '/avatar/' + p.avatar + '.jpg' : null, face: p.face || null, timeline: p.timeline.map(pub),
@@ -330,7 +330,7 @@ async function dealGame(room) {
   if (room.playlist.status !== 'ready') throw new Error('Chargez une playlist d’abord.');
   room.deck = buildDeck(room.tracks, room.level);
   room.drawn = new Set(); room.waiting = [];
-  room.winnerId = null; room.cur = null; room.seq = 0; room.endRound = false; room.finalists = null;
+  room.winnerId = null; room.cur = null; room.seq = 0; room.endRound = false; room.endBy = []; room.finalists = null;
   const players = room.players.slice(); // la distribution est asynchrone : on travaille sur un instantané
   for (const p of players) { p.timeline = []; p.tokens = START_TOKENS; }
   for (const p of players) {
@@ -514,10 +514,12 @@ function roundOver(room) {
   return room.turn === last;
 }
 
-// Fin d'une manche finale : désigne le vainqueur (cartes, puis jetons) parmi les joueurs en lice, ou retient les ex æquo pour une manche de départage
+// Fin d'une manche finale : désigne le vainqueur parmi les joueurs en lice, ou retient les ex æquo pour la mort subite.
+// Manche finale : plus de cartes, puis plus de jetons. Mort subite (room.finalists défini) : seul l'écart de cartes compte.
 function decideWinner(room) {
-  const pool = room.players.filter((p) => inPlay(room, p)).sort(rankCmp);
-  const tied = pool.filter((p) => rankCmp(p, pool[0]) === 0);
+  const cmp = room.finalists ? (a, b) => b.timeline.length - a.timeline.length : rankCmp;
+  const pool = room.players.filter((p) => inPlay(room, p)).sort(cmp);
+  const tied = pool.filter((p) => cmp(p, pool[0]) === 0);
   if (tied.length === 1) return tied[0];
   room.finalists = tied.map((p) => p.id);
   return null;
@@ -556,7 +558,10 @@ function resolveReveal(room) {
     cur.result.artist = { guess: g.choice, correct: g.correct, rewarded };
   }
   // Un joueur atteint 10 cartes : on termine la manche pour que tous aient joué autant de tours (voir nextTurn)
-  if (room.players.some((p) => p.timeline.length >= WIN_CARDS)) room.endRound = true;
+  if (!room.endRound) {
+    const by = room.players.filter((p) => p.timeline.length >= WIN_CARDS);
+    if (by.length) { room.endRound = true; room.endBy = by.map((p) => p.id); }
+  }
   room.phase = 'reveal';
   scheduleNext(room);
 }
@@ -727,7 +732,7 @@ async function handle(room, player, m) {
 
     case 'restart':
       if (!isHost || room.phase !== 'over') fail('Réservé à l’hôte.');
-      room.phase = 'lobby'; room.cur = null; room.winnerId = null; room.endRound = false; room.finalists = null;
+      room.phase = 'lobby'; room.cur = null; room.winnerId = null; room.endRound = false; room.endBy = []; room.finalists = null;
       room.players.push(...room.waiting.splice(0).filter((p) => p.ws));
       for (const p of room.players) { p.timeline = []; p.tokens = START_TOKENS; }
       return;

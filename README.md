@@ -54,7 +54,7 @@ Tour d'un joueur (« joueur actif ») :
 
 **Arriver en cours de partie** : on peut rejoindre avec le code de la salle. Le nouvel arrivant attend la **fin du tour** (écran « Partie en cours »), puis reçoit 1 carte (jamais une carte déjà jouée dans la partie) et 2 jetons, comme au départ, sans rattrapage. Il est ajouté **en fin d'ordre de jeu** (le tour en cours n'est pas décalé) et un badge vert « Nouveau » (icône joueur+) prévient les autres dans le classement. Impossible si la partie est terminée.
 
-**Fin de partie** : quand un joueur atteint 10 cartes (`room.endRound`), la **manche en cours est terminée** (jusqu'au dernier joueur de l'ordre de jeu) pour que chacun ait joué autant de tours ; plus personne ne peut rejoindre. À la fin de la manche, `decideWinner` classe les joueurs : **plus de cartes, puis plus de jetons**. Si l'égalité est parfaite, les ex æquo (`room.finalists`) jouent une **manche de départage** : les autres sont exclus (ni jeu ni pari) ; on recommence jusqu'à ce qu'un seul l'emporte. Le passage de titre existe encore côté serveur (`skip`) mais n'a plus de bouton dans l'interface ; l'achat de carte (`buy`) a été supprimé. Modes Pro, Expert et coopératif non implémentés.
+**Fin de partie** : quand un joueur atteint 10 cartes (`room.endRound`), la **manche en cours est terminée** (jusqu'au dernier joueur de l'ordre de jeu) pour que chacun ait joué autant de tours ; plus personne ne peut rejoindre. À la fin de la manche, `decideWinner` classe les joueurs : **plus de cartes, puis plus de jetons**. Si l'égalité est parfaite, c'est la **mort subite** : les ex æquo (`room.finalists`) jouent encore, les autres sont exclus (ni jeu ni pari), et après chaque manche complète entre eux le joueur qui a plus de cartes gagne (les jetons ne comptent plus) ; sinon on recommence. Le client avertit tout le monde par une modale, une seule fois chacune et jamais par-dessus la fenêtre de résultat : « <joueurs> a 10 cartes, ceci est le dernier tour pour le rattraper » (`noticeModal()`, `state.endBy` = ids des joueurs ayant déclenché la manche finale) puis « Mort subite ». Un bandeau (`finalNote()`) rappelle l'état en haut de la page de jeu. Le passage de titre existe encore côté serveur (`skip`) mais n'a plus de bouton dans l'interface ; l'achat de carte (`buy`) a été supprimé. Modes Pro, Expert et coopératif non implémentés.
 
 ## Architecture
 
@@ -99,9 +99,10 @@ Room = {
   seq: number,                   // compteur de cartes tirées (identifie la chanson courante côté client)
   winnerId: string | null,
   endRound: boolean,             // un joueur a atteint WIN_CARDS : on finit la manche (nextTurn / decideWinner)
-  finalists: string[] | null,    // ex æquo en manche de départage (ids) ; null sinon
+  endBy: string[],               // ids des joueurs qui ont déclenché la manche finale
+  finalists: string[] | null,    // ex æquo en mort subite (ids) ; null sinon
   endRound: boolean,             // un joueur a atteint WIN_CARDS : on finit la manche (nextTurn/decideWinner)
-  finalists: string[] | null,    // ex æquo en manche de départage (ids) ; null sinon
+  finalists: string[] | null,    // ex æquo en mort subite (ids) ; null sinon
 
   queue: Promise,                // file sérialisée (voir Architecture)
   touched: number,               // Date.now() du dernier broadcast (purge)
@@ -156,7 +157,7 @@ Constantes (haut de `server.js`) : `WIN_CARDS=10, START_TOKENS=2, MAX_TOKENS=5, 
 { t: 'state', s: {
   code, you /* mon playerId */, guest /* suis-je un invité ? */, invite /* jeton d'invitation, absent pour un invité */, hostId, phase, turnId /* id du joueur actif */,
   startAt /* fin du décompte de départ (horloge serveur), null sinon */, startOrder /* ids dans l'ordre de jeu pendant le décompte, null sinon */,
-  endRound /* manche finale en cours */, finalists /* ids des joueurs en départage, ou null */, playlist, level /* 'easy' | 'normal' | 'hard' */, presets /* hôte au lobby seulement : [{file, name, count}] des playlists figées de playlists/ */, deckLeft, winnerId,
+  endRound /* manche finale en cours */, endBy /* ids des joueurs à 10 cartes */, finalists /* ids des joueurs en départage, ou null */, playlist, level /* 'easy' | 'normal' | 'hard' */, presets /* hôte au lobby seulement : [{file, name, count}] des playlists figées de playlists/ */, deckLeft, winnerId,
   rules: { win, maxTokens, buyCost, maxPlayers },
   players: [{ id, name, tokens, connected, guest, avatar /* '/avatar/<jeton>.jpg' ou null */, face /* id d'avatar illustré ou null */, timeline: pub(Card)[] }],
   current: null | {                     // absent au lobby et à la fin
